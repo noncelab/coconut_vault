@@ -1,4 +1,7 @@
 // ignore_for_file: constant_identifier_names
+
+import 'package:coconut_vault/localization/strings.g.dart';
+
 const LICENSE_URL = 'https://github.com/noncelab/coconut_vault/blob/main/LICENSE.md';
 const CONTRIBUTING_URL = 'https://github.com/noncelab/coconut_vault/blob/main/CONTRIBUTING.md';
 
@@ -24,3 +27,8 @@ const X_POW = 'https://x.com/POWbitcoiner';
 
 const COCONUT_TUTORIAL_URL = 'https://tutorial.coconut.onl/';
 const COCONUT_TUTORIAL_URL_EN = 'https://tutorial.coconut.onl/en/';
+
+String localizedExternalUrl(String defaultUrl, {required String englishUrl}) => switch (LocaleSettings.currentLocale) {
+  AppLocale.es || AppLocale.de || AppLocale.th || AppLocale.id => englishUrl,
+  _ => defaultUrl,
+};

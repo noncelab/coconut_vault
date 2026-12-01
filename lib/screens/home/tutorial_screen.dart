@@ -27,6 +27,8 @@ class _TutorialScreenState extends State<TutorialScreen> {
   late String subtitleText;
   late String contentText;
 
+  String get _tutorialUrl => localizedExternalUrl(COCONUT_TUTORIAL_URL, englishUrl: COCONUT_TUTORIAL_URL_EN);
+
   @override
   void initState() {
     super.initState();
@@ -88,13 +90,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
                         builder: (context, networkOn, _) {
                           return FixedBottomButton(
                             isActive: networkOn,
-                            onButtonClicked:
-                                () => launchURL(
-                                  LocaleSettings.currentLocale == AppLocale.th
-                                      ? COCONUT_TUTORIAL_URL_EN
-                                      : COCONUT_TUTORIAL_URL,
-                                  defaultMode: false,
-                                ),
+                            onButtonClicked: () => launchURL(_tutorialUrl, defaultMode: false),
                             text: t.view_tutorial,
                             subWidget: CoconutButton(
                               onPressed: () {
@@ -144,6 +140,8 @@ class _TutorialScreenState extends State<TutorialScreen> {
   }
 
   Widget _splitTextWidget(List<String> splitTexts) {
+    final url = _tutorialUrl;
+    final address = url == COCONUT_TUTORIAL_URL ? splitTexts[1] : url.replaceAll(RegExp(r'^https://|/$'), '');
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -155,7 +153,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
             textAlign: TextAlign.center,
           ),
           Text(
-            splitTexts[1],
+            address,
             style: CoconutTypography.body2_14_Bold.setColor(CoconutColors.gray800),
             textAlign: TextAlign.center,
           ),

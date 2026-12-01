@@ -1,0 +1,1463 @@
+coconut_vault: "Coconut Vault"
+coconut: "Coconut"
+vault: "Vault"
+btc: "BTC"
+sats: "sats"
+bitcoin_en: "Bitcoin"
+bitcoin_kr: "Bitcoin"
+bitcoin: "Bitcoin"
+satoshi: "Satoshi"
+unit: "Satuan"
+hour: "jam"
+minute: "menit"
+second: "detik"
+am: "AM"
+pm: "PM"
+locale_datetime: "${day}/${month}/${year} ${hour}:${minute} ${dayPeriod}"
+settings: "Pengaturan"
+OK: "Oke"
+confirm: "Konfirmasi"
+complete: "Selesai"
+cancel: "Batal"
+retry: "Coba lagi"
+reset_failed: "Gagal mengatur ulang"
+close: "Tutup"
+abort: "Hentikan"
+abort_sign: "Hentikan penandatanganan"
+scan_qr: "Pindai QR"
+export_qr: "Ekspor QR"
+next: "Lanjut"
+save: "Simpan"
+select: "Pilih"
+tap: "Ketuk"
+warning: "Peringatan"
+security: "Keamanan"
+yes: "Ya"
+no: "Tidak"
+memo: "Catatan"
+stop: "Berhenti"
+start: "Mulai"
+quit: "Keluar"
+import: "Impor"
+testnet: "Testnet"
+license: "Lisensi"
+name: "Nama"
+skip: "Lewati"
+restore: "Pulihkan"
+change: "Kembalian"
+receiving: "Penerimaan"
+email_subject: "[Coconut Vault] Pertanyaan penggunaan"
+delete_vault: "Hapus dompet"
+delete_vault_description: "Menghapus dompet akan menghapus semua informasinya.\nAnda yakin ingin menghapusnya?"
+verify_security: "Memeriksa keamanan..."
+go_to_settings: "Buka pengaturan"
+sign_completion: "Ditandatangani"
+sign: "Tanda tangani"
+add_sign: "Tambah tanda tangan"
+signed_tx: "Transaksi bertanda tangan"
+sign_completed: "Penandatanganan selesai"
+stop_sign: "Hentikan penandatanganan"
+checklist: "Daftar periksa keamanan"
+mnemonic_wordlist: "Daftar kata seed phrase"
+tool: "Alat"
+tutorial: "Tutorial"
+single_sig_wallet: "Dompet tanda tangan tunggal"
+multisig_wallet: "Dompet multisig"
+extended_public_key: "Kunci publik diperluas"
+app_info: "Info aplikasi"
+inquiry_details: "Isi pertanyaan"
+license_details: "Informasi lisensi"
+external_wallet: "Dompet eksternal"
+recipient: "Alamat penerima"
+send_amount: "Jumlah yang dikirim"
+estimated_fee: "Perkiraan biaya"
+fee: "Biaya"
+total_amount: "Total yang diperlukan"
+key_list: "Daftar kunci"
+view_mnemonic: "Lihat seed phrase"
+verify_passphrase: "Periksa passphrase"
+view_app_info: "Lihat info aplikasi"
+view_all: "Lihat semua"
+view_address: "Lihat alamat"
+view_tutorial: "Lihat tutorial"
+delete_all: "Hapus semua"
+delete_one: "Hapus satu"
+name_wallet: "Dompet $name"
+one_sign_guide: "Ketuk tombol untuk menandatangani"
+bitcoin_text: "$bitcoin BTC"
+
+sign_required_amount:
+  one: "Diperlukan $n tanda tangan"
+  other: "Diperlukan $n tanda tangan"
+wallet_delete_failed: "Tidak ada dompet untuk dihapus"
+wallet_delete_failed_description: "Belum ada dompet yang disimpan, jadi tidak ada yang perlu dihapus"
+name_text_count: "($count / 20)"
+wallet_subtitle: "Kunci ke-$index dari $name"
+forgot_password: "Lupa kata sandi?"
+scan_qr_url_link: "Pindai kode QR dengan perangkat yang terhubung ke jaringan atau buka URL di atas"
+scan_qr_email_link: "Pindai kode QR dengan perangkat yang terhubung ke jaringan atau kirim email ke alamat di atas"
+developer_option: "Opsi pengembang"
+extra_count: "dan $count lainnya"
+edit: "Edit"
+descriptor: "Deskriptor"
+precautions: "Yang perlu diperhatikan"
+wallet_type: "Jenis dompet"
+mfp: "MFP"
+rescan: "Pindai ulang"
+
+watch_only_options:
+  title: "Pilih aplikasi hanya pantau"
+  coconut_wallet: "Coconut Wallet"
+  sparrow: "Sparrow"
+  nunchuk: "Nunchuk"
+  bluewallet: "BlueWallet"
+
+connectivity_state:
+  connected: "Terhubung"
+  disconnected: "Terputus"
+  enabled: "Aktif"
+  disabled: "Nonaktif"
+  active: "Aktif"
+  inactive: "Nonaktif"
+  unknown: "Tak diketahui"
+
+vault_home_screen:
+  view_all_wallets: "Lihat semua dompet"
+  view_details: "Lihat detail"
+  wallet_count: "$count item"
+  action_items:
+    sign: "Tanda tangani"
+    view_address: "Lihat alamat"
+    export_wallet: "Ekspor ke aplikasi\nhanya pantau"
+    import_multisig_wallet: "Impor dompet\nmultisig"
+    mnemonic_wordlist: "Daftar kata\nseed phrase"
+  toast:
+    wallet_added_but_not_favorite: "Dompet ditambahkan. Lihat di menu Lihat semua dompet."
+  secure_zone_checking: "Memeriksa apakah area aman dapat diakses."
+  secure_zone_check_failed: "Gagal memeriksa data aman"
+  taproot_older_to_after_backup_update_notice:
+    title: "Pembaruan cadangan"
+    description: "Sebagian teks cadangan dompet warisan telah berubah.\nPerbarui juga Coconut Wallet ke versi terbaru.\nPerubahan diterapkan otomatis setelah Coconut Wallet diperbarui.\nSetelah itu, cadangkan kembali informasi konfigurasinya."
+  taproot_older_to_after_backup_update_notice_action: "Lihat detail"
+
+vault_list_screen:
+  primary_wallet: "Dompet utama"
+  settings:
+    primary_wallet: "Jadikan dompet utama"
+    primary_wallet_disabled_description: "Dompet ini dipilih secara default saat Anda menerima atau mengirim dari beranda."
+    primary_wallet_abled_description: "Jika dompet lain dijadikan dompet utama, pengaturan ini otomatis dinonaktifkan."
+  edit:
+    wallet_list: "Edit daftar dompet"
+    star_description: "pada maksimal 5 dompet untuk menampilkannya di beranda."
+    order_description: "untuk mengubah urutan dompet."
+    delete_description: "Geser dompet ke kiri untuk menghapusnya."
+    finish: "Selesai mengedit"
+    unsaved_changes_confirm_exit: "Ada perubahan yang belum disimpan.\nTetap keluar?"
+  alert:
+    save_failed:
+      title: "Gagal menyimpan"
+      timing_delete: "Terjadi kesalahan saat menghapus dompet."
+      timing_order: "Terjadi kesalahan saat mengubah urutan dompet."
+      timing_favorite: "Terjadi kesalahan saat mengubah favorit."
+
+select_vault_bottom_sheet:
+  select_wallet: "Pilih dompet"
+
+vault_list_tab:
+  add_wallet: "Tambah dompet!"
+  top_right_icon: "Anda juga bisa mengetuk tombol + di kanan atas"
+  btn_add: "Tambah sekarang"
+
+app_unavailable_notification_screen:
+  restart_app: "Untuk menggunakan Vault,\nmulai ulang aplikasi"
+  step1: "Tutup aplikasi sepenuhnya"
+  step2: "Periksa status koneksi"
+  step3: "Buka kembali aplikasi"
+  vault_reset:
+    reset_completed: "Semua data telah dihapus"
+    step_1: "Seluruh data yang tersimpan telah dihapus"
+    step_2: "Demi keamanan, tutup aplikasi sepenuhnya"
+    step_3: "Agar lebih aman, matikan perangkat setelah menutup aplikasi"
+
+device_password_detection_screen:
+  device_password_required: "Untuk menggunakan Vault,\nAnda harus mengatur kode sandi perangkat"
+  device_password_setting_guide: "Untuk meningkatkan keamanan, gunakan kata sandi yang memadukan huruf dan angka\n\nAktifkan autentikasi biometrik agar penggunaan lebih mudah dan aman"
+  device_password_changed_question: "Apakah Anda menghapus kode sandi perangkat\nlalu mengaturnya kembali?"
+  device_password_changed_guide: "Jika kode sandi perangkat dihapus, semua informasi yang tersimpan tidak dapat digunakan lagi."
+  delete_data_to_use: "Untuk menggunakan Vault kembali, Anda harus menghapus semua data."
+  go_to_settings: "Buka pengaturan"
+  delete_data: "Hapus data"
+  ios_settings_dialog_title: "Buka pengaturan"
+  ios_settings_dialog_description: "Kebijakan iOS tidak mengizinkan layar utama Pengaturan dibuka langsung. Saat Pengaturan terbuka, buka halaman utamanya dan atur kode sandi."
+
+jail_break_detection_screen:
+  title: "Riwayat jailbreak / root terdeteksi"
+  description: "Pembatasan keamanan perangkat ini telah dinonaktifkan,\natau perangkat pernah menjalani jailbreak / root."
+  description2: "Pada perangkat seperti ini, data sensitif seperti kunci enkripsi\ndan informasi dompet mungkin sulit dilindungi dengan aman."
+  jail_break_guide_title: "Apa itu jailbreak/root?"
+  jail_break_guide_description: "Jailbreak (iOS) atau root (Android) menghapus pembatasan keamanan sistem operasi dan memberi akses bebas ke area sistem.\nPengguna mendapat kendali lebih besar, tetapi risiko paparan malware atau akses tanpa izin juga meningkat."
+  continue_anyway: "Saya tetap ingin melanjutkan"
+  delete_data: "Hapus data"
+
+bluetooth_permission_dialog:
+  title: "Izin Bluetooth"
+  description: "Coconut Vault menghentikan penggunaan aplikasi saat perangkat terhubung ke jaringan atau Bluetooth aktif untuk mengurangi risiko bocornya informasi kunci melalui komunikasi eksternal. Akses Bluetooth diperlukan untuk memeriksa apakah Bluetooth aktif."
+  request_button: "Lanjutkan"
+
+ios_bluetooth_auth_notification_screen:
+  allow_permission: "Izinkan akses Bluetooth\nuntuk memeriksa status Bluetooth"
+  guide1: "Izin Bluetooth diperlukan untuk memastikan perangkat Anda tidak terhubung ke perangkat lain"
+  guide2: "Di Pengaturan, izinkan akses Bluetooth untuk aplikasi Vault"
+
+pin_check_screen:
+  enter_password: "Masukkan kata sandi"
+  warning: "⚠︎ Vault akan diatur ulang jika kata sandi salah 3 kali"
+  dialog:
+    restart:
+      title: "Mulai ulang"
+      description: "Mulai ulang Vault?"
+
+pin_setting_screen:
+  set_password: "Untuk menggunakan Vault dengan aman,\natur kata sandi terlebih dahulu"
+  enter_again: "Masukkan sekali lagi"
+  new_password: "Masukkan kata sandi baru"
+  keep_in_mind: "Pilih kata sandi yang pasti dapat Anda ingat"
+  character_password_input: "Gunakan kata sandi teks"
+  number_password_input: "Gunakan PIN"
+
+security_self_check_screen:
+  check1: "Saya bertanggung jawab atas kunci privat saya sendiri."
+  check2: "Saya tidak mengambil tangkapan layar atau memotret layar seed phrase."
+  check3: "Saya tidak menyimpan seed phrase di lingkungan yang terhubung ke jaringan."
+  check4: "Saya memeriksa urutan dan ejaan setiap kata dalam seed phrase."
+  check5: "Saya memeriksa kembali bahwa tidak ada karakter yang tidak disengaja dalam passphrase."
+  check6: "Saya memeriksa seed phrase dan passphrase di tempat aman tanpa orang lain."
+  check7: "Saya tidak menyimpan seed phrase dan passphrase bersama-sama."
+  check8: "Saya mencoba mengirim dalam jumlah kecil sebelum menggunakan dompet."
+  check9: "Saya akan memeriksa hal-hal di atas secara berkala dan menyimpan seed phrase dengan aman."
+  check10: "Saya sudah membaca dan memahami semua hal di atas. Saya bertanggung jawab penuh atas pengelolaan kunci privat dan seed phrase saya."
+  guidance: "Anda harus menyimpan seed phrase sendiri dengan aman. Baca dan ketuk setiap pernyataan untuk melengkapi daftar periksa."
+
+tutorial_screen:
+  title1: "Ikuti tutorial agar Vault\nlebih mudah digunakan"
+  title2: "Perlu bantuan?"
+  subtitle: "Gunakan bersama tutorial"
+  content: "Masukkan di kolom alamat browser\ntutorial.coconut.onl"
+
+vault_mode_selection_screen:
+  select_mode: "Pilih mode"
+  change_mode: "Ubah mode"
+  current_using: "Sedang digunakan"
+  secure_storage_mode: "Mode penyimpanan aman"
+  secure_storage_mode_description: "Kunci Anda disimpan dengan aman.\nSetelah autentikasi dengan kata sandi, Anda dapat langsung menggunakannya untuk menandatangani."
+  signing_only_mode: "Mode khusus tanda tangan"
+  signing_only_mode_description: "Kunci tidak disimpan di Vault.\nSetiap kali membuka aplikasi, Anda harus memasukkan kunci untuk menandatangani."
+  start: "Mulai"
+  change: "Ubah"
+  mode_change_complete: "Mode berhasil diubah"
+  mode_changed_description_secrue_storage: "Mode penyimpanan aman diaktifkan.\nJika kode sandi perangkat dihapus, seed tidak dapat digunakan lagi. Cadangkan seed phrase agar dompet dapat dipulihkan dengan aman."
+  mode_changed_description_signing_only: "Mode khusus tanda tangan diaktifkan.\nSetelah menandatangani, ketuk Hapus dompet untuk menghapus seed dengan aman."
+  secure_storage_mode_warning_title: "Perhatian saat beralih ke\nmode penyimpanan aman"
+  secure_storage_mode_warning_descriptions:
+    - "Jika kode sandi ponsel dihapus, dompet yang tersimpan tidak dapat digunakan. Cadangkan seed phrase secara terpisah."
+    - "Jika sudah ada dompet yang ditambahkan, penyimpanan informasinya di perangkat bisa memerlukan waktu."
+    - "Passphrase tidak disimpan. Simpan sendiri dengan aman dan terpisah."
+  secure_storage_mode_precautions_when_first_setting:
+    - "Jika kode sandi ponsel dihapus, dompet yang tersimpan tidak dapat digunakan. Cadangkan seed phrase secara terpisah."
+  signing_only_mode_warning_title: "Perhatian saat beralih ke\nmode khusus tanda tangan"
+  signing_only_mode_warning_descriptions:
+    - "Semua informasi dompet yang tersimpan akan dihapus. Pastikan pencadangan sudah selesai sebelum beralih mode."
+    - "Setelah kata sandi diverifikasi pada langkah berikutnya, proses pengaturan ulang Vault dimulai."
+  device_password_setting_guide_understood: "Saya mengerti"
+  secure_use_guide_title: "Kode sandi perangkat diperlukan"
+  secure_use_guide_description: "Untuk menggunakan Vault dengan aman,\natur kode sandi perangkat"
+  mode_change_failed_title: "Gagal mengubah mode"
+  secure_storage_mode_conversion_failed: "Gagal beralih ke mode penyimpanan aman."
+  signing_only_mode_conversion_failed: "Gagal beralih ke mode khusus tanda tangan."
+  converting_to_secure_storage_mode_aos: "Menyimpan seed dengan aman. Selesaikan autentikasi saat diminta."
+  converting_to_secure_storage_mode_ios: "Seed akan disimpan dengan aman. Autentikasi diperlukan untuk setiap dompet tanda tangan tunggal."
+
+multisig:
+  nth_key: "Kunci ke-$index"
+  nth_key_with_name: "Kunci ke-$index - $name"
+  select_nth_key: "Pilih kunci ke-$index"
+
+psbt_confirmation_screen:
+  title: "Periksa data hasil pemindaian"
+  guide: "Periksa kembali apakah informasi yang dipindai dari Wallet sudah benar."
+  self_sending: "Transaksi ini mengirim bitcoin ke dompet Anda sendiri."
+  warning: "⚠️ PSBT ini mungkin tidak dibuat dengan dompet ini, atau transaksinya mungkin tidak memiliki saldo."
+  total_cost:
+    total: "Total $n"
+    sentence: " diperlukan"
+  output_detail_title: "Lihat detail output"
+  flow_input_title: "Input $index"
+  flow_output_title: "Output $index"
+
+psbt_scanner_screen:
+  guide: "Pindai detail pengiriman yang dibuat di Wallet atau data transaksi yang sedang ditandatangani bersama di Vault lain."
+  guide_import_psbt_0: "Pindai kode QR yang dibuat di Vault lain melalui "
+  guide_import_psbt_1: "Ekspor QR."
+  guide_single_sig_same_name: "Pindai detail pengiriman yang dibuat di Wallet. Nama dompet harus sama."
+  tooltip:
+    scan_QR_code: "Pindai kode QR pada layar $name."
+    click_button: "ketuk tombol"
+    press_button: "Tekan tombol"
+    confirm_sign_info: "Periksa detail penandatanganan"
+    seed_signer_text1: "Approve PSBT"
+    jade_text1: "tanda centang ✓"
+    coldcard_text1: "Setelah memeriksa detail penandatanganan, "
+    coldcard_text2: "ENTER"
+    coldcard_text3: "QR"
+    coldcard_text4: "Di layar PSBT Signed, "
+    coldcard_text5: "QR"
+    keystone_text1: "Geser tombol ke kanan"
+    keystone_text2: "Masukkan kata sandi"
+    krux_text1: "Sentuh layar untuk memeriksa detail penandatanganan"
+    krux_text2: "Sign to QR code"
+    krux_text3: "Pilih "
+    press_the_en: "Tekan tombol "
+    click_en: "Ketuk "
+    button_en: "."
+    auto_text: "Pindai kode QR transaksi multisig yang sedang ditandatangani."
+
+signed_transaction_qr_screen:
+  guide_multisig: "Penandatanganan multisig selesai. Pindai kode QR di bawah dengan dompet yang membuat transaksi ini."
+  guide_single_sig: "Detail pengiriman yang dibuat di 'Dompet $name' di Wallet telah ditandatangani. Pindai kode QR di bawah menggunakan Wallet."
+
+single_sig_sign_screen:
+  text: "Transaksi ini sudah ditandatangani"
+  creating_qr_code: "Membuat kode QR"
+
+signer_qr_bottom_sheet:
+  title: "Ekspor ke $name"
+  at_hww: " di $hwwType."
+  scan_the_qr: "Pindai kode QR di bawah"
+  vault_text1: "Di Vault yang menyimpan kunci ke-"
+  vault_text2: "Tanda tangani"
+  vault_text3: "Pindai kode QR di bawah."
+  vault_text4: "Di Vault yang menyimpan kunci"
+  vault_text5: "Atau, di bagian bawah layar multisig, ketuk "
+  vault_text6: " untuk memindai."
+  seedsigner_text0: "Setelah seed $mfp dimuat,\n"
+  seedsigner_text1: "Scan PSBT"
+  seedsigner_text2: "Setelah pemindaian di SeedSigner selesai, ketuk tombol "
+  seedsigner_text3: "Lanjut"
+  seedsigner_text4: " di bawah."
+  seedsigner_text5: "Setelah seed dimuat,\n"
+  jade_text0: "Saat dompet $mfp aktif,\n"
+  jade_text1: "Scan QR"
+  jade_text2: "Setelah pemindaian di Jade selesai, ketuk tombol "
+  jade_text3: "Lanjut"
+  jade_text4: " di bawah."
+  jade_text5: "Saat dompet aktif,\n"
+  coldcard_text0: "Di beranda Coldcard,\n"
+  coldcard_text1: "Ready to Sign"
+  coldcard_text2: "Setelah pemindaian di Coldcard selesai, ketuk tombol "
+  coldcard_text3: "Lanjut"
+  coldcard_text4: " di bawah."
+  keystone_text0: "Di beranda Keystone,\n"
+  keystone_text1: "Scan"
+  keystone_text2: "Setelah pemindaian di Keystone selesai, ketuk tombol "
+  keystone_text3: "Lanjut"
+  keystone_text4: " di bawah."
+  krux_text0: "Di beranda Krux,\n"
+  krux_text1: "Sign"
+  krux_text2: "PSBT"
+  krux_text3: "Load from Camera"
+  krux_text4: "Setelah pemindaian di Krux selesai, ketuk tombol "
+  krux_text5: "Lanjut"
+  krux_text6: " di bawah."
+  select: "Pilih "
+  low_density_qr: "QR sederhana"
+  high_density_qr: "QR kompleks"
+  view_bbqr: "Lihat BBQR"
+  view_ur: "Lihat UR"
+  add_to_hww:
+    title: "Tambah dompet ke $name"
+    keystone_text0: "Di kiri atas beranda, ketuk "
+    keystone_text1: "ikon dompet"
+    keystone_text2: "."
+    keystone_text3: "Add Multisig Wallet"
+    keystone_text4: "Via Camera"
+    keystone_text5: "Pindai kode QR di bawah untuk menyelesaikan penambahan dompet"
+    keystone_text6: "Wallet Profile"
+    keystone_text7: ", pilih dompet yang ditambahkan: "
+    keystone_text8: "$name"
+    keystone_text9: "Set as Current Wallet"
+    keystone_text0_en: "Di beranda, ketuk "
+    keystone_text1_en: "ikon dompet"
+    keystone_text2_en: " di kiri atas"
+    keystone_text3_en: "Add Multisig Wallet"
+    keystone_text4_en: "Via Camera"
+    keystone_text5_en: "Pindai kode QR di bawah untuk menyelesaikan penambahan dompet"
+    keystone_text6_en: "Di layar "
+    keystone_text7_en: "Wallet Profile"
+    keystone_text8_en: ", pilih dompet yang baru ditambahkan: $noInput"
+    keystone_text9_en: "$name"
+    keystone_text10_en: "Set as Current Wallet"
+    krux_text0: "Setelah seed MFP dimuat sebagai multisig / Native Segwit,\n"
+    krux_text1: "Wallet"
+    krux_text2: "Wallet Descriptor - Yes"
+    krux_text3: "Setelah pemindaian di Krux selesai, "
+    krux_text4: "Yes"
+    krux_text5: "< Back"
+    krux_text0_en: "Setelah seed $mfp dimuat sebagai multisig / Native Segwit,\n"
+    krux_text1_en: "Wallet"
+    krux_text2_en: "Wallet Descriptor - Yes"
+    krux_text3_en: "Pindai kode QR di bawah dengan Krux"
+    krux_text4_en: "Yes"
+    krux_text5_en: "< Back"
+    vault_text0: "Di Coconut Vault pada perangkat lain,\n"
+    vault_text1: "tombol Tambah dompet di bagian atas beranda"
+    vault_text2: "Dompet multisig"
+    vault_text3: "Saya memiliki data cadangan dompet"
+    vault_text4: "Pindai kode QR di bawah untuk menyelesaikan penambahan dompet"
+    vault_text0_en: "Di Coconut Vault pada perangkat lain,\n"
+    vault_text1_en: "tombol Tambah dompet di bagian atas beranda"
+    vault_text2_en: "Dompet multisig"
+    vault_text3_en: "Saya memiliki data cadangan dompet"
+    vault_text4_en: "Pindai kode QR di bawah untuk menyelesaikan penambahan dompet"
+
+unit_bottom_sheet:
+  basic_unit: "Satuan dasar"
+  header_text: "1 BTC = 100.000.000 sats"
+
+coconut_qr_scanner:
+  reading_extra_data: "Pemindaian hampir selesai\nTerus pindai hingga semua data terbaca"
+  camera_error:
+    title: "Kamera tidak dapat digunakan"
+    need_camera_permission: "Izinkan akses kamera di Pengaturan."
+
+app_info_screen:
+  powered_by_noncelab: "Dibuat oleh NonceLab."
+  category1_ask: "Ada pertanyaan?"
+  ask_to_discord: "Hubungi kami di Discord"
+  ask_to_x: "Hubungi kami di X"
+  ask_to_email: "Hubungi kami lewat email"
+  category2_opensource: "Coconut Vault bersifat sumber terbuka"
+  mit_license: "Lisensi MIT"
+  coconut_lib: "coconut_lib"
+  coconut_wallet: "coconut_wallet"
+  coconut_vault: "coconut_vault"
+  github: "GitHub"
+  contribution: "Ikut mengembangkan proyek sumber terbuka"
+  tos_and_policy: "Ketentuan dan kebijakan"
+  terms_of_service: "Ketentuan layanan"
+  privacy_policy: "Kebijakan privasi"
+  license: "Lisensi sumber terbuka"
+  version_and_date: "CoconutVault ver. $version (dirilis $releasedAt)"
+  inquiry: "Isi pertanyaan"
+
+read_file_view_screen:
+  mit_license: "LISENSI MIT"
+  contribution: "Ikut mengembangkan proyek sumber terbuka"
+
+license_screen:
+  text1: "Coconut Vault menggunakan lisensi MIT. Hak cipta dimiliki NonceLab Inc., Republik Korea. Teks lengkap lisensi MIT tersedia di "
+  text2: ".\n\nBerikut informasi hak cipta perangkat lunak pihak ketiga yang disertakan dalam aplikasi ini. Jika ada pertanyaan, hubungi kami melalui "
+  text3: "."
+
+mnemonic_word_list_screen:
+  search_mnemonic_word: "Cari dengan huruf Latin atau angka"
+  result: "Hasil pencarian untuk '$text'"
+  such_no_result: "Tidak ada hasil pencarian"
+
+settings_screen:
+  use_biometric: "Gunakan biometrik"
+  change_password: "Ubah kata sandi"
+  set_password: "Atur kata sandi"
+  advanced_user: "Pengguna lanjutan"
+  use_passphrase: "Gunakan passphrase"
+  change_account: "Ubah nomor akun"
+  change_account_description: "Ubah nilai account dalam m/84’/0’/account’"
+  information: "Informasi"
+  toast:
+    no_enrolled_biometrics: "Belum ada biometrik yang terdaftar di perangkat ini"
+  dialog:
+    need_biometrics_setting_title: "Izinkan biometrik"
+    need_biometrics_setting_desc: "Periksa pengaturan biometrik."
+    btn_move_to_setting: "Buka pengaturan"
+    use_passphrase_title: "Gunakan passphrase"
+    use_passphrase_description: "Menggunakan passphrase\nsama dengan membuat\ndompet baru. Jika digunakan\nsecara keliru, bitcoin Anda\nbisa hilang selamanya."
+    use_passphrase_btn: "Saya mengerti"
+    change_account_title: "Ubah nomor akun"
+    disable_change_account_title: "Nonaktifkan perubahan nomor akun"
+    change_account_description: "Mengubah nomor akun\nakan menampilkan dompet lain.\nJika nomor akun terlupa,\nbitcoin Anda mungkin sulit ditemukan."
+    disable_change_account_description: "Jika perubahan nomor akun dinonaktifkan,\nnomor akun yang saat ini dipilih\nakan disimpan sebagai pilihan akhir.\n\nLanjutkan?"
+    change_account_btn: "Saya mengerti"
+    disable_change_account_btn: "Konfirmasi"
+
+lite_onboarding_screen:
+  skip: "Lewati"
+  start: "Mulai"
+  image_placeholder: "Gambar sedang disiapkan"
+  page_1:
+    label: "MUAT"
+    title: "Muat dompet untuk menandatangani"
+    description: "Muat informasi dompet untuk menyiapkan penandatanganan"
+  page_2:
+    label: "TANDA TANGANI"
+    title: "Periksa dan tanda tangani"
+    description: "Periksa detail transaksi, lalu tanda tangani"
+  page_3:
+    label: "HAPUS"
+    title: "Hapus setelah selesai menandatangani"
+    description: "Anda dapat menghapus informasi dompet yang dimuat kapan saja"
+
+welcome_screen:
+  screen_1_title: "Mulailah di lingkungan yang aman"
+  screen_1_description: "Untuk menggunakan Vault dengan aman,\nsemua koneksi nirkabel harus dinonaktifkan"
+  screen_1_button: "Periksa lingkungan"
+  screen_2_title: "Daftar periksa keamanan"
+  screen_2_description: "Semua koneksi harus dinonaktifkan\nsebelum Coconut Vault dapat dimulai"
+  screen_2_button: "Lanjut"
+  screen_3_title: "Lingkungan aman sudah siap"
+  screen_3_description: "Sekarang Anda bisa memulai\nCoconut Vault"
+  screen_3_button: "Mulai"
+  setting_guide: "Lihat cara mengatur ⓘ"
+  bluetooth_manual_check: "Saya sudah memeriksa sendiri bahwa Bluetooth nonaktif"
+  bottom_sheet_title: "Cara mengatur"
+  recommendation: "Sebaiknya gunakan ponsel tanpa layanan seluler yang dikhususkan untuk aplikasi Coconut Vault"
+  airplane_mode_on:
+    title: "Aktifkan mode pesawat"
+    description_ios: "Geser ke bawah dari kanan atas layar → Pusat Kontrol → ketuk ikon mode pesawat"
+    description_android: "Geser ke bawah dari bagian atas layar → panel Pengaturan Cepat → ketuk ikon mode pesawat untuk mengaktifkannya\\n※ Koneksi jaringan, Bluetooth, dan jaringan seluler akan dinonaktifkan"
+  wifi_off:
+    title: "Nonaktifkan Wi-Fi"
+    description_ios: "Pusat Kontrol → ketuk ikon Wi-Fi"
+    description_android: "Panel Pengaturan Cepat → ketuk ikon Wi-Fi untuk menonaktifkannya"
+  mobile_data_off:
+    title: "Nonaktifkan data seluler (LTE / 5G)"
+    description_ios: "Pengaturan → Seluler → matikan Data Seluler\\n"
+    description_android: "Panel Pengaturan Cepat → ketuk ikon jaringan seluler untuk menonaktifkannya\\n"
+  bluetooth_off:
+    title: "Nonaktifkan Bluetooth"
+    description_ios: "Pengaturan → Bluetooth → matikan Bluetooth"
+    description_android: "Panel Pengaturan Cepat → ketuk ikon Bluetooth untuk menonaktifkannya"
+    additional:
+      title: "ⓘ Perhatian saat mengatur Bluetooth di iOS"
+      highlight:
+        - "tidak membedakan"
+        - "Bluetooth nonaktif"
+        - "koneksi terputus"
+      description: "Sesuai kebijakan sistem, iOS tidak membedakan antara Bluetooth nonaktif dan koneksi terputus. Untuk penggunaan yang aman, sebaiknya matikan Bluetooth sepenuhnya di Pengaturan."
+      control_center_off:
+        title: "Koneksi terputus"
+        description: "Bluetooth dimatikan dari Pusat Kontrol. Koneksi baru diblokir, tetapi koneksi yang sudah ada mungkin tetap aktif"
+      absolutely_off:
+        title: "Bluetooth nonaktif (disarankan)"
+        description: "Bluetooth dimatikan sepenuhnya dari Pengaturan. Semua koneksi eksternal diblokir"
+  developer_mode_off: "Nonaktifkan mode pengembang"
+  developer_mode_description: "1. Pengaturan → Sistem → Opsi pengembang\n2. Matikan sakelar"
+  network: "Jaringan"
+  bluetooth: "Bluetooth"
+  developer_option: "Opsi pengembang"
+
+taproot:
+  taproot_inheritance_wallet: "Dompet warisan Taproot"
+  parent_wallet: "Dompet induk"
+  child_wallet: "Dompet anak"
+  common:
+    prepare_key_option1_title: "Buat dengan\nseed phrase baru"
+    prepare_key_option1_desc: "Buat seed phrase baru\nkhusus untuk dompet warisan"
+    prepare_key_option2_title: "Buat dengan\nseed phrase yang sudah ada"
+    prepare_key_option2_desc: "Buat dompet induk Taproot\ndengan seed phrase yang Anda simpan"
+    create_new_wallet_title: "Bagaimana Anda ingin membuat dompet?"
+    existing_mnemonic_title: "Pilih cara menggunakan seed phrase Anda"
+    new_option1: "Lempar koin"
+    new_option2: "Lempar dadu"
+    new_option3: "Buat otomatis"
+    existing_option1: "Pilih dari\nVault ini"
+    existing_option1_toast: "Tidak ada dompet tanda tangan tunggal yang dapat diimpor"
+    existing_option2: "Masukkan seed phrase"
+    existing_option3: "Pindai Seed QR"
+    wallet_type: "Jenis dompet"
+    taproot_single_sig_wallet: "Dompet tanda tangan tunggal Taproot"
+    mfp: "MFP"
+    legacy_wallet_title: "Dompet yang dibuat di Coconut Vault versi $version atau sebelumnya"
+    legacy_wallet_description: "Muat kembali dompet persis seperti saat dibuat di versi tersebut"
+    first_address: "Alamat pertama"
+    first_address_description: "Pastikan alamat ini sama dengan alamat yang pernah Anda gunakan untuk menerima bitcoin"
+    requires_wallet_version: "Dapat diimpor di Coconut Wallet versi $version atau lebih baru"
+    requires_vault_version: "Dapat diimpor di Coconut Vault versi $version atau lebih baru"
+  sync_qr_screen:
+    title: "Ekspor ke Vault lain"
+    description: "Bagikan dompet ini agar dapat digunakan di Vault lain."
+    coconut_vault: " Coconut Vault"
+    guide:
+      coconut: " ikon Tambah dompet di beranda"
+      inheritance: "Dompet warisan Taproot → Saya sudah memiliki dompet warisan"
+      common: "Pindai kode QR di bawah."
+  taproot_creation_option:
+    parent_creation_title: "Saya adalah orang tua"
+    parent_creation_description: "Saya akan mengatur syarat pewarisan untuk dompet saya"
+    child_creation_title: "Saya adalah anak"
+    child_creation_description: "Saya akan menyiapkan dompet yang dapat digunakan setelah waktu yang ditentukan"
+    prepared_creation_title: "Saya sudah memiliki dompet warisan"
+    prepared_creation_description: "Saya akan mengimpor dompet yang sudah dibuat"
+  parent_creation_screen:
+    title: "Buat dompet induk"
+    child_wallet_title: "Buat dompet anak"
+    inheritance_wallet_title: "Buat dompet warisan"
+    creation_intro_title_1: "Untuk dompet yang akan Anda gunakan,"
+    creation_intro_title_2: "siapkan syarat pewarisannya"
+    step_1:
+      title_1: "Untuk dompet induk,"
+      title_2: "berapa kunci yang ingin digunakan?"
+      single_sig_wallet: "Dompet tanda tangan tunggal"
+      wallet_usable_with_single_key: "Anda dapat menggunakan dompet sehari-hari dengan satu kunci"
+      single_sig_how_to_prepare_key_title_1: "Untuk dompet induk tanda tangan tunggal,"
+      single_sig_how_to_prepare_key_title_2: "bagaimana Anda akan menyiapkan kuncinya?"
+      single_sig_select_from_vault_title_1: "Pilih seed phrase"
+      single_sig_select_from_vault_title_2: "yang tersimpan di Vault ini"
+      single_sig_select_from_vault_dialog_title: "Buat dompet induk Taproot\ndengan seed phrase ini?"
+      single_sig_select_from_vault_dialog_description: "Dompet yang sudah ada tetap tersimpan. Dompet induk Taproot baru akan dibuat dari seed phrase yang sama."
+      single_sig_select_from_vault_dialog_action: "Lanjutkan"
+      multisig_wallet: "Dompet multisig"
+      wallet_usable_after_signed_all: "Kedua dompet induk harus menandatangani agar dana dapat digunakan"
+      multisig_start_with_another_vault_title_1: "Di Vault lain, mulai juga"
+      multisig_start_with_another_vault_title_2: "pembuatan dompet induk"
+      multisig_start_with_another_vault_description_1: "Dompet induk multisig"
+      multisig_start_with_another_vault_description_2: "harus disiapkan bersama pada setiap Vault"
+      multisig_how_to_prepare_key_title_1: "Untuk dompet induk multisig,"
+      multisig_how_to_prepare_key_title_2: "bagaimana Anda akan menyiapkan kuncinya?"
+      multisig_qr_title_1: "Di Vault yang menyimpan dompet induk lain,"
+      multisig_qr_title_2: "pindai kode QR ini"
+      multisig_list_title_1: "Ketuk tombol dompet induk di bawah"
+      multisig_list_title_2: "untuk memindai dompet induk tambahan"
+      multisig_list_description_1: "Ketuk dompet Anda"
+      multisig_list_description_2: "untuk melihat kode QR-nya"
+      parent_wallet: "Dompet induk $index$masterFingerprintSuffix"
+      device_auth_dialog_title: "Autentikasi perangkat"
+      device_auth_dialog_description: "Lakukan autentikasi perangkat untuk mengakses seed phrase yang tersimpan di area amannya."
+      same_parent_wallet_dialog_title: "Dompet induk sudah ditambahkan"
+      same_parent_wallet_dialog_description: "Dompet ini sama dengan dompet induk 1. Pindai lagi?"
+      multisig_scanner_title_1: "Pindai dompet induk\nyang dibuat di Vault lain"
+      multisig_internal_key_prepared_title_1: "Dompet induk multisig"
+      multisig_internal_key_prepared_title_2: "sudah siap"
+    step_2:
+      return_dialog_title: "Atur ulang dompet induk"
+      return_dialog_description: "Dompet induk yang baru dibuat akan diatur ulang. Anda yakin ingin melanjutkan?"
+      creation_script_path_intro_title_1: "Untuk pewarisan,"
+      creation_script_path_intro_title_2: "tambahkan dompet anak"
+      creation_script_path_import: "Impor"
+      creation_script_path_import_description: "Hubungkan dompet anak\nyang dibuat di Vault lain"
+      creation_script_path_create: "Buat dompet anak"
+      creation_script_path_create_description: "Dompet dapat dibuat di Vault ini dan diserahkan nanti"
+      import_scanner_title_1: "Pindai informasi dompet anak"
+      import_scanner_title_2: "yang disiapkan di Vault lain"
+      imported_script_path_title: "Dompet anak telah diimpor"
+      created_script_path_title: "Dompet anak telah dibuat"
+      imported_script_path_description_1: "Dompet ini yang akan menerima warisan"
+      imported_script_path_description_2: "Waktu penggunaannya ditentukan pada langkah berikutnya"
+      create_dialog_title: "Buat di Vault ini?"
+      create_dialog_description: "Seed phrase yang dibuat harus diserahkan dengan aman. Sebaiknya jangan digunakan untuk keperluan lain"
+      create_script_path_how_to_prepare_title_1: "Bagaimana Anda ingin"
+      create_script_path_how_to_prepare_title_2: "menyiapkan dompet anak?"
+      import_again: "Impor kembali"
+      same_child_wallet_as_parent_dialog_title: "Sama dengan dompet induk"
+      same_child_wallet_as_parent_dialog_description_scan: "Dompet ini tidak bisa dijadikan dompet anak. Pindai dompet lain."
+      same_child_wallet_as_parent_dialog_description_select: "Dompet ini tidak bisa dijadikan dompet anak. Pilih dompet lain."
+      same_child_wallet_as_parent_dialog_description_enter: "Dompet ini tidak bisa dijadikan dompet anak. Masukkan dompet lain."
+      child_wallet_reset_dialog_title: "Atur ulang dompet anak"
+      child_wallet_reset_dialog_description: "Dompet anak yang baru ditambahkan akan diatur ulang. Anda yakin ingin melanjutkan?"
+    step_3:
+      set_timelock_title_1: "Mulai kapan dompet anak"
+      set_timelock_title_2: "boleh digunakan?"
+      set_timelock_description_1: "Setelah waktu tersebut, dompet anak juga"
+      set_timelock_description_2: "bisa digunakan untuk mengirim bitcoin"
+    step_4:
+      title_1: "Dompet warisan Taproot"
+      title_2: "sudah siap"
+      timeline:
+        created_parent_wallet: "Dompet induk telah dibuat"
+        set_child_wallet: "Dompet anak telah diatur"
+        set_child_wallet_timelock: "Waktu penggunaan dompet anak telah diatur"
+        active_child_wallet: "Dompet anak menjadi aktif"
+        time_after: "Setelah $date"
+        maybe_later: "Nanti saja"
+        export_wallet_info: "Ekspor info dompet"
+      complete:
+        title_1: "Di Coconut Wallet atau Vault lain,"
+        title_2: "pindai kode QR ini"
+        title_3: "untuk mencadangkan informasi dompet"
+    created_parent_wallet: "Dompet induk telah dibuat"
+    set_child_wallet: "Dompet anak telah diatur"
+    set_child_period: "Waktu penggunaan dompet anak telah diatur"
+    avtive_child_wallet: "Dompet anak menjadi aktif"
+    singlesig_wallet_with_mfp: "Dompet tanda tangan tunggal | MFP: $mfp"
+    taproot_wallet_with_mfp: "Dompet Taproot | MFP: $mfp"
+  child_creation_screen:
+    title: "Buat dompet anak"
+    step1:
+      title1: "Siapkan dompet yang dapat digunakan"
+      title2: "setelah waktu yang ditentukan"
+    step2:
+      title1: "Bagaimana Anda ingin"
+      title2: "menyiapkan dompet anak?"
+      option1_title: "Buat dengan\nseed phrase baru"
+      option1_desc: "Buat seed phrase baru\nkhusus untuk dompet warisan"
+      option2_title: "Buat dengan\nseed phrase yang sudah ada"
+      option2_desc: "Buat dompet Taproot\ndengan seed phrase yang Anda simpan"
+    step3:
+      title_new: "Bagaimana Anda ingin membuat dompet?"
+      single_sig_select_from_vault_title_1: "Pilih seed phrase"
+      single_sig_select_from_vault_title_2: "yang tersimpan di Vault ini"
+      single_sig_select_from_vault_dialog_title: "Buat dompet anak Taproot\ndengan seed phrase ini?"
+      single_sig_select_from_vault_dialog_description: "Dompet yang sudah ada tetap tersimpan. Dompet anak Taproot baru akan dibuat dari seed phrase yang sama."
+      single_sig_select_from_vault_dialog_action: "Lanjutkan"
+      new_option1: "Lempar koin"
+      new_option2: "Lempar dadu"
+      new_option3: "Buat otomatis"
+      existing_option1: "Pilih dari\nVault ini"
+      existing_option2: "Masukkan seed phrase"
+      existing_option3: "Pindai Seed QR"
+      device_auth_dialog_title: "Autentikasi perangkat"
+      device_auth_dialog_description: "Lakukan autentikasi perangkat untuk mengakses seed phrase yang tersimpan di area amannya."
+    step4:
+      taproot_single_sig_wallet: "Dompet tanda tangan tunggal Taproot"
+      taproot_multisig_wallet: "Dompet multisig Taproot"
+      title1: "Dompet anak sudah siap"
+      title2: "Agar dapat digunakan di dompet induk,"
+      title3: "ekspor informasi dompet"
+      return_dialog_title: "Kembali ke langkah sebelumnya?"
+      return_dialog_description: "Dompet anak yang baru dibuat akan diatur ulang. Anda yakin ingin melanjutkan?"
+    step5:
+      title1: "Pindai dompet warisan"
+      title2: "untuk mengimpornya"
+    step6:
+      title1: "Cocok dengan dompet dalam syarat pewarisan"
+      title2: "Tidak cocok dengan dompet warisan"
+    step7:
+      title1: "Dompet warisan Taproot"
+      title2: "sudah siap"
+      timeline:
+        created_wallet: "Dompet telah dibuat"
+        exported_to_parent: "Diekspor ke dompet induk"
+        imported_inheritance_info: "Informasi dompet warisan telah diimpor"
+        active_inheritance_wallet: "Syarat pewarisan mulai berlaku"
+        singlesig_description: "Dompet tanda tangan tunggal | MFP: $mfp"
+        taproot_description: "Dompet Taproot | MFP: $mfp"
+        single_sig_wallet: "Dompet induk tanda tangan tunggal"
+        multisig_wallet: "Dompet induk multisig"
+        time_after: "Setelah $date"
+  setup_summary_card:
+    signer_configuration: "Susunan penanda tangan"
+    inheritance_condition: "Syarat pewarisan"
+  participant_card:
+    me: "Saya"
+    signer: "Penanda tangan"
+    co_signer: "Penanda tangan bersama"
+    beneficiary: "Penanda tangan bersyarat"
+    locktime_after: "Setelah ${dateTime}"
+  taproot_import_screen:
+    title: "Impor dompet warisan"
+    step1:
+      title1: "Informasi dompet warisan yang telah disiapkan"
+      title2: "akan diimpor"
+    step2:
+      title1: "Pindai dompet warisan"
+      invalid_wallet_sync_data: "Informasi dompet warisan tidak valid"
+    step3:
+      title1: "Dompet warisan telah diimpor"
+    step4:
+      title1: "Di dompet ini,"
+      title2: "pilih peran Anda"
+      description: "Hubungkan dompet yang sesuai dengan peran Anda untuk menggunakannya"
+      signer: "penanda tangan"
+      beneficiary: "ahli waris"
+    step6:
+      title_match_inheritance_wallet: "Cocok dengan dompet warisan"
+      description_signer: "Pilih kartu untuk mendaftarkan kunci dompet induk tambahan"
+      description_beneficiary: "Pilih kartu untuk mendaftarkan kunci dompet anak tambahan"
+      title_doesnt_match_inheritance_wallet: "Tidak cocok dengan dompet warisan"
+      enter_again: "Masukkan lagi"
+      return_dialog_title: "Kembali ke layar sebelumnya?"
+      return_dialog_parent_role: "Induk"
+      return_dialog_child_role: "Anak"
+      return_dialog_description: "Informasi dompet $role akan dihapus. Anda yakin ingin kembali?"
+      parent_wallet: "Dompet induk"
+    step7:
+      title1: "Dompet warisan Taproot"
+      title2: "sudah siap"
+    timeline:
+      inheritance_wallet_imported: "Dompet warisan telah diimpor"
+      set_child_wallet: "Dompet anak telah diatur"
+      set_child_wallet_timelock: "Waktu penggunaan dompet anak telah diatur"
+      active_child_wallet: "Dompet anak menjadi aktif"
+      time_after: "Setelah $date"
+      maybe_later: "Nanti saja"
+      export_wallet_info: "Ekspor info dompet"
+      single_parent_wallet_with_name: "$name | Dompet induk tanda tangan tunggal"
+      multi_parent_wallet_with_name: "$name | Dompet induk multisig"
+      signer_wallet_added: "Dompet penanda tangan ditambahkan"
+      taproot_wallet_with_mfp: "Dompet Taproot | MFP: $mfp"
+      inheritance_wallet_added: "Dompet ahli waris ditambahkan"
+      inheritance_wallet_restored: "Dompet warisan telah dipulihkan"
+      inheritance_wallet_activation: "Syarat pewarisan mulai berlaku"
+      inheritance_wallet_activated: "Syarat pewarisan sudah berlaku"
+      active_after: "Setelah ${dateTime}"
+
+mnemonic_coin_flip_screen:
+  title: "Buat seed phrase"
+  guide: "Lempar koin, lalu pilih sisi yang muncul"
+  words_passphrase: " kata, passphrase "
+  use: "aktif"
+  do_not: "nonaktif"
+  enter_passphrase: "Masukkan passphrase Anda"
+  coin_head: "Depan"
+  coin_tail: "Belakang"
+
+mnemonic_dice_roll_screen:
+  title: "Buat seed phrase"
+  guide1: "Setelah melempar dadu,\npilih sisi yang muncul sesuai urutan🎲"
+  guide2: "Nilai acak yang terkumpul sudah cukup!\nAnda tidak perlu melempar dadu lagi🎲"
+  words_passphrase: " kata, passphrase "
+  use: "aktif"
+  do_not: "nonaktif"
+  enter_passphrase: "Masukkan passphrase Anda"
+
+mnemonic_confirm_screen:
+  title: "Periksa kembali"
+  description: "Dompet akan dibuat dengan informasi ini"
+  passphrase_character_total_count: " (total $count karakter)"
+  warning:
+    contains_space_character: "⚠︎ Terdapat karakter spasi"
+    long_passphrase: "⚠︎ Passphrase panjang: gulir sampai bawah untuk memeriksa semuanya"
+  btn_confirm_completed: "Selesai memeriksa"
+
+mnemonic_generate_screen:
+  title: "Seed phrase baru"
+  select_word_length: "Pilih jumlah kata"
+  twelve: "12 kata"
+  twenty_four: "24 kata"
+  use_passphrase: "Gunakan passphrase?"
+  ensure_backup: "Saya sudah memastikan seed phrase telah dicadangkan"
+  word_passphrase: " kata, passphrase "
+  use: "aktif"
+  do_not: "nonaktif"
+  enter_passphrase: "Masukkan passphrase Anda"
+  passphrase_not_matched: "Passphrase tidak cocok"
+  memorable_passphrase_guide: "Passphrase yang akan selalu Anda ingat"
+  passphrase_confirm_guide: "Periksa passphrase"
+  backup_guide: "Cadangkan seed phrase di tempat yang aman"
+  backup_complete: "Pencadangan selesai"
+  warning: "Simpan passphrase yang Anda masukkan dengan aman agar tidak bocor"
+  passphrase_warning: "Ada karakter yang tidak dapat dimasukkan di dompet perangkat keras lain: $words"
+  passphrase_warning_space: "Terdapat spasi."
+  passphrase_warning_normalization: "Aplikasi lain mungkin memulihkan dompet yang berbeda."
+  regenerate: "Buat ulang"
+
+passphrase_textfield:
+  title: "Masukkan passphrase Anda"
+  passphrase_hidden: "Sembunyikan passphrase"
+  passphrase_visible: "Tampilkan passphrase"
+
+entropy_bits_bottom_sheet:
+  iancoleman_guide: "Di situs Ian Coleman, pilih "
+  options:
+    dice: "Valid entropy values → Dice [1-6] "
+    binary: "Valid entropy values → Binary [0-1] "
+  select_option: "lalu periksa nilainya."
+
+passphrase_wallet_selection:
+  title: "Dompet mana yang Anda cari?"
+  description: "Setiap aplikasi mungkin memproses passphrase ini dengan cara berbeda."
+  option_standard: "Metode bawaan (sama seperti di Sparrow dan aplikasi dompet lain)"
+  option_legacy: "Dompet yang dibuat di Coconut Vault versi $version atau sebelumnya"
+
+mnemonic_import_screen:
+  title: "Pulihkan"
+  enter_mnemonic_phrase: "Masukkan seed phrase"
+  put_spaces_between_words: "Pisahkan kata dengan spasi"
+  use_passphrase: "Gunakan passphrase"
+  enter_passphrase: "Masukkan passphrase Anda"
+  need_advanced_mode: "⚠︎ Untuk menggunakan passphrase, buka Pengaturan dan aktifkan 'Gunakan passphrase'"
+  open_settings: "Buka pengaturan"
+  recommended_words: "Saran kata"
+  words_24: "24 kata"
+  words_12: "12 kata"
+
+mnemonic_view_screen:
+  security_guide: "Periksa seed phrase di tempat yang aman"
+  warning_title: "Seed phrase adalah kunci dompet Anda"
+  warning_guide: "Siapa pun yang mengetahui kata-kata ini dapat mengambil seluruh bitcoin Anda. Pastikan tidak ada orang lain atau kamera di sekitar Anda."
+  warning_btn: "Saya mengerti"
+  alert:
+    failed_get_secret:
+      title: "Gagal memuat seed phrase"
+
+mnemonic_verify_screen:
+  title: "Verifikasi seed phrase"
+  select_word: "Pilih kata ke-${index}"
+  not_correct: "Tidak cocok"
+
+select_vault_type_screen:
+  title: "Tambah dompet"
+  single_sig: "Dompet ini menyimpan satu seed phrase"
+  multisig: "Dompet ini memerlukan sejumlah tanda tangan yang ditentukan"
+  taproot: "Dompet ini menyiapkan syarat pewarisan untuk saat diperlukan"
+  empty_key: "Tidak ada kunci yang dapat digunakan di Vault ini"
+  loading_keys: "Memuat kunci yang tersimpan di Vault"
+
+vault_creation_options_screen:
+  coin_flip: "Saya akan membuatnya sendiri dengan melempar koin"
+  dice_roll: "Saya akan membuatnya sendiri dengan melempar dadu"
+  auto_generate: "Buatkan di aplikasi"
+  import_mnemonic: "Saya sudah memiliki seed phrase yang digunakan"
+  seed_qr: "Saya menyimpan kode Seed QR"
+
+seed_qr_import_screen:
+  title: "Pindai kode Seed QR"
+  error_title: "Kesalahan pemindaian"
+  error_message: "Terjadi kesalahan saat memindai kode Seed QR. Coba lagi."
+  format_error_title: "Kesalahan format"
+  format_error_message: "Format kode Seed QR salah. Coba lagi."
+  guide: "Pindai kode Seed QR. (21x21 atau 25x25)"
+
+seed_qr_confirmation_screen:
+  title: "Periksa seed phrase"
+  check_mnemonic: "Periksa seed phrase Anda"
+  passphrase_toggle: "Gunakan passphrase"
+  passphrase_text_field_placeholder: "Masukkan passphrase Anda"
+
+vault_name_icon_setup_screen:
+  title: "Atur nama"
+  saving: "Menyimpan"
+
+assign_signers_screen:
+  create_multisig_wallet_by_quorum: "Membuat dompet $requiredSignatureCount/$totalSignatureCount"
+  data_verifying: "Memverifikasi data"
+  use_internal_key: "Gunakan kunci di Vault ini"
+  select_key_option: "Pilih jenis kunci"
+  import_from_other_vault: "Impor dari Vault lain"
+  import_from_hww: "Impor dari dompet perangkat keras"
+  hardware_wallet_type_selection: "Pilih dompet perangkat keras"
+
+hardware_wallet_type:
+  vault: "Coconut Vault"
+  keystone3pro: "Keystone 3 Pro"
+  keystone: "Keystone"
+  seedsigner: "SeedSigner"
+  jade: "Jade"
+  coldcard: "Coldcard"
+  krux: "Krux"
+
+multisig_creation_options_screen:
+  new_multisig: "Saya akan membuat dompet baru"
+  import_bsms: "Saya memiliki data cadangan dompet"
+
+multisig_sign_screen:
+  loading_overlay: "Membuat data penandatanganan"
+  dialog:
+    preparation:
+      title: "Siapkan $name"
+      description_for_vault: "Untuk menandatangani dengan Vault lain, Anda harus menambahkan data BSMS (dompet multisig) ke Vault yang menyimpan kunci tersebut. Tampilkan kode QR BSMS?"
+      description: "Untuk menandatangani dengan $hwwType, Anda harus menambahkan data BSMS (dompet multisig) ke $hwwType yang menyimpan kunci tersebut. Tampilkan kode QR BSMS?"
+    signature_update:
+      title: "Perbarui tanda tangan"
+      description: "Tanda tangan diperbarui."
+    signature_failed:
+      title: "Gagal menandatangani"
+    signature_update_failed:
+      title: "Gagal memperbarui tanda tangan"
+  creating_qr_code: "Membuat kode QR"
+  select_signer_hardware_wallet: "Pilih perangkat"
+  exception:
+    not_segwit: "Format transaksi tidak didukung. (noSegwit)"
+    invalid_sign_error: "Informasi tanda tangan tidak valid. Coba lagi."
+    needs_more_signature: "Penandatanganan transaksi ini belum selesai."
+    no_signature: "Tidak ada informasi tanda tangan."
+
+import_confirmation_screen:
+  guide1: "Pastikan $hwwType"
+  guide2: "data yang diimpor dari $hwwType "
+  guide3: "sesuai."
+  scan_info: "Data hasil pemindaian"
+  memo: "Catatan"
+  placeholder: "Tambahkan catatan singkat untuk kunci ini"
+  other_vault: "Vault lain"
+multisig_wallet_creation: "Buat dompet multisig"
+
+multisig_quorum_selection_screen:
+  total_key_count: "Jumlah kunci"
+  required_signature_count: "Jumlah tanda tangan yang diperlukan"
+  quorum_category:
+    loss_tolerant: "Tahan kehilangan"
+    balanced: "Seimbang"
+    high_security: "Keamanan tinggi"
+  quorum_message:
+    loss_tolerant: "Satu kunci saja cukup untuk mengirim dana.\nKonfigurasi ini tahan terhadap kehilangan, tetapi jika satu kunci bocor, seluruh dana terancam."
+    balanced: "Konfigurasi yang disarankan untuk perlindungan terhadap kehilangan dan pencurian.\nAnda cukup memiliki $m kunci untuk mengirim dana."
+    high_security: "Anda harus memiliki $m kunci untuk mengirim dana.\nKonfigurasi ini tahan terhadap pencurian, tetapi sulit dikelola."
+    highest_security: "Semua kunci harus tersedia untuk mengirim dana.\nKonfigurasi ini paling tahan terhadap pencurian, tetapi sulit dikelola."
+
+signer_scanner_bottom_sheet:
+  title: "Perbarui tanda tangan"
+  guide: "Sudah menambahkan tanda tangan di Vault lain? Untuk memperbarui informasi, pindai kode QR transaksi yang sudah mendapat tanda tangan tambahan."
+
+bsms_scanner_base:
+  paste: "Impor dengan menempelkan"
+
+coordinator_bsms_config_scanner_screen:
+  guide1: "Coconut Vault mendukung BSMS (BIP-129), standar untuk mengelola multisig dengan aman."
+  guide2: "Pindai kode QR BSMS."
+  error_title: "Format tidak valid"
+  error_message: "Data BSMS tidak valid.\nPindai kembali kode QR yang benar."
+
+bsms_scanner_screen:
+  import_bsms: "Impor informasi kunci"
+  import_multisig_wallet: "Impor dompet multisig"
+  select: "Pilih"
+  press_button: "Tekan tombol"
+  guide1_1: "Anda dapat mengimpor dompet multisig yang dibuat di Vault lain."
+  guide1_2: "Di beranda Vault lain,"
+  guide1_3: "Dompet multisig"
+  guide1_4: "Ekspor ke Vault lain"
+  guide1_5: "Pindai kode QR yang muncul di layar."
+  coconut_vault:
+    guide2_1: "Di beranda Vault yang menyimpan kunci yang ingin digunakan,"
+    guide2_2: "dompet"
+    guide2_3: "Gunakan sebagai kunci multisig"
+    guide2_4: ", lalu pindai kode QR yang muncul di layar."
+  keystone3pro:
+    guide2_1: "Kompatibel dengan Keystone 3 Pro."
+    guide2_2: "Di beranda Keystone"
+    guide2_3: "ikon dompet di kiri atas"
+    guide2_4: "Show/Export xPub"
+    guide2_5: "Multisig Wallet"
+    guide2_6: "opsi Native Segwit"
+    guide2_7: "Pindai kode QR dari"
+  seedsigner:
+    guide2_1: "Setelah menambahkan seed,"
+    guide2_2: "Export Xpub"
+    guide2_3: "Multisig - Native Segwit"
+    guide2_4: "BlueWallet"
+    guide2_5: "Setelah membaca pesan, pilih"
+    guide2_6: "I Understand > Export Xpub"
+  jade:
+    guide2_1: "Saat berstatus"
+    guide2_2: "Active,"
+    guide2_3: "Options"
+    guide2_4: "Wallet"
+    guide2_5: "Export Xpub"
+    guide2_6: "Wallet: Singlesig"
+    guide2_7: "Multisig"
+    guide2_8: "Kembali setelah beralih ke"
+  cold_card:
+    guide2_1: "Settings"
+    guide2_2: "Multisig Wallets"
+    guide2_3: "Export XPUB"
+    guide2_4: "Enter"
+    guide2_5: "0, lalu tekan Enter"
+    guide2_6: "QR"
+  krux:
+    guide2_1: "Setelah menambahkan seed phrase"
+    guide2_2: "Custom"
+    guide2_3: "Policy Type > Multisig"
+    guide2_4: "< Back"
+    guide2_5: "Load Wallet"
+    guide2_6: "XPUB Export"
+    guide2_7: "ZPUB - QR"
+    guide2_7_regtest: "VPUB - QR"
+
+bsms_paste_screen:
+  import_bsms: "Masukkan teks BSMS"
+  back_scan: "Kembali ke pemindaian QR"
+  error_message: "Masukkan teks BSMS yang valid."
+
+address_list_screen:
+  title: " · Alamat"
+  address_index: "Alamat - $index"
+
+export_detail_screen:
+  title: "Detail ekspor"
+  info_copied: "Detail telah disalin"
+
+coordinator_bsms_qr_screen:
+  guide:
+    text1: "Bagikan dompet ini agar dapat digunakan di Vault lain."
+    text2: "Dompet ini mengikuti standar pengelolaan multisig yang aman (BIP-129, BSMS)."
+    text3: "Semua kunci yang diperlukan untuk menandatangani tersimpan dengan aman di Vault ini."
+    text4: "Kunci **$gen** yang diperlukan untuk dompet multisig ini tersimpan di Vault lain."
+
+multi_sig_memo_bottom_sheet:
+  imported_wallet_memo: "Catatan dompet eksternal"
+  placeholder: "Tulis catatan."
+
+multi_sig_setting_screen:
+  edit_memo: "Edit catatan"
+  add_memo: "Tambah catatan"
+  export_menu:
+    export_wallet: "Ekspor dompet"
+    share_bsms: "Bagikan ke Vault lain"
+    share_bsms_description: "Bagikan dompet ini agar dapat digunakan di Vault lain."
+    export_watch_only_wallet: "Ekspor ke aplikasi hanya pantau"
+    export_watch_only_wallet_description: "Ekspor ke aplikasi yang hanya dapat melihat saldo dan alamat"
+    export_to_coconut_wallet: "Ekspor ke Coconut Wallet"
+    export_to_coconut_wallet_description: "Dapat digunakan bersama dompet hanya pantau"
+    backup_wallet_data: "Cadangkan data dompet"
+    backup_wallet_data_description: "Ekspor data cadangan BSMS yang diperlukan untuk memulihkan dompet jika perangkat hilang atau diganti"
+    guide:
+      text1: "Ini adalah data cadangan BSMS untuk memulihkan dompet jika perangkat hilang atau diganti."
+      text2: "Setelah menambahkan dompet $name ke Coconut Wallet, Anda dapat melihat informasi yang sama di 'Lihat data cadangan dompet' pada layar detail dompet."
+  tooltip:
+    one: "Dompet multisig ini memerlukan tanda tangan\ndari $n kunci di antara $total kunci."
+    other: "Dompet multisig ini memerlukan tanda tangan\ndari $n kunci di antara $total kunci."
+  add_key: "Tambah kunci"
+  add_key_option: "Opsi penambahan kunci"
+  input_mnemonic_word: "Masukkan kata-kata seed phrase"
+  scan_seed_qr: "Pindai Seed QR"
+  add_signer:
+    title: "Pilih perangkat"
+    coconut_vault: "Coconut Vault"
+    keystone3pro: "Keystone 3 Pro"
+    seed_signer: "SeedSigner"
+    jade: "Jade"
+    cold_card: "Coldcard"
+    krux: "Krux"
+  popup:
+    title: "$name dipilih"
+    description: "Saat penandatanganan multisig, panduan akan mengikuti pengaturan $name."
+    button: "Saya mengerti"
+
+select_export_type_screen:
+  title: "Ekspor ke aplikasi hanya pantau"
+
+signer_bsms_screen:
+  coconut_guide: "Di Coconut Vault lain, buka Buat dompet multisig → Impor informasi kunci, lalu pindai kode QR ini. Kode ini mendaftarkan data BSMS publik untuk kunci ini dan tidak berisi seed phrase atau kunci privat."
+  nunchuk_guide: "Di bilah navigasi bawah Nunchuk, pilih Keys → tambah kunci (+) → Generic Airgap → Continue → Scan QR, lalu pindai kode QR di bawah."
+  sparrow_guide: "Di Sparrow, buat dompet Multi Signature · Native Segwit, lalu pindai kode QR ini lewat xPub / Watch Only Wallet → Scan di keystore. Kode ini mendaftarkan kunci publik dan informasi derivasinya tanpa menyertakan seed phrase atau kunci privat."
+  bluewallet_guide: "Di BlueWallet, buat dompet multisig Native Segwit, lalu pindai kode QR ini lewat Vault Key → Import → Scan. Kode ini mendaftarkan kunci publik dan informasi derivasinya tanpa menyertakan seed phrase atau kunci privat."
+  guide1_1: "Anda sedang membuat dompet multisig di Vault lain!"
+  guide1_2: "Pindai kode QR di bawah dari layar impor di Vault lain."
+
+sync_to_wallet_screen:
+  title: "Ekspor $name"
+  guide:
+    multisig: "Multisig"
+    coconut: " ikon Tambah dompet di beranda"
+    sparrow_singlesig:
+      guide0_1: "Dari menu"
+      guide1_1: "Import Wallet"
+      guide2_1: "Keystone"
+      guide3_1: "atau ketuk tombol xPub/Watch Only Wallet, lalu "
+    nunchuk:
+      guide1_1: "Menu bawah"
+      guide1_2_singlesig: "Keys"
+      guide1_2_multisig: "Home"
+      guide2_1_siglesig: "Ketuk tombol + di kanan atas"
+      guide2_1_multisig: "Tambah dompet"
+      guide3_1_singlesig: "Keystone"
+      guide3_1_multisig: "Recover existing wallet"
+      guide4_1_singlesig: "Continue - Scan Qr"
+      guide4_1_multisig: "Recover using QR code"
+    bluewallet:
+      guide1_1: "Di beranda BlueWallet, ketuk + di kanan atas"
+      guide2_1: "Import Wallet"
+      guide3_1: "Scan or import a file"
+    common: "pindai kode QR di bawah."
+
+wallet_info_screen:
+  taproot_older_to_after_backup_update_dialog:
+    title: "Pemberitahuan pembaruan cadangan dompet warisan"
+    step1_title: "1. Jika Anda menyimpan data cadangan dompet warisan yang sudah ada di tempat lain, perbarui salinan itu dengan data cadangan baru."
+    step1_description: "Pilih 'Ekspor dompet' > periksa dan salin data cadangan terbaru di 'Bagikan ke Vault lain' > simpan di tempat yang aman"
+    step2_title: "2. Perbarui Coconut Wallet ke versi $version atau lebih baru."
+    step2_description: "Data dompet warisan yang ditambahkan ke Coconut Wallet juga perlu diperbarui. Perubahan diterapkan otomatis saat aplikasi diperbarui."
+    why_title: "Q. Mengapa ini berubah?"
+    why_description: "Data cadangan dibuat sesuai aturan Miniscript. Penanda 'after' seharusnya menunjukkan kapan ahli waris mulai dapat menggunakan bitcoin. Sebelumnya, penanda 'older' digunakan secara keliru.\n\nKesalahan ini hanya menyangkut cara penulisan data cadangan. Alamat, aset, dan syarat pewarisan yang sudah diatur tidak terpengaruh. Anda tetap bisa menggunakan dompet sesuai pengaturan awal tanpa membuat dompet baru."
+    confirm: "Saya mengerti"
+
+taproot_vault_detail_screen:
+  signer: "Saya adalah penanda tangan dompet ini. Saya bisa menggunakan dompet ini sehari-hari."
+  cosigner: "Saya adalah penanda tangan bersama dompet ini. Saya harus menandatangani bersama penanda tangan lain untuk menggunakan asetnya."
+  heir: "Saya adalah ahli waris dompet ini. Saya bisa menggunakan asetnya setelah waktu yang ditentukan."
+
+vault_menu_screen:
+  export_wallet: "Ekspor dompet"
+  view_xpub: "Lihat kunci publik diperluas"
+  title:
+    view_info: "Info $name"
+    view_address: "Lihat alamat"
+    export_xpub: "Ekspor info dompet"
+    single_sig_sign: "Tanda tangani"
+    multisig_sign: "Tanda tangani multisig"
+    use_as_multisig_signer: "Gunakan sebagai kunci multisig"
+    import_bsms: "Impor dompet multisig"
+  description:
+    view_single_sig_info: "Lihat seed phrase dan informasi lain yang tersimpan"
+    view_multisig_info: "Lihat informasi dompet multisig"
+    import_bsms: "Tambahkan informasi dompet multisig yang menggunakan kunci ini"
+    view_address: "Periksa alamat $name"
+    export_xpub: "Tambahkan dompet hanya pantau ke Wallet"
+    sign: "Pindai dan tanda tangani data yang dibuat di Wallet"
+    use_as_multisig_signer: "Gunakan kunci ini untuk menyusun dompet multisig"
+
+vault_settings:
+  used_in_multisig: "Sedang digunakan di dompet multisig"
+  of: " dari "
+  nth: "$index"
+  key: "Kunci "
+
+verify_passphrase_screen:
+  title: "Periksa passphrase"
+  description: "Masukkan passphrase yang Anda ingat"
+  enter_passphrase: "Masukkan passphrase"
+  start_verification: "Mulai pemeriksaan"
+  loading_description: "Memeriksa apakah\npassphrase sudah benar"
+  result_title_success: "Passphrase benar!"
+  result_description_success: "Informasi dompet yang sama berhasil dipulihkan dengan passphrase yang Anda masukkan."
+  mfp: "MFP"
+  xpub: "XPub"
+  result_title_failure: "Passphrase tidak cocok"
+  result_description_failure: "Passphrase yang Anda masukkan tidak dapat memulihkan dompet yang sama."
+  saved_mfp: "MFP tersimpan"
+  recovered_mfp: "MFP hasil pemulihan"
+
+passphrase_check_screen:
+  title: "Masukkan passphrase"
+  enter_passphrase: "Masukkan passphrase Anda"
+  passphrase_error: "Periksa kembali passphrase Anda"
+  alert:
+    failed:
+      title: "Gagal memeriksa passphrase"
+
+multisig_signer_bsms_export_screen:
+  fail_bsms: "Gagal memuat BSMS"
+
+taproot_sign_screen:
+  exceptions:
+    mixed_path_psbt_error: "PSBT Taproot tidak didukung.\nPSBT yang mencampurkan tanda tangan key path dan script path tidak didukung."
+    update_sign_fail: "Gagal memperbarui tanda tangan"
+    format_exception:
+      invalid_psbt_format: "Format PSBT tidak valid."
+      transaction_mismatch: "Informasi transaksi tidak cocok."
+      different_wallet: "Transaksi ini milik dompet lain."
+      participant_mismatch: "Informasi peserta MuSig2 tidak cocok."
+      no_signature: "Tidak ada informasi tanda tangan. Pastikan penandatanganan di dompet induk lain sudah selesai."
+      no_other_signer_sig: "Tanda tangan dari dompet induk lain tidak ditemukan."
+      nonce_missing: "Data nonce saya tidak ditemukan."
+      nonce_tampered: "Data nonce saya telah diubah tanpa izin."
+  musig2_sign:
+    appbar_title:
+      sign_with_other_signer: "Tanda tangani dengan dompet induk lain"
+      update_sign: "Perbarui tanda tangan"
+    guide:
+      please_bring_key: "Ketuk tombol di bawah untuk mengambil informasi kunci untuk penandatanganan."
+      please_do_next: "Ketuk tombol di bawah untuk melanjutkan ke langkah berikutnya."
+      scan_with_other_signer: "Pindai kode QR di bawah dengan dompet induk lain, lalu tanda tangani. Setelah selesai, pindai kembali kode QR yang dihasilkan."
+      scan_other_signer_qr: "Pindai kode QR yang dihasilkan dompet induk lain setelah penandatanganan selesai."
+      please_sign: "Ketuk tombol di bawah untuk menandatangani."
+      scan_with_first_signer: "Pindai kode QR di bawah dengan dompet induk yang memulai penandatanganan."
+      first_sign_completed: "Penandatanganan pertama selesai. Pindai kode QR di bawah dengan dompet induk lain untuk menyelesaikan penandatanganan."
+    button:
+      prepare_sign: "Siapkan penandatanganan"
+      ready: "Siap"
+
+bottom_sheet:
+  view_mit_license: "Lihat teks lengkap lisensi MIT"
+  contact_by_email: "Hubungi lewat email"
+  ask_about_license: "[Vault] Pertanyaan tentang lisensi"
+  mnemonic_backup: "Cadangkan seed phrase\nyang baru dibuat."
+  mnemonic_backup_and_confirm_passphrase: "Cadangkan seed phrase yang baru dibuat,\nlalu periksa passphrase."
+  account_settings:
+    title: "Atur nomor akun"
+    description: "Pastikan Anda mengingat nomor akun"
+    placeholder: "Masukkan nomor akun"
+    account_error_message: "Masukkan nilai antara 0 dan 2.147.483.647."
+  verify_passphrase:
+    title: "Periksa passphrase"
+    description: "Periksa passphrase Anda untuk mengubah nomor akun"
+    placeholder: "Masukkan passphrase Anda"
+    passphrase_error_message: "Passphrase tidak cocok. Masukkan kembali."
+  date_picker:
+    select_date: "Pilih tanggal"
+    time: "Waktu"
+    placeholder: "Pilih tanggal dan waktu"
+
+permission:
+  biometric:
+    ask_to_use: "Gunakan autentikasi biometrik untuk membuka kunci?"
+    proceed_biometric_auth: "Lakukan autentikasi biometrik."
+    required: "Izin biometrik diperlukan."
+    denied: "Izin biometrik ditolak."
+    how_to_allow: "Untuk membuka kunci dengan biometrik,\nizinkan akses biometrik di Pengaturan > Coconut Vault."
+    btn_move_to_setting: "Buka pengaturan"
+  secure_zone_authentication:
+    title: "Akses modul keamanan"
+    description: "Autentikasi diperlukan untuk mengakses modul keamanan."
+  android_security_folder_auth:
+    description: "‼️ Jika Anda menggunakan Folder Aman, Anda harus melakukan autentikasi dengan PIN, pola, atau kata sandi."
+
+alert:
+  delete_vault:
+    title: "Hapus dompet"
+    description: "Jika dompet dihapus tanpa cadangan seed phrase, bitcoin di dalamnya tidak akan pernah bisa dipulihkan. Anda yakin ingin menghapusnya?"
+  delete_vault_failed:
+    title: "Gagal menghapus dompet"
+    description: "Gagal menghapus dompet. Coba lagi."
+  forgot_password:
+    title: "Lupa kata sandi?"
+    description1: "Mengatur ulang kata sandi juga akan mengatur ulang Vault. Tetap atur ulang?"
+  exit_sign:
+    title: "Akhiri penandatanganan"
+    description: "Penandatanganan akan diakhiri dan Anda akan kembali ke beranda.\nAnda yakin ingin keluar?"
+  stop_sign:
+    title: "Hentikan penandatanganan"
+    description: "Riwayat penandatanganan akan hilang.\nAnda yakin ingin berhenti?"
+  reselect:
+    title: "Pilih kembali"
+    description: "Semua informasi yang dimasukkan akan hilang.\nAnda yakin ingin memilih kembali?"
+  back:
+    title: "Kembali"
+    description: "Semua informasi yang dimasukkan akan hilang.\nAnda yakin ingin kembali ke layar sebelumnya?"
+  empty_vault:
+    title: "Tidak ada kunci yang dapat digunakan"
+    description: "Buat dompet tanda tangan tunggal baru untuk digunakan?"
+  quit_creating_mutisig_wallet:
+    title: "Hentikan pembuatan dompet multisig"
+    description: "Anda yakin ingin berhenti membuat dompet?"
+  reset_nth_key:
+    title: "Atur ulang kunci ke-$index"
+    description: "Hapus informasi kunci yang dipilih?"
+  stop_importing:
+    title: "Hentikan impor"
+    description: "Informasi yang dipindai akan hilang.\nAnda yakin ingin menghentikan impor?"
+  duplicate_key:
+    title: "Kunci ini sudah ditambahkan"
+    description: "Impor kunci lain yang belum ditambahkan"
+  same_wallet:
+    title: "Ini salah satu dompet Anda"
+    description: "Dompet ini sama dengan '$name'"
+  include_internal_key:
+    title: "Jumlah dompet eksternal melebihi batas"
+    description: "Gunakan minimal 1 kunci dari Vault ini"
+  wallet_creation_failed:
+    title: "Gagal membuat dompet"
+    description: "Informasi tidak valid"
+  stop_generating_mnemonic:
+    title: "Hentikan pembuatan seed phrase"
+    description: "Hentikan pembuatan seed phrase?"
+    reselect: "Pilih kembali"
+    confirm: "Konfirmasi"
+  stop_importing_mnemonic:
+    title: "Hentikan pemulihan"
+    description: "Hentikan pemulihan?"
+  erase_all_entered_so_far: "Anda yakin ingin menghapus semua informasi\nyang sudah dimasukkan?"
+  erase_all_entered_mnemonic:
+    title: "Hapus semua"
+    description: "Hapus semua kata seed phrase\nyang sudah dimasukkan?"
+  finish_signing:
+    title: "Selesaikan penandatanganan transaksi"
+    description: "Jika layar ini ditutup, informasi tanda tangan akan hilang.\nAnda yakin ingin keluar?"
+  secure_module_use_biometrics:
+    title: "Informasi autentikasi biometrik"
+    description: "Biometrik tidak digunakan untuk membuka kunci aplikasi. Namun, autentikasi biometrik dapat diminta secara otomatis saat mengakses informasi yang disimpan di modul keamanan."
+  auth_canceled_when_decrypt:
+    title: "Autentikasi perangkat dibatalkan"
+    description_view_mnemonic: "Anda harus melakukan autentikasi perangkat untuk mengambil informasi dari area aman."
+    description_export: "Akses ke area aman diperlukan untuk memastikan passphrase dompet yang akan diekspor sudah benar. Pemeriksaan ini membantu mencegah bitcoin terkirim ke dompet yang salah."
+    description_passphrase_verify: "Akses ke area aman diperlukan untuk memeriksa apakah passphrase yang dimasukkan sudah benar."
+  auth_canceled_when_encrypt:
+    title: "Autentikasi perangkat dibatalkan"
+    description: "Anda harus melakukan autentikasi perangkat untuk menyimpan informasi dompet di area aman."
+  bsms_network_mismatch:
+    title: "BSMS tidak valid"
+    description_when_mainnet: "BSMS ini untuk testnet."
+    description_when_testnet: "BSMS ini untuk mainnet."
+
+toast:
+  clipboard_copied: "Disalin ke papan klip"
+  back_exit: "Tekan tombol kembali sekali lagi untuk keluar"
+  scroll_down: "Gulir ke bawah untuk memeriksa semuanya"
+  data_updated: "Informasi sudah diperbarui! Sinkronkan dengan Wallet agar tidak tertukar."
+  name_already_used: "Nama tidak dapat diubah ke nama yang sudah digunakan"
+  name_already_used2: "Nama yang sudah digunakan tidak dapat dipilih"
+  name_multisig_in_use: "Dompet ini digunakan dalam dompet multisig sehingga tidak dapat dihapus"
+  mnemonic_already_added: "Dompet ini sudah ditambahkan"
+  mnemonic_copied: "Seed phrase disalin"
+  multisig_already_added: "Dompet multisig ini sudah ditambahkan. ($name)"
+  home_vault_min_one: "Minimal 1 dompet harus tampil di beranda"
+  no_wallet_to_delete: "Tidak ada dompet untuk dihapus"
+
+errors:
+  invalid_qr_title: "Format tidak valid"
+  invalid_qr: "Kode QR tidak valid.\nPeriksa kembali."
+  invalid_single_sig_qr_error: "Kode QR tidak valid. Coba lagi."
+  invalid_network_type_error: "Jenis jaringan kunci publik diperluas tidak cocok"
+  invalid_multisig_qr_error: "Kode QR tidak valid.\nDi layar informasi dompet multisig yang ingin diimpor, pindai kode QR dari “Lihat informasi konfigurasi dompet”."
+  unsupport_bsms_version_error: "Versi BSMS tidak didukung. Hanya BSMS 1.0 yang didukung."
+  unsupport_derivation_path_error: "Jalur derivasi khusus tidak didukung"
+  duplicate_multisig_registered_error: "Dompet multisig sudah terdaftar"
+  pin_incorrect_error: "Kata sandi tidak cocok"
+  duplicate_pin_error: "Kata sandi sudah digunakan"
+  pin_processing_error: "Terjadi masalah saat memproses"
+  pin_incorrect_with_remaining_attempts_error: "Anda dapat mencoba lagi sebanyak $count kali"
+  remaining_times_away_from_reset_error: "Tersisa $count percobaan sebelum pengaturan ulang"
+  pin_max_attempts_exceeded_error: "Vault tidak dapat digunakan"
+  restart_vault: "Mulai ulang Vault"
+  retry_after: "Coba lagi setelah $time"
+  invalid_word_error: "Periksa kata berikut $filter"
+  invalid_mnemonic_phrase: "Seed phrase tidak valid"
+  different_wallet: "Dompet ini berbeda"
+  data_loading_error: "Terjadi kesalahan saat memuat data"
+  data_not_found_error: "Tidak ada data"
+  cannot_sign_error: "Transaksi ini tidak dapat ditandatangani"
+  invalid_sign_error: "Informasi tanda tangan tidak valid. Coba lagi."
+  scan_error: "[Gagal memindai] $error"
+  sign_error: "[Gagal menandatangani]: $error"
+  device_info_unavailable_error: "Tidak dapat memuat info perangkat: $error"
+  camera_permission_error: "Akses kamera belum diizinkan"
+  creation_error: "Gagal membuat"
+  export_error: "Gagal mengekspor"
+  scan_error_title: "Pemindaian gagal"
+  psbt_parsing_error: "Gagal membaca PSBT: $error"
+  not_related_multisig_wallet_error: "Dompet multisig yang diimpor tidak memakai kunci dari dompet yang Anda pilih."
+  vault_not_found_error: "Tidak ada dompet yang dapat menandatangani"
+  user_cancelled_auth: "Pengguna membatalkan autentikasi perangkat."
+  unexpected_error_title: "Terjadi kesalahan"
+  sign_failed: "Gagal menandatangani"
+
+exceptions:
+  seed_invalidated:
+    title: "Dompet tidak dapat digunakan"
+    description: "Dompet yang tersimpan tidak dapat digunakan lagi. Hapus dompet, lalu pulihkan menggunakan seed phrase yang sudah dicadangkan."
+  needs_multisig_setup: "Tambahkan dompet multisig terlebih dahulu untuk menandatangani dengan dompet $name."
+  taproot_inheritance_needs_legacy_wallet: "Dompet asal transaksi ini memakai kunci yang sama dengan dompet $name, tetapi dibuat di Coconut Vault versi $version atau sebelumnya. Aktifkan 'Dompet yang dibuat di Coconut Vault versi $version atau sebelumnya', lalu buat kembali dompet."
+  taproot_inheritance_needs_wallet_update: "Transaksi ini dibuat di Coconut Wallet yang tidak cocok dengan dompet $name. Perbarui Coconut Wallet ke versi $version atau lebih baru, lalu buat ulang transaksi."
+  account_change_failed:
+    title: "Gagal mengubah akun"
+  taproot:
+    invalid_psbt_sign_type:
+      key_path: "Transaksi ini dapat ditandatangani dengan dompet induk"
+      script_path: "Transaksi ini dapat ditandatangani dengan dompet anak"
+  transaction:
+    already_has_sign: "Transaksi ini sudah berisi informasi tanda tangan."
+    already_signed: "Transaksi ini sudah selesai ditandatangani."
+    muSig2:
+      already_has_nonce_with_this: "Dompet ini sudah menambahkan nonce ke transaksi ini."
+  unsupported_psbt_state: "Status PSBT ini tidak didukung."
+
+tooltip:
+  mfp: "Nilai unik untuk dompet ini.\nDisebut juga sidik jari master (MFP)."
+
+language:
+  thai: "ไทย"
+  korean: "한국어"
+  english: "English"
+  japanese: "日本語"
+  chinese: "中文"
+  spanish: "Español"
+  french: "Français"
+  german: "Deutsch"
+  italian: "Italiano"
+  portuguese: "Português"
+  russian: "Русский"
+  indonesian: "Bahasa Indonesia"
+
+general:
+  title: "Umum"
+  language: "Bahasa"
+  number_format: "Format angka"

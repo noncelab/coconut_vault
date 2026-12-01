@@ -15,12 +15,14 @@ class QrcodeBottomSheet extends StatefulWidget {
     this.qrcodeTopWidget,
     this.title,
     this.fromAppInfo = false,
+    this.scaleTitleDown = false,
   });
 
   final String qrData;
   final Widget? qrcodeTopWidget;
   final String? title;
   final bool fromAppInfo;
+  final bool scaleTitleDown;
 
   @override
   State<QrcodeBottomSheet> createState() => _QrcodeBottomSheetState();
@@ -40,11 +42,28 @@ class _QrcodeBottomSheetState extends State<QrcodeBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final title = widget.title ?? '';
     return ClipRRect(
       borderRadius: CoconutBorder.defaultRadius,
       child: Scaffold(
         backgroundColor: CoconutColors.white,
-        appBar: CoconutAppBar.build(title: widget.title ?? '', context: context, isBottom: true),
+        appBar: CoconutAppBar.build(
+          title: title,
+          context: context,
+          isBottom: true,
+          customTitle:
+              widget.scaleTitleDown
+                  ? FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      title,
+                      style: CoconutTypography.body1_16.setColor(CoconutColors.onPrimary(CoconutTheme.brightness())),
+                      softWrap: false,
+                      maxLines: 1,
+                    ),
+                  )
+                  : null,
+        ),
         body: SafeArea(
           child: SingleChildScrollView(
             child: Container(

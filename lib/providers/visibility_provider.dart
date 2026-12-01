@@ -78,14 +78,14 @@ class VisibilityProvider extends ChangeNotifier {
     try {
       final languageCode = WidgetsBinding.instance.platformDispatcher.locale.languageCode.toLowerCase();
       final language = _toSupportedAppLanguage(languageCode);
-      // 이전 버전은 자동 감지한 언어를 저장하지 않아, 기존 태국어 기기의 영어를 보존해야 합니다.
-      if (language == AppLanguage.th &&
-          (prefs.isContainsKey(SharedPrefsKeys.kNumberFormatPreset) ||
-              prefs.isContainsKey(SharedPrefsKeys.hasShownStartGuide))) {
-        return AppLanguage.en;
-      }
-      if (language == AppLanguage.th) {
-        // 숫자 포맷이 기존 설치 흔적으로 저장되기 전에 새 태국어 선택을 보존합니다.
+      const languagesWithStartupMigration = {AppLanguage.es, AppLanguage.de, AppLanguage.th, AppLanguage.id};
+      if (languagesWithStartupMigration.contains(language)) {
+        // 자동 감지 언어를 저장하지 않던 버전에서 사용하던 영어를 보존합니다.
+        if (prefs.isContainsKey(SharedPrefsKeys.kNumberFormatPreset) ||
+            prefs.isContainsKey(SharedPrefsKeys.hasShownStartGuide)) {
+          return AppLanguage.en;
+        }
+        // 새 설치는 숫자 포맷을 기록하기 전에 자동 감지한 언어를 저장합니다.
         prefs.setString(SharedPrefsKeys.kLanguage, language.code);
       }
       return language;

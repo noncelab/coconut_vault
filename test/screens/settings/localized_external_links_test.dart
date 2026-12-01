@@ -1,4 +1,3 @@
-import 'package:coconut_vault/constants/external_links.dart';
 import 'package:coconut_vault/localization/strings.g.dart';
 import 'package:coconut_vault/providers/connectivity_provider.dart';
 import 'package:coconut_vault/screens/common/qrcode_bottom_sheet.dart';
@@ -49,7 +48,9 @@ void main() {
     await LocaleSettings.setLocale(AppLocale.en);
   });
 
+  const localesWithEnglishLinks = {'es', 'de', 'th', 'id'};
   for (final locale in AppLocale.values) {
+    final usesEnglishLinks = localesWithEnglishLinks.contains(locale.languageCode);
     for (final privacy in [false, true]) {
       testWidgets(
         '${locale.name}: ${privacy ? 'privacy' : 'terms'} QR selects the correct language',
@@ -70,8 +71,10 @@ void main() {
           final qr = tester.widget<QrcodeBottomSheet>(find.byType(QrcodeBottomSheet));
           final expected =
               privacy
-                  ? (locale == AppLocale.th ? 'https://www.coconut.onl/en/privacy' : PRIVACY_POLICY_URL)
-                  : (locale == AppLocale.th ? 'https://www.coconut.onl/en/tos' : TERMS_OF_SERVICE_URL);
+                  ? (usesEnglishLinks
+                      ? 'https://www.coconut.onl/en/privacy'
+                      : 'https://www.noncelab.com/coconut/privacy')
+                  : (usesEnglishLinks ? 'https://www.coconut.onl/en/tos' : 'https://www.noncelab.com/coconut/tos');
           expect(qr.qrData, expected);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
@@ -93,16 +96,19 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final expectedAddress = locale == AppLocale.th ? 'tutorial.coconut.onl/en' : 'tutorial.coconut.onl';
-      expect(find.textContaining(expectedAddress), findsOneWidget);
-      if (locale == AppLocale.th) expect(find.text('tutorial.coconut.onl'), findsNothing);
+      final expectedAddress = switch (locale.languageCode) {
+        'ja' => 'tutorial.coconut.onl を入力',
+        _ => usesEnglishLinks ? 'tutorial.coconut.onl/en' : 'tutorial.coconut.onl',
+      };
+      expect(find.text(expectedAddress), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     }, skip: locale == AppLocale.th && !hasThaiTestFont);
 
-    testWidgets('${locale.name}: tutorial opens the English page only for Thai', (tester) async {
+    testWidgets('${locale.name}: tutorial opens the correct page', (tester) async {
       await LocaleSettings.setLocale(locale);
       final connectivity = ConnectivityProvider(hasSeenGuide: false);
+      addTearDown(connectivity.dispose);
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: connectivity,
@@ -117,10 +123,9 @@ void main() {
       expect(connectivity.isNetworkOn, isTrue);
       await tester.tap(find.text(t.view_tutorial));
       await tester.pumpAndSettle();
-      expect(launched, [locale == AppLocale.th ? 'https://tutorial.coconut.onl/en/' : COCONUT_TUTORIAL_URL]);
+      expect(launched, [usesEnglishLinks ? 'https://tutorial.coconut.onl/en/' : 'https://tutorial.coconut.onl/']);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
-      connectivity.dispose();
     }, skip: locale == AppLocale.th && !hasThaiTestFont);
   }
 }

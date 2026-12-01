@@ -18,10 +18,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_platfor
 void main() {
   final binding = TestWidgetsFlutterBinding.ensureInitialized();
 
-  setUp(() async {
-    binding.platformDispatcher.localeTestValue = const Locale('th', 'TH');
-    await LocaleSettings.instance.loadAllLocales();
-  });
+  setUpAll(() => LocaleSettings.instance.loadAllLocales());
 
   tearDown(() async {
     binding.platformDispatcher.clearLocaleTestValue();
@@ -42,19 +39,29 @@ void main() {
     return provider;
   }
 
-  test('Thai is selectable after Japanese and has its own locale and SVO order', () async {
-    final thai = AppLanguage.fromCode('th');
-    expect(thai.code, 'th');
-    expect(AppLanguage.displayValues.map((language) => language.code), ['ko', 'en', 'ja', 'th']);
-    expect(thai.appLocale.languageCode, 'th');
-    expect(thai.hasEnglishWordOrder, isTrue);
+  const languageNames = {
+    'ko': '한국어',
+    'en': 'English',
+    'ja': '日本語',
+    'es': 'Español',
+    'de': 'Deutsch',
+    'th': 'ไทย',
+    'id': 'Bahasa Indonesia',
+  };
+
+  test('all seven selectable languages have their own locale, autonym and word order', () async {
+    expect(AppLanguage.displayValues.map((language) => language.code), orderedEquals(languageNames.keys));
+    expect(AppLocale.values.map((locale) => locale.languageCode), unorderedEquals(languageNames.keys));
     for (final locale in AppLocale.values) {
       await LocaleSettings.setLocale(locale);
-      expect(thai.displayName, 'ไทย');
+      for (final entry in languageNames.entries) {
+        final language = AppLanguage.fromCode(entry.key);
+        expect(language.appLocale.languageCode, entry.key);
+        expect(language.displayName, entry.value);
+        expect(language.hasEnglishWordOrder, !const {'ko', 'ja'}.contains(entry.key));
+      }
     }
     expect(AppLanguage.fromCode('unsupported'), AppLanguage.en);
-    expect(AppLanguage.ko.hasEnglishWordOrder, isFalse);
-    expect(AppLanguage.ja.hasEnglishWordOrder, isFalse);
   });
 
   test('Thai translations load asynchronously and keep Gregorian ASCII dates', () async {
@@ -71,178 +78,199 @@ void main() {
     }
   });
 
+  const newlySupportedDeviceLocales = [
+    (Locale('es', 'ES'), NumberFormatPreset.commaDecimal),
+    (Locale('de', 'DE'), NumberFormatPreset.commaDecimal),
+    (Locale('th', 'TH'), NumberFormatPreset.dotDecimal),
+    (Locale('id', 'ID'), NumberFormatPreset.commaDecimal),
+  ];
+
   for (final signingOnly in [false, true]) {
     group(signingOnly ? 'Lite / signing-only' : 'Full / secure storage', () {
-      test('new Thai installation requests its language write before number format', () async {
-        final originalStore = SharedPreferencesStorePlatform.instance;
-        addTearDown(() {
-          SharedPreferences.resetStatic();
-          SharedPreferencesStorePlatform.instance = originalStore;
+      for (final (deviceLocale, preset) in newlySupportedDeviceLocales) {
+        final code = deviceLocale.languageCode;
+
+        group('$deviceLocale device', () {
+          setUp(() {
+            binding.platformDispatcher.localeTestValue = deviceLocale;
+          });
+
+          test('first startup saves the chosen language before the number-format preset', () async {
+            final originalStore = SharedPreferencesStorePlatform.instance;
+            addTearDown(() {
+              SharedPreferences.resetStatic();
+              SharedPreferencesStorePlatform.instance = originalStore;
+            });
+            SharedPreferences.setMockInitialValues({});
+            final store = _RecordingPreferencesStore();
+            SharedPreferencesStorePlatform.instance = store;
+            await SharedPrefsRepository().init();
+            final provider = VisibilityProvider(isSigningOnlyMode: signingOnly, setLocale: (locale) async => locale);
+            addTearDown(provider.dispose);
+
+            expect(store.writes, [
+              'flutter.${SharedPrefsKeys.kLanguage}=$code',
+              'flutter.${SharedPrefsKeys.kNumberFormatPreset}=${preset.name}',
+            ]);
+          });
+
+          test('first startup saves the language while translations are still loading', () async {
+            SharedPreferences.setMockInitialValues({});
+            await SharedPrefsRepository().init();
+            final loading = Completer<AppLocale>();
+            final requestedLocales = <AppLocale>[];
+            final provider = VisibilityProvider(
+              isSigningOnlyMode: signingOnly,
+              setLocale: (locale) {
+                requestedLocales.add(locale);
+                return loading.future;
+              },
+            );
+            addTearDown(() async {
+              loading.complete(AppLocale.en);
+              await Future<void>.delayed(Duration.zero);
+              provider.dispose();
+            });
+
+            expect(loading.isCompleted, isFalse);
+            expect(requestedLocales.map((locale) => locale.languageCode), [code]);
+            expect(provider.appLanguage.code, code);
+            expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), code);
+          });
+
+          test('first startup saves the language and restores it after restart', () async {
+            final provider = await initialize(signingOnly, {});
+            addTearDown(provider.dispose);
+            expect(provider.appLanguage.code, code);
+            expect(LocaleSettings.currentLocale.languageCode, code);
+            expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), code);
+            expect(provider.numberFormatPreset, preset);
+            expect(provider.isBtcUnit, isTrue);
+
+            await LocaleSettings.setLocale(AppLocale.en);
+            final restarted = VisibilityProvider(isSigningOnlyMode: signingOnly);
+            addTearDown(restarted.dispose);
+            await Future<void>.delayed(Duration.zero);
+            expect(restarted.appLanguage.code, code);
+            expect(LocaleSettings.currentLocale.languageCode, code);
+            expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), code);
+          });
+
+          for (final legacyPrefs in <Map<String, Object>>[
+            {SharedPrefsKeys.kNumberFormatPreset: 'dotDecimal'},
+            {SharedPrefsKeys.hasShownStartGuide: true},
+            {SharedPrefsKeys.hasShownStartGuide: false},
+          ]) {
+            test('existing automatic English is preserved with $legacyPrefs', () async {
+              final provider = await initialize(signingOnly, legacyPrefs);
+              addTearDown(provider.dispose);
+              expect(provider.appLanguage, AppLanguage.en);
+              expect(LocaleSettings.currentLocale, AppLocale.en);
+              expect(SharedPrefsRepository().isContainsKey(SharedPrefsKeys.kLanguage), isFalse);
+            });
+          }
+
+          test('failed locale initialization retains the requested language for restart', () async {
+            final requestedCodes = <String>[];
+            final provider = await initialize(
+              signingOnly,
+              {},
+              setLocale: (locale) async {
+                requestedCodes.add(locale.languageCode);
+                if (locale.languageCode == code) throw StateError('$code locale load failed');
+                return LocaleSettings.setLocale(locale);
+              },
+            );
+            addTearDown(provider.dispose);
+            expect(requestedCodes, [code, 'en']);
+            expect(provider.appLanguage, AppLanguage.en);
+            expect(LocaleSettings.currentLocale, AppLocale.en);
+            expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), code);
+
+            final restarted = VisibilityProvider(isSigningOnlyMode: signingOnly);
+            addTearDown(restarted.dispose);
+            await Future<void>.delayed(Duration.zero);
+            expect(restarted.appLanguage.code, code);
+            expect(LocaleSettings.currentLocale.languageCode, code);
+            expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), code);
+          });
+
+          testWidgets('switching to $code preserves number format and unit across restart', (tester) async {
+            final provider = await tester.runAsync(
+              () => initialize(signingOnly, {
+                SharedPrefsKeys.kLanguage: 'en',
+                SharedPrefsKeys.kNumberFormatPreset: 'commaDecimal',
+                SharedPrefsKeys.kIsBtcUnit: false,
+              }),
+            );
+            addTearDown(provider!.dispose);
+            await provider.changeLanguage(AppLanguage.fromCode(code));
+            tester.binding.scheduleFrame();
+            await tester.pump();
+            expect(provider.appLanguage.code, code);
+            expect(provider.numberFormatPreset, NumberFormatPreset.commaDecimal);
+            expect(provider.isBtcUnit, isFalse);
+
+            binding.platformDispatcher.localeTestValue = const Locale('ja', 'JP');
+            final restarted = VisibilityProvider(isSigningOnlyMode: signingOnly);
+            addTearDown(restarted.dispose);
+            await tester.pump();
+            expect(restarted.appLanguage.code, code);
+            expect(restarted.numberFormatPreset, NumberFormatPreset.commaDecimal);
+            expect(restarted.isBtcUnit, isFalse);
+          });
         });
-        SharedPreferences.setMockInitialValues({});
-        final store = _RecordingPreferencesStore();
-        SharedPreferencesStorePlatform.instance = store;
-        await SharedPrefsRepository().init();
-        final provider = VisibilityProvider(isSigningOnlyMode: signingOnly, setLocale: (locale) async => locale);
-        addTearDown(provider.dispose);
+      }
 
-        expect(store.writes, [
-          'flutter.${SharedPrefsKeys.kLanguage}=th',
-          'flutter.${SharedPrefsKeys.kNumberFormatPreset}=dotDecimal',
-        ]);
-      });
-
-      test('new Thai installation persists Thai before locale loading completes', () async {
-        SharedPreferences.setMockInitialValues({});
-        await SharedPrefsRepository().init();
-        final loading = Completer<AppLocale>();
-        final requestedLocales = <AppLocale>[];
-        final provider = VisibilityProvider(
-          isSigningOnlyMode: signingOnly,
-          setLocale: (locale) {
-            requestedLocales.add(locale);
-            return loading.future;
-          },
-        );
-        addTearDown(() async {
-          loading.complete(AppLocale.th);
-          await Future<void>.delayed(Duration.zero);
-          provider.dispose();
-        });
-
-        expect(loading.isCompleted, isFalse);
-        expect(requestedLocales, [AppLocale.th]);
-        expect(provider.appLanguage, AppLanguage.th);
-        expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), 'th');
-      });
-
-      test('new Thai installation persists Thai across restart with the same preferences', () async {
-        final provider = await initialize(signingOnly, {});
-        expect(provider.appLanguage.code, 'th');
-        expect(LocaleSettings.currentLocale.languageCode, 'th');
-        expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), 'th');
-        expect(provider.numberFormatPreset, NumberFormatPreset.dotDecimal);
-        expect(provider.isBtcUnit, isTrue);
-        provider.dispose();
-
-        await LocaleSettings.setLocale(AppLocale.en);
-        final restarted = VisibilityProvider(isSigningOnlyMode: signingOnly);
-        await Future<void>.delayed(Duration.zero);
-        expect(restarted.appLanguage, AppLanguage.th);
-        expect(LocaleSettings.currentLocale, AppLocale.th);
-        expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), 'th');
-        restarted.dispose();
-      });
-
-      for (final saved in ['ko', 'en', 'ja', 'th']) {
-        test('existing saved $saved wins over the Thai device locale', () async {
+      for (final saved in languageNames.keys) {
+        test('saved $saved takes precedence over OS locale and installation markers', () async {
+          binding.platformDispatcher.localeTestValue =
+              saved == 'th' ? const Locale('id', 'ID') : const Locale('th', 'TH');
           final provider = await initialize(signingOnly, {
             SharedPrefsKeys.kLanguage: saved,
             SharedPrefsKeys.kNumberFormatPreset: 'swiss',
             SharedPrefsKeys.kIsBtcUnit: false,
           });
+          addTearDown(provider.dispose);
           expect(provider.appLanguage.code, saved);
           expect(LocaleSettings.currentLocale.languageCode, saved);
           expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), saved);
           expect(provider.numberFormatPreset, NumberFormatPreset.swiss);
           expect(provider.isBtcUnit, isFalse);
-          provider.dispose();
         });
       }
 
-      for (final oldValues in <Map<String, Object>>[
-        {SharedPrefsKeys.kNumberFormatPreset: 'dotDecimal'},
-        {SharedPrefsKeys.hasShownStartGuide: true},
-        {SharedPrefsKeys.hasShownStartGuide: false},
-      ]) {
-        test('existing automatic English stays English with ${oldValues.keys.single}', () async {
-          final provider = await initialize(signingOnly, oldValues);
-          expect(provider.appLanguage, AppLanguage.en);
-          expect(LocaleSettings.currentLocale, AppLocale.en);
-          expect(SharedPrefsRepository().isContainsKey(SharedPrefsKeys.kLanguage), isFalse);
-          provider.dispose();
-        });
-      }
-
-      for (final code in ['ko', 'ja', 'en', 'de', 'es', 'fr']) {
-        test('automatic $code is not persisted and follows the device language on restart', () async {
-          binding.platformDispatcher.localeTestValue = Locale(code);
+      const legacyDeviceLanguages = {'ko': 'ko', 'ja': 'ja', 'en': 'en', 'fr': 'en'};
+      for (final entry in legacyDeviceLanguages.entries) {
+        test('automatic ${entry.key} follows the device language on restart', () async {
+          binding.platformDispatcher.localeTestValue = Locale(entry.key);
           final provider = await initialize(signingOnly, {});
-          final expected = ['ko', 'ja'].contains(code) ? code : 'en';
-          expect(provider.appLanguage.code, expected);
-          expect(LocaleSettings.currentLocale.languageCode, expected);
+          addTearDown(provider.dispose);
+          expect(provider.appLanguage.code, entry.value);
+          expect(LocaleSettings.currentLocale.languageCode, entry.value);
           expect(SharedPrefsRepository().isContainsKey(SharedPrefsKeys.kLanguage), isFalse);
-          provider.dispose();
 
-          final nextCode = code == 'ja' ? 'ko' : 'ja';
+          final nextCode = entry.key == 'ja' ? 'ko' : 'ja';
           binding.platformDispatcher.localeTestValue = Locale(nextCode);
           final restarted = VisibilityProvider(isSigningOnlyMode: signingOnly);
+          addTearDown(restarted.dispose);
           await Future<void>.delayed(Duration.zero);
           expect(restarted.appLanguage.code, nextCode);
           expect(LocaleSettings.currentLocale.languageCode, nextCode);
           expect(SharedPrefsRepository().isContainsKey(SharedPrefsKeys.kLanguage), isFalse);
-          restarted.dispose();
         });
       }
-
-      test('failed Thai locale initialization retains Thai for retry on restart', () async {
-        final requestedLocales = <AppLocale>[];
-        final provider = await initialize(
-          signingOnly,
-          {},
-          setLocale: (locale) async {
-            requestedLocales.add(locale);
-            if (locale == AppLocale.th) throw StateError('Thai locale load failed');
-            return LocaleSettings.setLocale(locale);
-          },
-        );
-        expect(requestedLocales, [AppLocale.th, AppLocale.en]);
-        expect(provider.appLanguage, AppLanguage.en);
-        expect(LocaleSettings.currentLocale, AppLocale.en);
-        expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), 'th');
-        provider.dispose();
-
-        final restarted = VisibilityProvider(
-          isSigningOnlyMode: signingOnly,
-          setLocale: (locale) {
-            requestedLocales.add(locale);
-            return LocaleSettings.setLocale(locale);
-          },
-        );
-        await Future<void>.delayed(Duration.zero);
-        expect(requestedLocales, [AppLocale.th, AppLocale.en, AppLocale.th]);
-        expect(restarted.appLanguage, AppLanguage.th);
-        expect(LocaleSettings.currentLocale, AppLocale.th);
-        expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), 'th');
-        restarted.dispose();
-      });
-
-      testWidgets('switching to Thai survives restart and preserves number format and unit', (tester) async {
-        final provider = await tester.runAsync(
-          () => initialize(signingOnly, {
-            SharedPrefsKeys.kLanguage: 'en',
-            SharedPrefsKeys.kNumberFormatPreset: 'commaDecimal',
-            SharedPrefsKeys.kIsBtcUnit: false,
-          }),
-        );
-        await provider!.changeLanguage(AppLanguage.fromCode('th'));
-        tester.binding.scheduleFrame();
-        await tester.pump();
-        expect(provider.appLanguage.code, 'th');
-        expect(provider.numberFormatPreset, NumberFormatPreset.commaDecimal);
-        expect(provider.isBtcUnit, isFalse);
-        provider.dispose();
-
-        binding.platformDispatcher.localeTestValue = const Locale('ja', 'JP');
-        final restarted = VisibilityProvider(isSigningOnlyMode: signingOnly);
-        await tester.pump();
-        expect(restarted.appLanguage.code, 'th');
-        expect(restarted.numberFormatPreset, NumberFormatPreset.commaDecimal);
-        expect(restarted.isBtcUnit, isFalse);
-        restarted.dispose();
-      });
     });
   }
+
+  test('the legacy Android locale code in starts and saves Indonesian', () async {
+    binding.platformDispatcher.localeTestValue = const Locale('in', 'ID');
+    final provider = await initialize(true, {});
+    addTearDown(provider.dispose);
+    expect(provider.appLanguage.code, 'id');
+    expect(LocaleSettings.currentLocale.languageCode, 'id');
+    expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), 'id');
+  });
 }
 
 class _RecordingPreferencesStore extends InMemorySharedPreferencesStore {

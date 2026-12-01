@@ -390,6 +390,7 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
   }
 
   Widget termsOfServiceWidget() {
+    final scaleQrTitleDown = const {AppLocale.es, AppLocale.de, AppLocale.id}.contains(LocaleSettings.currentLocale);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       decoration: const BoxDecoration(color: CoconutColors.white),
@@ -407,10 +408,10 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
                   MyBottomSheet.showBottomSheet_90(
                     context: context,
                     child: QrcodeBottomSheet(
-                      qrData:
-                          LocaleSettings.currentLocale == AppLocale.th ? TERMS_OF_SERVICE_URL_EN : TERMS_OF_SERVICE_URL,
+                      qrData: localizedExternalUrl(TERMS_OF_SERVICE_URL, englishUrl: TERMS_OF_SERVICE_URL_EN),
                       title: t.app_info_screen.terms_of_service,
                       fromAppInfo: true,
+                      scaleTitleDown: scaleQrTitleDown,
                     ),
                   );
                 },
@@ -423,9 +424,10 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
                   MyBottomSheet.showBottomSheet_90(
                     context: context,
                     child: QrcodeBottomSheet(
-                      qrData: LocaleSettings.currentLocale == AppLocale.th ? PRIVACY_POLICY_URL_EN : PRIVACY_POLICY_URL,
+                      qrData: localizedExternalUrl(PRIVACY_POLICY_URL, englishUrl: PRIVACY_POLICY_URL_EN),
                       title: t.app_info_screen.privacy_policy,
                       fromAppInfo: true,
+                      scaleTitleDown: scaleQrTitleDown,
                     ),
                   );
                 },
