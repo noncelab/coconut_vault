@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:coconut_vault/config/number_format_config.dart';
 import 'package:coconut_vault/constants/app_language.dart';
 import 'package:coconut_vault/constants/shared_preferences_keys.dart';
@@ -17,6 +19,8 @@ class VisibilityProvider extends ChangeNotifier {
   late AppLanguage _language;
   late bool _isBtcUnit;
   late NumberFormatPreset _numberFormatPreset;
+  AppLanguage? _detectedStartupLanguage;
+  Future<bool>? _startupLanguageSave;
 
   bool get hasSeenGuide => _hasSeenGuide;
   bool get isPassphraseUseEnabled => _isPassphraseUseEnabled;
@@ -51,7 +55,9 @@ class VisibilityProvider extends ChangeNotifier {
 
   Future<void> setHasSeenGuide() async {
     _hasSeenGuide = true;
-    await SharedPrefsRepository().setBool(SharedPrefsKeys.hasShownStartGuide, true);
+    final prefs = SharedPrefsRepository();
+    if (_startupLanguageSave != null) await _retryStartupLanguage(prefs);
+    await prefs.setBool(SharedPrefsKeys.hasShownStartGuide, true);
     notifyListeners();
   }
 
@@ -85,8 +91,8 @@ class VisibilityProvider extends ChangeNotifier {
             prefs.isContainsKey(SharedPrefsKeys.hasShownStartGuide)) {
           return AppLanguage.en;
         }
-        // 새 설치는 숫자 포맷을 기록하기 전에 자동 감지한 언어를 저장합니다.
-        prefs.setString(SharedPrefsKeys.kLanguage, language.code);
+        _detectedStartupLanguage = language;
+        _startupLanguageSave = _saveStartupLanguage(prefs, language);
       }
       return language;
     } catch (e) {
@@ -95,6 +101,28 @@ class VisibilityProvider extends ChangeNotifier {
 
     // 기본값은 영어
     return AppLanguage.en;
+  }
+
+  Future<bool> _saveStartupLanguage(SharedPrefsRepository prefs, AppLanguage language) async {
+    try {
+      return await prefs.setString(SharedPrefsKeys.kLanguage, language.code);
+    } catch (error) {
+      Logger.error('Saving the detected language failed: $error');
+      return false;
+    }
+  }
+
+  /// 기존 설치 표식을 쓰기 전에 자동 감지 언어의 저장을 한 번 더 시도합니다.
+  Future<void> _retryStartupLanguage(SharedPrefsRepository prefs) async {
+    final previous = _startupLanguageSave;
+    if (previous == null || await previous) return;
+
+    // 동시에 표식을 기록하는 호출은 같은 재시도를 기다립니다.
+    final language = _detectedStartupLanguage;
+    if (language != null && identical(_startupLanguageSave, previous)) {
+      _startupLanguageSave = _saveStartupLanguage(prefs, language);
+    }
+    await _startupLanguageSave;
   }
 
   /// UI에 실제 번역이 존재하는 언어인지 확인하고, 지원하지 않으면 영어로 fallback 합니다.
@@ -134,11 +162,16 @@ class VisibilityProvider extends ChangeNotifier {
       final locale = WidgetsBinding.instance.platformDispatcher.locale;
       final localeName = Intl.canonicalizedLocale(locale.toLanguageTag());
       preset = NumberFormatPreset.fromLocale(localeName);
-      prefs.setString(SharedPrefsKeys.kNumberFormatPreset, preset.name);
+      unawaited(_saveNumberFormatPreset(prefs, preset));
     }
 
     _numberFormatPreset = preset;
     NumberFormatConfig.instance.applyPreset(preset);
+  }
+
+  Future<void> _saveNumberFormatPreset(SharedPrefsRepository prefs, NumberFormatPreset preset) async {
+    if (_startupLanguageSave != null) await _retryStartupLanguage(prefs);
+    await prefs.setString(SharedPrefsKeys.kNumberFormatPreset, preset.name);
   }
 
   /// 설정 화면에서 사용자가 숫자 포맷 preset을 변경할 때 사용합니다.
@@ -146,16 +179,27 @@ class VisibilityProvider extends ChangeNotifier {
     _numberFormatPreset = preset;
     NumberFormatConfig.instance.applyPreset(preset);
 
-    final prefs = SharedPrefsRepository();
-    await prefs.setString(SharedPrefsKeys.kNumberFormatPreset, preset.name);
+    await _saveNumberFormatPreset(SharedPrefsRepository(), preset);
     notifyListeners();
   }
 
   Future<void> changeLanguage(AppLanguage language) async {
+    // 수동 선택이 들어오면 새 자동 재시도를 취소하고, 이미 쓰는 중이면 완료된 뒤에 선택을 기록합니다.
+    _detectedStartupLanguage = null;
     final prefs = SharedPrefsRepository();
 
-    // SharedPreferences에 먼저 저장
-    await prefs.setString(SharedPrefsKeys.kLanguage, language.code);
+    final startupSave = _startupLanguageSave;
+    if (startupSave != null) {
+      // 재시도와 수동 선택을 순서대로 기록해 뒤늦은 자동 저장이 선택을 덮지 않게 합니다.
+      final selectedSave = startupSave.then((_) => prefs.setString(SharedPrefsKeys.kLanguage, language.code));
+      _startupLanguageSave = selectedSave.then(
+        (saved) async => saved || await startupSave,
+        onError: (Object _, StackTrace _) => startupSave,
+      );
+      await selectedSave;
+    } else {
+      await prefs.setString(SharedPrefsKeys.kLanguage, language.code);
+    }
 
     // slang을 사용하여 동적으로 언어 변경
     try {
