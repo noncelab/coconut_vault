@@ -250,6 +250,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       enableShrinkAnim: true,
                       animationEndValue: 0.97,
                       title: t.vault_mode_selection_screen.change_mode,
+                      verticalSubtitleWhenNarrow: true,
                       subtitle:
                           context.read<PreferenceProvider>().isSigningOnlyMode
                               ? t.vault_mode_selection_screen.signing_only_mode
@@ -287,6 +288,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       buttonPosition: buttonPosition,
       title: title,
       subtitle: subtitle,
+      verticalSubtitleWhenNarrow: subtitle != null,
       onPressed: onPressed,
     );
   }
