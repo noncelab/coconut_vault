@@ -389,6 +389,9 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
     );
   }
 
+  String _localizedLegalUrl(String koreanUrl, {required String englishUrl}) =>
+      LocaleSettings.currentLocale == AppLocale.ko ? koreanUrl : englishUrl;
+
   Widget termsOfServiceWidget() {
     final scaleQrTitleDown = const {AppLocale.es, AppLocale.de, AppLocale.id}.contains(LocaleSettings.currentLocale);
     return Container(
@@ -408,7 +411,7 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
                   MyBottomSheet.showBottomSheet_90(
                     context: context,
                     child: QrcodeBottomSheet(
-                      qrData: localizedExternalUrl(TERMS_OF_SERVICE_URL, englishUrl: TERMS_OF_SERVICE_URL_EN),
+                      qrData: _localizedLegalUrl(TERMS_OF_SERVICE_URL, englishUrl: TERMS_OF_SERVICE_URL_EN),
                       title: t.app_info_screen.terms_of_service,
                       fromAppInfo: true,
                       scaleTitleDown: scaleQrTitleDown,
@@ -424,7 +427,7 @@ class _AppInfoScreenState extends State<AppInfoScreen> {
                   MyBottomSheet.showBottomSheet_90(
                     context: context,
                     child: QrcodeBottomSheet(
-                      qrData: localizedExternalUrl(PRIVACY_POLICY_URL, englishUrl: PRIVACY_POLICY_URL_EN),
+                      qrData: _localizedLegalUrl(PRIVACY_POLICY_URL, englishUrl: PRIVACY_POLICY_URL_EN),
                       title: t.app_info_screen.privacy_policy,
                       fromAppInfo: true,
                       scaleTitleDown: scaleQrTitleDown,

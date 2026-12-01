@@ -48,9 +48,9 @@ void main() {
     await LocaleSettings.setLocale(AppLocale.en);
   });
 
-  const localesWithEnglishLinks = {'es', 'de', 'th', 'id'};
+  const localesWithEnglishTutorial = {'es', 'de', 'th', 'id'};
   for (final locale in AppLocale.values) {
-    final usesEnglishLinks = localesWithEnglishLinks.contains(locale.languageCode);
+    final usesEnglishTutorial = localesWithEnglishTutorial.contains(locale.languageCode);
     for (final privacy in [false, true]) {
       testWidgets(
         '${locale.name}: ${privacy ? 'privacy' : 'terms'} QR selects the correct language',
@@ -69,12 +69,12 @@ void main() {
           await tester.tap(find.text(title));
           await tester.pumpAndSettle();
           final qr = tester.widget<QrcodeBottomSheet>(find.byType(QrcodeBottomSheet));
-          final expected =
-              privacy
-                  ? (usesEnglishLinks
-                      ? 'https://www.coconut.onl/en/privacy'
-                      : 'https://www.noncelab.com/coconut/privacy')
-                  : (usesEnglishLinks ? 'https://www.coconut.onl/en/tos' : 'https://www.noncelab.com/coconut/tos');
+          final expected = switch ((locale, privacy)) {
+            (AppLocale.ko, true) => 'https://www.noncelab.com/coconut/privacy',
+            (AppLocale.ko, false) => 'https://www.noncelab.com/coconut/tos',
+            (_, true) => 'https://www.coconut.onl/en/privacy',
+            (_, false) => 'https://www.coconut.onl/en/tos',
+          };
           expect(qr.qrData, expected);
           expect(tester.takeException(), isNull);
           await tester.pumpWidget(const SizedBox());
@@ -98,7 +98,7 @@ void main() {
       await tester.pumpAndSettle();
       final expectedAddress = switch (locale.languageCode) {
         'ja' => 'tutorial.coconut.onl を入力',
-        _ => usesEnglishLinks ? 'tutorial.coconut.onl/en' : 'tutorial.coconut.onl',
+        _ => usesEnglishTutorial ? 'tutorial.coconut.onl/en' : 'tutorial.coconut.onl',
       };
       expect(find.text(expectedAddress), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -123,7 +123,7 @@ void main() {
       expect(connectivity.isNetworkOn, isTrue);
       await tester.tap(find.text(t.view_tutorial));
       await tester.pumpAndSettle();
-      expect(launched, [usesEnglishLinks ? 'https://tutorial.coconut.onl/en/' : 'https://tutorial.coconut.onl/']);
+      expect(launched, [usesEnglishTutorial ? 'https://tutorial.coconut.onl/en/' : 'https://tutorial.coconut.onl/']);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     }, skip: locale == AppLocale.th && !hasThaiTestFont);
