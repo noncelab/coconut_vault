@@ -1,6 +1,5 @@
 import 'dart:ui' as ui;
 
-import 'package:coconut_design_system/coconut_design_system.dart';
 import 'package:coconut_vault/enums/hardware_wallet_type_enum.dart';
 import 'package:coconut_vault/localization/strings.g.dart';
 import 'package:coconut_vault/screens/common/select_external_wallet_bottom_sheet.dart';
@@ -14,12 +13,13 @@ import '../../fixtures/vault_test_fonts.dart';
 void main() {
   setUpAll(() async {
     await LocaleSettings.instance.loadAllLocales();
-    await loadVaultTestFonts();
+    await loadVaultLayoutTestFonts();
   });
   tearDown(() => LocaleSettings.setLocale(AppLocale.en));
 
   const viewports = [Size(320, 568), Size(360, 800), Size(390, 844)];
-  for (final locale in [AppLocale.es, AppLocale.de]) {
+  for (final locale in [AppLocale.en, AppLocale.ja, AppLocale.es, AppLocale.de]) {
+    final hasLayoutFont = locale != AppLocale.ja || hasJapaneseTestFont;
     for (final fromSigningScreen in [false, true]) {
       final titleKey =
           fromSigningScreen
@@ -40,9 +40,10 @@ void main() {
 
             final signer = t.multi_sig_setting_screen.add_signer;
             final title = fromSigningScreen ? t.multisig_sign_screen.select_signer_hardware_wallet : null;
+            if (locale == AppLocale.ja && fromSigningScreen) expect(title, '署名端末を選択');
             await tester.pumpWidget(
               MaterialApp(
-                theme: ThemeData(platform: TargetPlatform.iOS, fontFamily: CoconutTypography.kTextFontFamily),
+                theme: vaultLayoutTestTheme(japanese: locale == AppLocale.ja, platform: TargetPlatform.iOS),
                 home: Builder(
                   builder:
                       (context) => Scaffold(
@@ -85,15 +86,18 @@ void main() {
             final appBar = find.descendant(of: sheet, matching: find.byType(AppBar));
             final expected = title ?? signer.title;
             final label = find.descendant(of: appBar, matching: find.text(expected));
-            final paragraph = tester.renderObject<RenderParagraph>(label);
-            final glyphs = paragraph.getBoxesForSelection(
-              TextSelection(baseOffset: 0, extentOffset: expected.length),
-              boxHeightStyle: ui.BoxHeightStyle.max,
-            );
-            expect(paragraph.didExceedMaxLines, isFalse, reason: 'The complete signer title must fit.');
-            expect(glyphs.map((glyph) => glyph.top).toSet(), hasLength(1));
-            final rect = tester.getRect(label);
-            expect(rect.intersect(tester.getRect(appBar)), rect);
+            expect(label, findsOneWidget);
+            if (hasLayoutFont) {
+              final paragraph = tester.renderObject<RenderParagraph>(label);
+              final glyphs = paragraph.getBoxesForSelection(
+                TextSelection(baseOffset: 0, extentOffset: expected.length),
+                boxHeightStyle: ui.BoxHeightStyle.max,
+              );
+              expect(paragraph.didExceedMaxLines, isFalse, reason: 'The complete signer title must fit.');
+              expect(glyphs.map((glyph) => glyph.top).toSet(), hasLength(1));
+              final rect = tester.getRect(label);
+              expect(rect.intersect(tester.getRect(appBar)), rect);
+            }
             expect(tester.takeException(), isNull);
             await tester.pumpWidget(const SizedBox());
           });

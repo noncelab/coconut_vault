@@ -966,7 +966,7 @@ multisig_sign_screen:
     signature_update_failed:
       title: "署名更新失敗"
   creating_qr_code: "QRコードを生成します"
-  select_signer_hardware_wallet: "署名者ハードウェアウォレットを選択"
+  select_signer_hardware_wallet: "署名端末を選択"
   exception:
     not_segwit: "サポートされていないトランザクション形式です。（noSegwit）"
     invalid_sign_error: "署名情報が正しくありません。もう一度お試しください。"

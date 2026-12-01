@@ -964,7 +964,7 @@ multisig_sign_screen:
     signature_update_failed:
       title: "Signature Update Failed"
   creating_qr_code: "Creating QR code"
-  select_signer_hardware_wallet: "Select Signer Hardware Wallet"
+  select_signer_hardware_wallet: "Select Signer"
   exception:
     not_segwit: "Unsupported transaction type. (noSegwit)"
     invalid_sign_error: "Invalid signing data. Please try again."
