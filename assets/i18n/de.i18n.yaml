@@ -243,7 +243,7 @@ tutorial_screen:
   title1: "Die Anleitung erleichtert dir\nden Einstieg in die App"
   title2: "Brauchst du Hilfe?"
   subtitle: "Nutze die Anleitung"
-  content: "Gib diese Adresse im Browser ein\ntutorial.coconut.onl"
+  content: "Gib diese Adresse im Browser ein\n$address"
 
 vault_mode_selection_screen:
   select_mode: "Modus auswählen"

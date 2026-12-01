@@ -27,16 +27,18 @@ class _TutorialScreenState extends State<TutorialScreen> {
   late String subtitleText;
   late String contentText;
 
-  String get _tutorialUrl => localizedExternalUrl(COCONUT_TUTORIAL_URL, englishUrl: COCONUT_TUTORIAL_URL_EN);
+  String get _tutorialUrl =>
+      LocaleSettings.currentLocale == AppLocale.ko ? COCONUT_TUTORIAL_URL_KO : COCONUT_TUTORIAL_URL_EN;
 
   @override
   void initState() {
     super.initState();
+    final address = _tutorialUrl.replaceAll(RegExp(r'^https://|/$'), '');
+    final content = t.tutorial_screen.content(address: address);
     titleText =
         (widget.screenStatus == TutorialScreenStatus.entrance) ? t.tutorial_screen.title1 : t.tutorial_screen.title2;
-    subtitleText =
-        (widget.screenStatus == TutorialScreenStatus.entrance) ? t.tutorial_screen.content : t.tutorial_screen.subtitle;
-    contentText = (widget.screenStatus == TutorialScreenStatus.entrance) ? '' : t.tutorial_screen.content;
+    subtitleText = (widget.screenStatus == TutorialScreenStatus.entrance) ? content : t.tutorial_screen.subtitle;
+    contentText = (widget.screenStatus == TutorialScreenStatus.entrance) ? '' : content;
   }
 
   @override
@@ -140,8 +142,6 @@ class _TutorialScreenState extends State<TutorialScreen> {
   }
 
   Widget _splitTextWidget(List<String> splitTexts) {
-    final url = _tutorialUrl;
-    final address = url == COCONUT_TUTORIAL_URL ? splitTexts[1] : url.replaceAll(RegExp(r'^https://|/$'), '');
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Column(
@@ -153,7 +153,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
             textAlign: TextAlign.center,
           ),
           Text(
-            address,
+            splitTexts[1],
             style: CoconutTypography.body2_14_Bold.setColor(CoconutColors.gray800),
             textAlign: TextAlign.center,
           ),

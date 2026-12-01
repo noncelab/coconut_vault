@@ -242,7 +242,7 @@ tutorial_screen:
   title1: "Ikuti tutorial agar Vault\nlebih mudah digunakan"
   title2: "Perlu bantuan?"
   subtitle: "Gunakan bersama tutorial"
-  content: "Masukkan di kolom alamat browser\ntutorial.coconut.onl"
+  content: "Masukkan di kolom alamat browser\n$address"
 
 vault_mode_selection_screen:
   select_mode: "Pilih mode"

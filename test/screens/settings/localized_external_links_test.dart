@@ -10,13 +10,14 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 
 import '../../fixtures/thai_test_font.dart';
+import '../../fixtures/vault_test_fonts.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final launched = <String>[];
   setUpAll(() async {
     await LocaleSettings.instance.loadAllLocales();
-    await loadThaiTestFont();
+    await loadVaultLayoutTestFonts();
   });
   setUp(() {
     launched.clear();
@@ -48,39 +49,36 @@ void main() {
     await LocaleSettings.setLocale(AppLocale.en);
   });
 
-  const localesWithEnglishTutorial = {'es', 'de', 'th', 'id'};
   for (final locale in AppLocale.values) {
-    final usesEnglishTutorial = localesWithEnglishTutorial.contains(locale.languageCode);
+    final tutorialPath = locale == AppLocale.ko ? 'ko' : 'en';
+    final skip = (locale == AppLocale.th && !hasThaiTestFont) || (locale == AppLocale.ja && !hasJapaneseTestFont);
+    final theme = vaultLayoutTestTheme(japanese: locale == AppLocale.ja);
     for (final privacy in [false, true]) {
-      testWidgets(
-        '${locale.name}: ${privacy ? 'privacy' : 'terms'} QR selects the correct language',
-        (tester) async {
-          tester.view.physicalSize = const Size(390, 844);
-          tester.view.devicePixelRatio = 1;
-          addTearDown(tester.view.resetPhysicalSize);
-          addTearDown(tester.view.resetDevicePixelRatio);
-          await LocaleSettings.setLocale(locale);
-          await tester.pumpWidget(MaterialApp(theme: withThaiFontFallback(ThemeData()), home: const AppInfoScreen()));
-          await tester.pumpAndSettle();
-          final title = privacy ? t.app_info_screen.privacy_policy : t.app_info_screen.terms_of_service;
-          await tester.scrollUntilVisible(find.text(title), 300, scrollable: find.byType(Scrollable).first);
-          await Scrollable.ensureVisible(tester.element(find.text(title)), alignment: 0.5);
-          await tester.pumpAndSettle();
-          await tester.tap(find.text(title));
-          await tester.pumpAndSettle();
-          final qr = tester.widget<QrcodeBottomSheet>(find.byType(QrcodeBottomSheet));
-          final expected = switch ((locale, privacy)) {
-            (AppLocale.ko, true) => 'https://www.noncelab.com/coconut/privacy',
-            (AppLocale.ko, false) => 'https://www.noncelab.com/coconut/tos',
-            (_, true) => 'https://www.coconut.onl/en/privacy',
-            (_, false) => 'https://www.coconut.onl/en/tos',
-          };
-          expect(qr.qrData, expected);
-          expect(tester.takeException(), isNull);
-          await tester.pumpWidget(const SizedBox());
-        },
-        skip: locale == AppLocale.th && !hasThaiTestFont,
-      );
+      testWidgets('${locale.name}: ${privacy ? 'privacy' : 'terms'} QR selects the correct language', (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await LocaleSettings.setLocale(locale);
+        await tester.pumpWidget(MaterialApp(theme: theme, home: const AppInfoScreen()));
+        await tester.pumpAndSettle();
+        final title = privacy ? t.app_info_screen.privacy_policy : t.app_info_screen.terms_of_service;
+        await tester.scrollUntilVisible(find.text(title), 300, scrollable: find.byType(Scrollable).first);
+        await Scrollable.ensureVisible(tester.element(find.text(title)), alignment: 0.5);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(title));
+        await tester.pumpAndSettle();
+        final qr = tester.widget<QrcodeBottomSheet>(find.byType(QrcodeBottomSheet));
+        final expected = switch ((locale, privacy)) {
+          (AppLocale.ko, true) => 'https://www.noncelab.com/coconut/privacy',
+          (AppLocale.ko, false) => 'https://www.noncelab.com/coconut/tos',
+          (_, true) => 'https://www.coconut.onl/en/privacy',
+          (_, false) => 'https://www.coconut.onl/en/tos',
+        };
+        expect(qr.qrData, expected);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      }, skip: skip);
     }
 
     testWidgets('${locale.name}: tutorial modal shows the correct page address', (tester) async {
@@ -90,20 +88,17 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await LocaleSettings.setLocale(locale);
       await tester.pumpWidget(
-        MaterialApp(
-          theme: withThaiFontFallback(ThemeData()),
-          home: const TutorialScreen(screenStatus: TutorialScreenStatus.modal),
-        ),
+        MaterialApp(theme: theme, home: const TutorialScreen(screenStatus: TutorialScreenStatus.modal)),
       );
       await tester.pumpAndSettle();
       final expectedAddress = switch (locale.languageCode) {
-        'ja' => 'tutorial.coconut.onl を入力',
-        _ => usesEnglishTutorial ? 'tutorial.coconut.onl/en' : 'tutorial.coconut.onl',
+        'ja' => 'tutorial.coconut.onl/en を入力',
+        _ => 'tutorial.coconut.onl/$tutorialPath',
       };
       expect(find.text(expectedAddress), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
-    }, skip: locale == AppLocale.th && !hasThaiTestFont);
+    }, skip: skip);
 
     testWidgets('${locale.name}: tutorial opens the correct page', (tester) async {
       await LocaleSettings.setLocale(locale);
@@ -112,10 +107,7 @@ void main() {
       await tester.pumpWidget(
         ChangeNotifierProvider.value(
           value: connectivity,
-          child: MaterialApp(
-            theme: withThaiFontFallback(ThemeData()),
-            home: const TutorialScreen(screenStatus: TutorialScreenStatus.entrance),
-          ),
+          child: MaterialApp(theme: theme, home: const TutorialScreen(screenStatus: TutorialScreenStatus.entrance)),
         ),
       );
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
@@ -123,9 +115,9 @@ void main() {
       expect(connectivity.isNetworkOn, isTrue);
       await tester.tap(find.text(t.view_tutorial));
       await tester.pumpAndSettle();
-      expect(launched, [usesEnglishTutorial ? 'https://tutorial.coconut.onl/en/' : 'https://tutorial.coconut.onl/']);
+      expect(launched, ['https://tutorial.coconut.onl/$tutorialPath/']);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
-    }, skip: locale == AppLocale.th && !hasThaiTestFont);
+    }, skip: skip);
   }
 }

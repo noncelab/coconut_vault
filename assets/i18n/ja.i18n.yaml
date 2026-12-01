@@ -258,7 +258,7 @@ tutorial_screen:
   title1: "チュートリアルに従って\nより簡単に使用"
   title2: "ヘルプが必要ですか？"
   subtitle: "チュートリアルと一緒に使用"
-  content: "ブラウザのアドレスバーに\ntutorial.coconut.onl を入力"
+  content: "ブラウザのアドレスバーに\n$address を入力"
 vault_mode_selection_screen:
   select_mode: "モード選択"
   change_mode: "モード変更"
