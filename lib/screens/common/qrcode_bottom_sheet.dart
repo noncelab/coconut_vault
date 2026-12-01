@@ -3,12 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:coconut_vault/widgets/qrcode_info.dart';
 import 'package:coconut_vault/widgets/qrcode_link_info.dart';
 
-// Usage:
-// 1. settings/app_info_screen.dart
-// 2. settings/license_screen.dart
-// 3. vault_menu/info/multisig_setup_info_screen.dart
-// 4. vault_menu/info/single_sig_setup_info_screen.dart
-class QrcodeBottomSheet extends StatefulWidget {
+class QrcodeBottomSheet extends StatelessWidget {
   const QrcodeBottomSheet({
     super.key,
     required this.qrData,
@@ -25,24 +20,9 @@ class QrcodeBottomSheet extends StatefulWidget {
   final bool scaleTitleDown;
 
   @override
-  State<QrcodeBottomSheet> createState() => _QrcodeBottomSheetState();
-}
-
-class _QrcodeBottomSheetState extends State<QrcodeBottomSheet> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  Widget _buildContent() {
-    return widget.fromAppInfo
-        ? QRCodeLinkInfo(qrData: widget.qrData, qrcodeTopWidget: widget.qrcodeTopWidget)
-        : QRCodeInfo(qrData: widget.qrData, qrcodeTopWidget: widget.qrcodeTopWidget);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final title = widget.title ?? '';
+    final title = this.title ?? '';
+    final size = MediaQuery.sizeOf(context);
     return ClipRRect(
       borderRadius: CoconutBorder.defaultRadius,
       child: Scaffold(
@@ -52,7 +32,7 @@ class _QrcodeBottomSheetState extends State<QrcodeBottomSheet> {
           context: context,
           isBottom: true,
           customTitle:
-              widget.scaleTitleDown
+              scaleTitleDown
                   ? FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
@@ -67,11 +47,14 @@ class _QrcodeBottomSheetState extends State<QrcodeBottomSheet> {
         body: SafeArea(
           child: SingleChildScrollView(
             child: Container(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.height * 0.9,
+              width: size.width,
+              constraints: BoxConstraints(minHeight: size.height * 0.9),
               padding: CoconutPadding.container,
               color: CoconutColors.white,
-              child: _buildContent(),
+              child:
+                  fromAppInfo
+                      ? QRCodeLinkInfo(qrData: qrData, qrcodeTopWidget: qrcodeTopWidget)
+                      : QRCodeInfo(qrData: qrData, qrcodeTopWidget: qrcodeTopWidget),
             ),
           ),
         ),

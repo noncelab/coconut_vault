@@ -15,18 +15,17 @@ import 'package:coconut_vault/screens/vault_creation/single_sig/mnemonic_import_
 import 'package:flutter/cupertino.dart' show CupertinoSwitch;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart' show FontLoader, ByteData;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../fixtures/qr_sheet_layout.dart';
 import '../../fixtures/thai_test_font.dart';
+import '../../fixtures/vault_followup_render.dart';
 import '../../fixtures/vault_test_fonts.dart';
 
-const _boundaryKey = ValueKey('localized-layout');
 const _evidenceDir = String.fromEnvironment('VAULT_LAYOUT_EVIDENCE_DIR');
-final _japaneseFont = File('/System/Library/Fonts/Hiragino Sans GB.ttc');
 
 class _UnusedWalletProvider extends ChangeNotifier implements WalletProvider {
   @override
@@ -37,13 +36,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     await LocaleSettings.instance.loadAllLocales();
-    await loadVaultTestFonts();
-    await loadThaiTestFont();
-    if (_japaneseFont.existsSync()) {
-      final loader = FontLoader('JapaneseTestFont')
-        ..addFont(Future.value(ByteData.sublistView(_japaneseFont.readAsBytesSync())));
-      await loader.load();
-    }
+    await loadVaultLayoutTestFonts();
   });
   tearDown(() => LocaleSettings.setLocale(AppLocale.en));
 
@@ -52,8 +45,7 @@ void main() {
     (name: '390-1x', size: Size(390, 844), scale: 1.0),
   ];
   for (final locale in AppLocale.values) {
-    final skip =
-        (locale == AppLocale.th && !hasThaiTestFont) || (locale == AppLocale.ja && !_japaneseFont.existsSync());
+    final skip = (locale == AppLocale.th && !hasThaiTestFont) || (locale == AppLocale.ja && !hasJapaneseTestFont);
     for (final viewport in viewports) {
       final suffix = '${locale.languageCode}_${viewport.name}';
       for (final lite in [false, true]) {
@@ -138,60 +130,53 @@ void main() {
           await Scrollable.ensureVisible(tester.element(button), alignment: 0.5);
           await tester.pumpAndSettle();
 
-          final onError = FlutterError.onError!;
-          FlutterError.onError = (details) {
-            // Follow-up: the QR body column overflows at 2× in English as well.
-            if (!_isQrBodyOverflow(details, t.scan_qr_url_link)) {
-              onError(details);
-            } else if (_evidenceDir.isNotEmpty) {
-              debugPrint('VAULT_QR_BODY $name ${details.exceptionAsString()}');
-            }
-          };
+          await tester.tap(button);
+          await tester.pumpAndSettle();
+          final sheet = find.byType(QrcodeBottomSheet);
+          final bar = find.descendant(of: sheet, matching: find.byType(AppBar));
+          final header = find.descendant(of: bar, matching: find.text(title));
+          final paragraph = tester.renderObject<RenderParagraph>(header);
+          final headerRect = tester.getRect(header);
+          final barRect = tester.getRect(bar);
+          final titleBoxes = paragraph.getBoxesForSelection(
+            TextSelection(baseOffset: 0, extentOffset: title.length),
+            boxHeightStyle: ui.BoxHeightStyle.max,
+          );
+          final singleLineInsideParagraph =
+              titleBoxes.map((box) => box.top).toSet().length == 1 &&
+              titleBoxes.every((box) => box.left >= -0.01 && box.right <= paragraph.size.width + 0.01);
+          final fits =
+              !paragraph.didExceedMaxLines &&
+              singleLineInsideParagraph &&
+              headerRect.left >= barRect.left - 0.01 &&
+              headerRect.right <= barRect.right + 0.01 &&
+              headerRect.top >= barRect.top - 0.01 &&
+              headerRect.bottom <= barRect.bottom + 0.01;
+          await _record(tester, name, fits, paragraph);
 
-          try {
-            await tester.tap(button);
-            await tester.pumpAndSettle();
-            final sheet = find.byType(QrcodeBottomSheet);
-            final bar = find.descendant(of: sheet, matching: find.byType(AppBar));
-            final header = find.descendant(of: bar, matching: find.text(title));
-            final paragraph = tester.renderObject<RenderParagraph>(header);
-            final headerRect = tester.getRect(header);
-            final barRect = tester.getRect(bar);
-            final titleBoxes = paragraph.getBoxesForSelection(
-              TextSelection(baseOffset: 0, extentOffset: title.length),
-              boxHeightStyle: ui.BoxHeightStyle.max,
-            );
-            final singleLineInsideParagraph =
-                titleBoxes.map((box) => box.top).toSet().length == 1 &&
-                titleBoxes.every((box) => box.left >= -0.01 && box.right <= paragraph.size.width + 0.01);
-            final fits =
-                !paragraph.didExceedMaxLines &&
-                singleLineInsideParagraph &&
-                headerRect.left >= barRect.left - 0.01 &&
-                headerRect.right <= barRect.right + 0.01 &&
-                headerRect.top >= barRect.top - 0.01 &&
-                headerRect.bottom <= barRect.bottom + 0.01;
-            await _record(tester, name, fits, paragraph);
-            expect(tester.takeException(), isNull);
-            final legacyClipping =
-                viewport.scale == 2 && (locale == AppLocale.th || (locale == AppLocale.ja && privacy));
-            if (!legacyClipping) {
-              expect(fits, isTrue, reason: 'The complete title must fit on one line inside the app bar.');
-            }
-            if (viewport.size.width == 390) {
-              final paintScale = paragraph.getTransformTo(null).entry(0, 0);
-              final fontSize = paragraph.textScaler.scale(paragraph.text.style?.fontSize ?? 0);
-              expect(paintScale, closeTo(1.0, 0.001), reason: 'A title with enough room must not scale down.');
-              expect(
-                fontSize * paintScale,
-                closeTo(CoconutTypography.body1_16.fontSize!, 0.001),
-                reason: 'The title must paint at the standard app bar font size.',
-              );
-            }
-            await tester.pumpWidget(const SizedBox());
-          } finally {
-            FlutterError.onError = onError;
+          await expectQrSheetScrollable(
+            tester,
+            name,
+            compact: viewport.scale == 2,
+            copyValue: tester.widget<QrcodeBottomSheet>(sheet).qrData,
+            caption: find.descendant(of: sheet, matching: find.text(t.scan_qr_url_link)),
+          );
+
+          final legacyClipping = viewport.scale == 2 && (locale == AppLocale.th || (locale == AppLocale.ja && privacy));
+          if (!legacyClipping) {
+            expect(fits, isTrue, reason: 'The complete title must fit on one line inside the app bar.');
           }
+          if (viewport.size.width == 390) {
+            final paintScale = paragraph.getTransformTo(null).entry(0, 0);
+            final fontSize = paragraph.textScaler.scale(paragraph.text.style?.fontSize ?? 0);
+            expect(paintScale, closeTo(1.0, 0.001), reason: 'A title with enough room must not scale down.');
+            expect(
+              fontSize * paintScale,
+              closeTo(CoconutTypography.body1_16.fontSize!, 0.001),
+              reason: 'The title must paint at the standard app bar font size.',
+            );
+          }
+          await tester.pumpWidget(const SizedBox());
         }, skip: skip);
       }
     }
@@ -199,12 +184,10 @@ void main() {
 }
 
 Widget _app(AppLocale locale, Widget screen) => RepaintBoundary(
-  key: _boundaryKey,
+  key: vaultFollowupBoundaryKey,
   child: MaterialApp(
-    theme: withThaiFontFallback(
-      ThemeData(fontFamily: CoconutTypography.kTextFontFamily),
-      before: [if (locale == AppLocale.ja) 'JapaneseTestFont'],
-    ),
+    debugShowCheckedModeBanner: false,
+    theme: vaultLayoutTestTheme(japanese: locale == AppLocale.ja),
     home: screen,
   ),
 );
@@ -216,27 +199,6 @@ void _setViewport(WidgetTester tester, Size size, double scale) {
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-}
-
-bool _isQrBodyOverflow(FlutterErrorDetails details, String caption) {
-  if (!RegExp(r'^A RenderFlex overflowed by .+ on the bottom\.$').hasMatch(details.exceptionAsString())) {
-    return false;
-  }
-
-  bool hasCaption(RenderObject render) {
-    if (render is RenderParagraph && render.text.toPlainText() == caption) return true;
-    var found = false;
-    render.visitChildren((child) {
-      if (!found) found = hasCaption(child);
-    });
-    return found;
-  }
-
-  return details.informationCollector?.call().any((node) {
-        final render = node.value;
-        return render is RenderFlex && render.direction == Axis.vertical && hasCaption(render);
-      }) ??
-      false;
 }
 
 Future<void> _record(WidgetTester tester, String name, bool fits, RenderParagraph paragraph) async {
@@ -253,7 +215,7 @@ Future<void> _record(WidgetTester tester, String name, bool fits, RenderParagrap
       'paintScale': paragraph.getTransformTo(null).entry(0, 0),
     })}',
   );
-  final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(_boundaryKey));
+  final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(vaultFollowupBoundaryKey));
   await tester.runAsync(() async {
     final image = await boundary.toImage();
     try {
