@@ -181,6 +181,44 @@ void main() {
             expect((await store.getAll())[languageKey], code);
           });
 
+          for (final picks in const [
+            [NumberFormatPreset.swiss],
+            [NumberFormatPreset.swiss, NumberFormatPreset.frenchSpace],
+          ]) {
+            testWidgets('the last of ${picks.length} number formats picked during the first language write is saved', (
+              tester,
+            ) async {
+              await tester.runAsync(() async {
+                final store = await RecordingPreferencesStore.install();
+                final firstWrite = Completer<bool>();
+                var languageWrites = 0;
+                store.onWriteLanguage = () => ++languageWrites == 1 ? firstWrite.future : Future.value(true);
+                final provider = VisibilityProvider(
+                  isSigningOnlyMode: signingOnly,
+                  setLocale: (locale) async => locale,
+                );
+                addTearDown(provider.dispose);
+
+                // The language change swaps the pending write that later picks wait on.
+                final choices = [
+                  for (final pick in picks.take(picks.length - 1)) provider.changeNumberFormatPreset(pick),
+                  provider.changeLanguage(AppLanguage.en),
+                  provider.changeNumberFormatPreset(picks.last),
+                ];
+                firstWrite.complete(false);
+                await Future.wait(choices);
+                await Future<void>.delayed(Duration.zero);
+
+                final numberFormat = (await store.getAll())['flutter.${SharedPrefsKeys.kNumberFormatPreset}'];
+                expect(numberFormat, picks.last.name);
+                expect(provider.numberFormatPreset, picks.last);
+              });
+              // Run changeLanguage's post-frame notification before teardown disposes the provider.
+              tester.binding.scheduleFrame();
+              await tester.pump();
+            });
+          }
+
           for (final throwsOnWrite in [false, true]) {
             test('quitting before the guide after ${throwsOnWrite ? 'throwing' : 'rejected'} language writes '
                 'keeps the device language on the next launch', () async {

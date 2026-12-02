@@ -21,6 +21,7 @@ class VisibilityProvider extends ChangeNotifier {
   late NumberFormatPreset _numberFormatPreset;
   AppLanguage? _detectedStartupLanguage;
   Future<bool>? _startupLanguageSave;
+  bool _hasChosenNumberFormat = false;
 
   bool get hasSeenGuide => _hasSeenGuide;
   bool get isPassphraseUseEnabled => _isPassphraseUseEnabled;
@@ -153,7 +154,7 @@ class VisibilityProvider extends ChangeNotifier {
 
   /// OS locale을 기반으로 숫자 포맷 preset을 초기화합니다.
   /// 이미 저장된 값이 있으면 해당 값을 사용하고, 없으면 시스템 locale에서 유추해 바로 적용합니다.
-  /// 유추한 값은 자동 감지 언어가 저장된 뒤에만 저장합니다.
+  /// 시작 언어 저장을 기다리는 중이면 언어가 저장된 뒤에만 저장하고, 그사이 사용자가 숫자 포맷을 고르면 저장하지 않습니다.
   void _initializeNumberFormatFromLocale(SharedPrefsRepository prefs) {
     NumberFormatPreset preset;
 
@@ -178,11 +179,15 @@ class VisibilityProvider extends ChangeNotifier {
     final languageSaved = _startupLanguageSave == null || await _retryStartupLanguage(prefs);
     // 자동 감지 언어를 못 저장했으면 기본 숫자 형식을 남기지 않아, 이 기본값만으로 기존 설치로 판정되지 않게 합니다.
     if (isDefault && !languageSaved) return;
-    await prefs.setString(SharedPrefsKeys.kNumberFormatPreset, preset.name);
+    // 언어 저장을 기다리는 사이 사용자가 고른 숫자 포맷을 기본값으로 덮지 않습니다.
+    if (isDefault && _hasChosenNumberFormat) return;
+    // 사용자가 고른 값은 늦게 끝난 저장도 가장 최근 선택을 씁니다.
+    await prefs.setString(SharedPrefsKeys.kNumberFormatPreset, (isDefault ? preset : _numberFormatPreset).name);
   }
 
   /// 설정 화면에서 사용자가 숫자 포맷 preset을 변경할 때 사용합니다.
   Future<void> changeNumberFormatPreset(NumberFormatPreset preset) async {
+    _hasChosenNumberFormat = true;
     _numberFormatPreset = preset;
     NumberFormatConfig.instance.applyPreset(preset);
 
