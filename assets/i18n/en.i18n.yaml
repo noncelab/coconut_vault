@@ -311,10 +311,12 @@ psbt_confirmation_screen:
   payjoin:
     received: "Received"
     sent: "Sent"
-    net_note: "Net change to this wallet. The fee is not shown because this vault cannot check the amounts of the other party's inputs."
-    warning: "Payjoin transaction. Some inputs were added by the other party and are already signed. This vault signs only its own inputs. Check that the amount above is what you expect."
-    foreign_inputs_title: "Added by the other party"
-    foreign_input: "Input $index, already signed"
+    notice_title: "Payjoin transaction"
+    notice_receive: "The sender's inputs are already signed, and the vault signs only the inputs of this wallet, which receives the amount above. The fee isn't shown because the vault can't check the amounts of the sender's inputs."
+    notice_send: "The receiver's inputs are already signed, and the vault signs only the inputs of this wallet, which sends the amount above, fee included. The fee isn't shown separately because the vault can't check the amounts of the receiver's inputs."
+    party_receiver: "receiver"
+    party_sender: "sender"
+    foreign_inputs_title: "The $party's inputs"
 psbt_scanner_screen:
   guide: "Please scan sending info created in wallet or multisig info from external vault."
   guide_import_psbt_0: "Please scan the QR code created via "

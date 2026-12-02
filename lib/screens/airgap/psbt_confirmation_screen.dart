@@ -85,14 +85,21 @@ class _PsbtConfirmationScreenState extends State<PsbtConfirmationScreen> {
                         ),
                         SendAmountHeader(
                           title: _payjoinTitle(viewModel),
-                          note: viewModel.isPayjoin ? t.psbt_confirmation_screen.payjoin.net_note : null,
+                          showsTotalCost: !viewModel.isPayjoin,
                           amountText: _currentUnit.displayBitcoinAmount(viewModel.sendingAmount),
                           unitText: _currentUnit.symbol,
                           satoshiAmount: viewModel.sendingAmount ?? 0,
                           totalCostAmountText: _currentUnit.displayBitcoinAmount(viewModel.totalAmount),
                           onTap: _toggleUnit,
                         ),
-                        CoconutLayout.spacing_300h,
+                        if (viewModel.isPayjoin) ...[
+                          CoconutLayout.spacing_800h,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: _buildPayjoinNotice(viewModel),
+                          ),
+                        ],
+                        viewModel.isPayjoin ? CoconutLayout.spacing_500h : CoconutLayout.spacing_300h,
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: _buildTransactionFlowCard(viewModel),
@@ -120,7 +127,7 @@ class _PsbtConfirmationScreenState extends State<PsbtConfirmationScreen> {
                             ),
                           ),
                         ],
-                        if (viewModel.hasWarning) ...[
+                        if (viewModel.hasWarning && !viewModel.isPayjoin) ...[
                           const SizedBox(height: 20),
                           Container(
                             margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -131,12 +138,7 @@ class _PsbtConfirmationScreenState extends State<PsbtConfirmationScreen> {
                             ),
                             child: MediaQuery(
                               data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
-                              child: Text(
-                                viewModel.isPayjoin
-                                    ? t.psbt_confirmation_screen.payjoin.warning
-                                    : t.psbt_confirmation_screen.warning,
-                                textAlign: TextAlign.center,
-                              ),
+                              child: Text(t.psbt_confirmation_screen.warning, textAlign: TextAlign.center),
                             ),
                           ),
                         ],
@@ -198,6 +200,7 @@ class _PsbtConfirmationScreenState extends State<PsbtConfirmationScreen> {
       changeOutputAmounts: changeOutputAmounts,
       fee: viewModel.estimatedFee,
       currentUnit: _currentUnit,
+      foreignInputIndexes: {for (final input in viewModel.foreignInputs) input.index},
     );
   }
 
@@ -207,30 +210,81 @@ class _PsbtConfirmationScreenState extends State<PsbtConfirmationScreen> {
     return net > 0 ? t.psbt_confirmation_screen.payjoin.received : t.psbt_confirmation_screen.payjoin.sent;
   }
 
-  Widget _buildForeignInputsCard(PsbtConfirmationViewModel viewModel) {
+  String _payjoinParty(PsbtConfirmationViewModel viewModel) {
+    final payjoin = t.psbt_confirmation_screen.payjoin;
+    return (viewModel.payjoinNetAmount ?? 0) > 0 ? payjoin.party_sender : payjoin.party_receiver;
+  }
+
+  Widget _buildPayjoinNotice(PsbtConfirmationViewModel viewModel) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: BoxDecoration(
-        borderRadius: CoconutBorder.defaultRadius,
-        color: CoconutColors.black.withValues(alpha: 0.03),
-      ),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: CoconutColors.gray150),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t.psbt_confirmation_screen.payjoin.foreign_inputs_title, style: CoconutTypography.body2_14_Bold),
-          for (final input in viewModel.foreignInputs) ...[
-            CoconutLayout.spacing_200h,
-            Text(
-              t.psbt_confirmation_screen.payjoin.foreign_input(index: input.index),
-              style: CoconutTypography.body2_14.setColor(CoconutColors.gray900),
+          Text(
+            t.psbt_confirmation_screen.payjoin.notice_title,
+            style: CoconutTypography.body3_12_Bold.setColor(CoconutColors.gray900),
+          ),
+          CoconutLayout.spacing_200h,
+          Text(
+            (viewModel.payjoinNetAmount ?? 0) > 0
+                ? t.psbt_confirmation_screen.payjoin.notice_receive
+                : t.psbt_confirmation_screen.payjoin.notice_send,
+            style: CoconutTypography.body3_12.setColor(CoconutColors.gray800),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildForeignInputsCard(PsbtConfirmationViewModel viewModel) {
+    final inputs = viewModel.foreignInputs;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: CoconutColors.gray150),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            t.psbt_confirmation_screen.payjoin.foreign_inputs_title(party: _payjoinParty(viewModel)),
+            style: CoconutTypography.body3_12_Bold.setColor(CoconutColors.gray900),
+          ),
+          const SizedBox(height: 12),
+          for (final (index, input) in inputs.indexed) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      t.psbt_confirmation_screen.flow_input_title(index: input.index),
+                      style: CoconutTypography.body2_14.setColor(CoconutColors.gray700),
+                    ),
+                  ),
+                ),
+                CoconutLayout.spacing_300w,
+                Flexible(
+                  flex: 5,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      input.outpoint,
+                      textAlign: TextAlign.right,
+                      style: CoconutTypography.body3_12_NumberBold.setColor(CoconutColors.gray900),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            Text(
-              input.outpoint,
-              style: CoconutTypography.body3_12_Number.setColor(CoconutColors.gray700),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
+            if (index < inputs.length - 1) ...[
+              const SizedBox(height: 16),
+              const Divider(color: CoconutColors.gray300, height: 1),
+              const SizedBox(height: 16),
+            ],
           ],
         ],
       ),

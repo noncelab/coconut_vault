@@ -4,6 +4,7 @@ import 'package:coconut_design_system/coconut_design_system.dart';
 import 'package:coconut_vault/enums/currency_enum.dart';
 import 'package:coconut_vault/localization/strings.g.dart';
 import 'package:coconut_vault/utils/balance_format_util.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class SendTransactionFlowCard extends StatefulWidget {
@@ -14,6 +15,9 @@ class SendTransactionFlowCard extends StatefulWidget {
   final int? fee;
   final BitcoinUnit currentUnit;
 
+  /// 페이조인 상대방이 넣은 입력, 금액을 확인할 수 없어 점선으로 그린다
+  final Set<int> foreignInputIndexes;
+
   const SendTransactionFlowCard({
     super.key,
     required this.inputAmounts,
@@ -22,6 +26,7 @@ class SendTransactionFlowCard extends StatefulWidget {
     required this.changeOutputAmounts,
     required this.fee,
     required this.currentUnit,
+    this.foreignInputIndexes = const {},
   });
 
   @override
@@ -102,6 +107,10 @@ class _SendTransactionFlowCardState extends State<SendTransactionFlowCard> with 
                         inputAnchors: _inputAnchors,
                         outputAnchors: _outputAnchors,
                         flowProgress: _flowController!.value,
+                        foreignInputIndexes: {
+                          for (final (index, node) in inputNodes.indexed)
+                            if (node.isForeign) index,
+                        },
                       ),
                     );
                   },
@@ -232,27 +241,25 @@ class _SendTransactionFlowCardState extends State<SendTransactionFlowCard> with 
     }
 
     if (widget.inputAmounts.length <= 5) {
-      return List.generate(
-        widget.inputAmounts.length,
-        (index) => _FlowNode(
-          type: _FlowNodeType.input,
-          title: _localizedInputTitle(context, index),
-          amount: widget.inputAmounts[index],
-        ),
-      );
+      return List.generate(widget.inputAmounts.length, _inputNode);
     }
 
     return [
-      _FlowNode(type: _FlowNodeType.input, title: _localizedInputTitle(context, 0), amount: widget.inputAmounts[0]),
-      _FlowNode(type: _FlowNodeType.input, title: _localizedInputTitle(context, 1), amount: widget.inputAmounts[1]),
-      _FlowNode(type: _FlowNodeType.input, title: _localizedInputTitle(context, 2), amount: widget.inputAmounts[2]),
+      _inputNode(0),
+      _inputNode(1),
+      _inputNode(2),
       const _FlowNode(type: _FlowNodeType.ellipsis, title: '...', amount: null),
-      _FlowNode(
-        type: _FlowNodeType.input,
-        title: _localizedInputTitle(context, widget.inputAmounts.length - 1),
-        amount: widget.inputAmounts.last,
-      ),
+      _inputNode(widget.inputAmounts.length - 1),
     ];
+  }
+
+  _FlowNode _inputNode(int index) {
+    return _FlowNode(
+      type: _FlowNodeType.input,
+      title: _localizedInputTitle(context, index),
+      amount: widget.inputAmounts[index],
+      isForeign: widget.foreignInputIndexes.contains(index),
+    );
   }
 
   List<_FlowNode> _buildOutputNodes(BuildContext context) {
@@ -290,7 +297,9 @@ class _SendTransactionFlowCardState extends State<SendTransactionFlowCard> with 
       );
     }
 
-    nodes.add(_FlowNode(type: _FlowNodeType.fee, title: t.fee, amount: widget.fee));
+    if (widget.fee != null) {
+      nodes.add(_FlowNode(type: _FlowNodeType.fee, title: t.fee, amount: widget.fee));
+    }
 
     if (hasChange) {
       nodes.add(
@@ -329,8 +338,14 @@ class _FlowConnectionPainter extends CustomPainter {
   final List<Offset> inputAnchors;
   final List<Offset> outputAnchors;
   final double flowProgress;
+  final Set<int> foreignInputIndexes;
 
-  const _FlowConnectionPainter({required this.inputAnchors, required this.outputAnchors, required this.flowProgress});
+  const _FlowConnectionPainter({
+    required this.inputAnchors,
+    required this.outputAnchors,
+    required this.flowProgress,
+    this.foreignInputIndexes = const {},
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -416,8 +431,17 @@ class _FlowConnectionPainter extends CustomPainter {
       }
     }
 
-    for (final point in inputAnchors) {
-      drawFlowPath(buildLeftPath(point), glowPaint);
+    for (final (index, point) in inputAnchors.indexed) {
+      final path = buildLeftPath(point);
+      if (!foreignInputIndexes.contains(index)) {
+        drawFlowPath(path, glowPaint);
+        continue;
+      }
+      for (final metric in path.computeMetrics()) {
+        for (double d = 0; d < metric.length; d += 7) {
+          canvas.drawPath(metric.extractPath(d, min(d + 4, metric.length)), paint);
+        }
+      }
     }
 
     const pinchHalf = 0.8;
@@ -435,7 +459,8 @@ class _FlowConnectionPainter extends CustomPainter {
   bool shouldRepaint(covariant _FlowConnectionPainter oldDelegate) {
     return oldDelegate.inputAnchors != inputAnchors ||
         oldDelegate.outputAnchors != outputAnchors ||
-        oldDelegate.flowProgress != flowProgress;
+        oldDelegate.flowProgress != flowProgress ||
+        !setEquals(oldDelegate.foreignInputIndexes, foreignInputIndexes);
   }
 }
 
@@ -458,7 +483,9 @@ class _FlowNodeTile extends StatelessWidget {
             : currentUnit.displayBitcoinAmount(node.amount, withUnit: true, defaultWhenNull: '-');
 
     final titleStyle =
-        isChange
+        node.isForeign
+            ? CoconutTypography.body2_14.copyWith(color: CoconutColors.gray500, height: 1.2)
+            : isChange
             ? CoconutTypography.body2_14_Bold.copyWith(color: CoconutColors.cyan, height: 1.2)
             : CoconutTypography.body2_14.copyWith(color: CoconutColors.gray900, height: 1.2);
 
@@ -479,7 +506,7 @@ class _FlowNodeTile extends StatelessWidget {
               node.title,
               style: isEllipsis ? CoconutTypography.body1_16.copyWith(color: CoconutColors.gray400) : titleStyle,
             ),
-            if (!isEllipsis) ...[const SizedBox(height: 4), Text(amountText, style: amountStyle)],
+            if (!isEllipsis && !node.isForeign && node.amount != null) ...[const SizedBox(height: 4), Text(amountText, style: amountStyle)],
           ],
         ),
       ),
@@ -493,6 +520,7 @@ class _FlowNode {
   final _FlowNodeType type;
   final String title;
   final int? amount;
+  final bool isForeign;
 
-  const _FlowNode({required this.type, required this.title, required this.amount});
+  const _FlowNode({required this.type, required this.title, required this.amount, this.isForeign = false});
 }

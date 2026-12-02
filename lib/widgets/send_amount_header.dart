@@ -15,8 +15,8 @@ class SendAmountHeader extends StatelessWidget {
   /// Shown above the amount when set.
   final String? title;
 
-  /// Replaces the total cost line when set.
-  final String? note;
+  /// 총 소요 금액 줄, 페이조인은 수수료를 알 수 없어 숨긴다
+  final bool showsTotalCost;
 
   const SendAmountHeader({
     super.key,
@@ -29,7 +29,7 @@ class SendAmountHeader extends StatelessWidget {
     this.topMargin = 40,
     this.textAlign = TextAlign.center,
     this.title,
-    this.note,
+    this.showsTotalCost = true,
   });
 
   @override
@@ -59,17 +59,14 @@ class SendAmountHeader extends StatelessWidget {
             ),
           ),
         ),
-        CoconutLayout.spacing_800h,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Text(
-            note ??
-                '${t.psbt_confirmation_screen.total_cost.total(n: '$totalCostAmountText $unitText')}${t.psbt_confirmation_screen.total_cost.sentence}',
+        if (showsTotalCost) ...[
+          CoconutLayout.spacing_800h,
+          Text(
+            '${t.psbt_confirmation_screen.total_cost.total(n: '$totalCostAmountText $unitText')}${t.psbt_confirmation_screen.total_cost.sentence}',
             style: CoconutTypography.body3_12_Number.setColor(CoconutColors.gray800),
-            textAlign: TextAlign.center,
             textScaler: const TextScaler.linear(1.0),
           ),
-        ),
+        ],
       ],
     );
 
