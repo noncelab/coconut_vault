@@ -115,9 +115,17 @@ Future<void> setupPluralResolvers() async {
     },
   );
 
-  // 태국어는 수량에 따른 복수형 구분이 없고 slang 기본 규칙에도 없습니다.
-  await LocaleSettings.setPluralResolver(
-    language: AppLanguage.th.code,
-    cardinalResolver: (n, {zero, one, two, few, many, other}) => other ?? '',
-  );
+  for (final language in [AppLanguage.es, AppLanguage.de]) {
+    await LocaleSettings.setPluralResolver(
+      language: language.code,
+      cardinalResolver: (n, {zero, one, two, few, many, other}) => (n == 1 ? one ?? other : other) ?? '',
+    );
+  }
+
+  for (final language in [AppLanguage.th, AppLanguage.id]) {
+    await LocaleSettings.setPluralResolver(
+      language: language.code,
+      cardinalResolver: (n, {zero, one, two, few, many, other}) => other ?? '',
+    );
+  }
 }

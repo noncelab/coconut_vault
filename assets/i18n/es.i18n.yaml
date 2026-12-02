@@ -1,0 +1,1465 @@
+coconut_vault: "Coconut Vault"
+coconut: "Coconut"
+vault: "Vault"
+btc: "BTC"
+sats: "sats"
+bitcoin_en: "Bitcoin"
+bitcoin_kr: "Bitcoin"
+bitcoin: "Bitcoin"
+satoshi: "Satoshi"
+unit: "Unidad"
+hour: " h"
+minute: " min"
+second: " s"
+am: "a. m."
+pm: "p. m."
+locale_datetime: "${day}/${month}/${year}, ${hour}:${minute} ${dayPeriod}"
+settings: "Ajustes"
+OK: "Aceptar"
+confirm: "Confirmar"
+complete: "Listo"
+cancel: "Cancelar"
+retry: "Reintentar"
+reset_failed: "No se pudo restablecer"
+close: "Cerrar"
+abort: "Salir"
+abort_sign: "Terminar firma"
+scan_qr: "Escanear QR"
+export_qr: "Exportar QR"
+next: "Siguiente"
+save: "Guardar"
+select: "Selecciona"
+tap: "Toca"
+warning: "Atención"
+security: "Seguridad"
+yes: "Sí"
+no: "No"
+memo: "Notas"
+stop: "Detener"
+start: "Empezar"
+quit: "Salir"
+import: "Importar"
+testnet: "Testnet"
+license: "Licencia"
+name: "Nombre"
+skip: "Omitir"
+restore: "Restaurar"
+change: "Cambio"
+receiving: "Recibir"
+email_subject: "[Coconut Vault] Consulta sobre la aplicación"
+delete_vault: "Eliminar billeteras"
+delete_vault_description: "Se eliminarán todas las billeteras guardadas en Coconut Vault. También se borrará la contraseña de la aplicación y se desactivará su desbloqueo biométrico.\n¿Seguro que quieres continuar?"
+verify_security: "Comprobando la seguridad..."
+go_to_settings: "Ir a ajustes"
+sign_completion: "Firma completada"
+sign: "Firmar"
+add_sign: "Añadir firma"
+signed_tx: "Transacción firmada"
+sign_completed: "Firma completada"
+stop_sign: "Terminar firma"
+checklist: "Lista de comprobación de seguridad"
+mnemonic_wordlist: "Lista de palabras"
+tool: "Herramienta"
+tutorial: "Tutorial"
+single_sig_wallet: "Billetera de firma única"
+multisig_wallet: "Billetera multifirma"
+extended_public_key: "Clave pública extendida"
+app_info: "Info de la app"
+inquiry_details: "Consulta"
+license_details: "Información de licencia"
+external_wallet: "Billetera externa"
+recipient: "Dirección de destino"
+send_amount: "Cantidad a enviar"
+estimated_fee: "Comisión estimada"
+fee: "Comisión"
+total_amount: "Costo total"
+key_list: "Lista de claves"
+view_mnemonic: "Ver frase mnemónica"
+verify_passphrase: "Comprobar frase de contraseña"
+view_app_info: "Ver información de la app"
+view_all: "Ver todo"
+view_address: "Ver direcciones"
+view_tutorial: "Ir al tutorial"
+delete_all: "Borrar todo"
+delete_one: "Borrar uno"
+name_wallet: "Billetera $name"
+one_sign_guide: "Pulsa el botón para firmar"
+bitcoin_text: "$bitcoin BTC"
+
+sign_required_amount:
+  one: "Se necesita $n firma"
+  other: "Se necesitan $n firmas"
+
+wallet_delete_failed: "No hay billeteras para eliminar"
+wallet_delete_failed_description: "No hay ninguna billetera guardada que eliminar"
+name_text_count: "($count / 20)"
+wallet_subtitle: "Clave $index de $name"
+forgot_password: "¿Contraseña olvidada?"
+scan_qr_url_link: "Escanea el código QR con un dispositivo conectado a la red o abre la URL de arriba"
+scan_qr_email_link: "Escanea el código QR con un dispositivo conectado a la red o envía un correo a la dirección de arriba"
+developer_option: "Opciones de desarrollador"
+extra_count: "y $count más"
+edit: "Editar"
+descriptor: "Descriptor"
+precautions: "Precauciones"
+wallet_type: "Tipo de billetera"
+mfp: "MFP"
+rescan: "Volver a escanear"
+
+watch_only_options:
+  title: "Elegir app de solo lectura"
+  coconut_wallet: "Coconut Wallet"
+  sparrow: "Sparrow"
+  nunchuk: "Nunchuk"
+  bluewallet: "BlueWallet"
+
+connectivity_state:
+  connected: "Conectado"
+  disconnected: "Desconectado"
+  enabled: "Activado"
+  disabled: "Desactivado"
+  active: "Activo"
+  inactive: "Inactivo"
+  unknown: "Desconocido"
+
+vault_home_screen:
+  view_all_wallets: "Ver todas las billeteras"
+  view_details: "Ver detalles"
+  wallet_count: "$count"
+  action_items:
+    sign: "Firmar"
+    view_address: "Ver direcciones"
+    export_wallet: "Exportar a una app\nde solo lectura"
+    import_multisig_wallet: "Importar billetera\nmultifirma"
+    mnemonic_wordlist: "Lista de palabras"
+  toast:
+    wallet_added_but_not_favorite: "Billetera añadida. Puedes verla en «Ver todas las billeteras»."
+  secure_zone_checking: "Comprobando el acceso al área segura."
+  secure_zone_check_failed: "No se pudieron comprobar los datos seguros"
+  taproot_older_to_after_backup_update_notice:
+    title: "Actualización de la copia de seguridad"
+    description: "Ha cambiado la forma de representar parte de los datos de respaldo de la billetera de herencia.\nActualiza también Coconut Wallet a la última versión.\nLos cambios se aplicarán automáticamente al actualizarla.\nDespués, vuelve a hacer una copia de los datos de configuración."
+  taproot_older_to_after_backup_update_notice_action: "Ver detalles"
+
+vault_list_screen:
+  primary_wallet: "Billetera principal"
+  settings:
+    primary_wallet: "Establecer como billetera principal"
+    primary_wallet_disabled_description: "Se usa por defecto al recibir o enviar desde la pantalla de inicio."
+    primary_wallet_abled_description: "Si eliges otra billetera como principal, esta dejará de serlo."
+  edit:
+    wallet_list: "Editar lista de billeteras"
+    star_description: "para mostrar hasta 5 billeteras en la pantalla de inicio."
+    order_description: "para cambiar el orden de las billeteras."
+    delete_description: "Desliza una billetera hacia la izquierda para eliminarla."
+    finish: "Terminar edición"
+    unsaved_changes_confirm_exit: "Hay cambios sin guardar.\n¿Quieres salir de todos modos?"
+  alert:
+    save_failed:
+      title: "No se pudo guardar"
+      timing_delete: "Se produjo un error al eliminar la billetera."
+      timing_order: "Se produjo un error al cambiar el orden de las billeteras."
+      timing_favorite: "Se produjo un error al cambiar los favoritos."
+
+select_vault_bottom_sheet:
+  select_wallet: "Seleccionar billetera"
+
+vault_list_tab:
+  add_wallet: "Añade una billetera"
+  top_right_icon: "También puedes usar el botón + de arriba a la derecha"
+  btn_add: "Añadir ahora"
+
+app_unavailable_notification_screen:
+  restart_app: "Para usar Coconut Vault,\ndebes reiniciar la aplicación"
+  step1: "Cierra la aplicación por completo"
+  step2: "Comprueba el estado de la conexión"
+  step3: "Vuelve a abrir la aplicación"
+  vault_reset:
+    reset_completed: "Se han eliminado todos los datos"
+    step_1: "Se han eliminado todos los datos guardados"
+    step_2: "Por seguridad, cierra la aplicación por completo"
+    step_3: "Para mayor seguridad, apaga el dispositivo después de cerrar la aplicación"
+
+device_password_detection_screen:
+  device_password_required: "Para usar Coconut Vault,\nconfigura un código en el dispositivo"
+  device_password_setting_guide: "Para mayor seguridad, usa una contraseña que combine letras y números.\n\nActiva la autenticación biométrica para usar la aplicación de forma cómoda y segura."
+  device_password_changed_question: "¿Has quitado y vuelto a configurar\nel código del dispositivo?"
+  device_password_changed_guide: "Si quitas el código del dispositivo, ya no podrás usar los datos guardados."
+  delete_data_to_use: "Para volver a usar Coconut Vault, debes eliminar todos los datos."
+  go_to_settings: "Ir a ajustes"
+  delete_data: "Eliminar datos"
+  ios_settings_dialog_title: "Abrir ajustes"
+  ios_settings_dialog_description: "iOS no permite abrir directamente la pantalla principal de Ajustes. Cuando se abran los ajustes, ve a la pantalla principal y configura tu código."
+
+jail_break_detection_screen:
+  title: "Se han detectado indicios de jailbreak o de acceso root"
+  description: "Las restricciones de seguridad de este dispositivo están desactivadas\no en el pasado se le hizo jailbreak o se obtuvo acceso root."
+  description2: "En estos dispositivos puede ser difícil proteger datos sensibles,\ncomo las claves de cifrado o la información de la billetera."
+  jail_break_guide_title: "¿Qué son el jailbreak y el acceso root?"
+  jail_break_guide_description: "Un jailbreak (iOS) o el acceso root (Android) elimina las restricciones de seguridad del sistema operativo y permite acceder sin límites a las áreas del sistema.\nTe da más control, pero aumenta el riesgo de software malicioso o accesos no autorizados."
+  continue_anyway: "Continuar de todos modos"
+  delete_data: "Eliminar datos"
+
+bluetooth_permission_dialog:
+  title: "Permiso de Bluetooth"
+  description: "Coconut Vault suspende el uso de la aplicación si el dispositivo está conectado a una red o tiene Bluetooth activado. Así reduce el riesgo de exponer las claves al comunicarse con el exterior. Se necesita acceso a Bluetooth para comprobar si está activado."
+  request_button: "Continuar"
+
+ios_bluetooth_auth_notification_screen:
+  allow_permission: "Permite el acceso a Bluetooth\npara comprobar su estado"
+  guide1: "Se necesita acceso a Bluetooth para comprobar que el dispositivo no está conectado a otros dispositivos"
+  guide2: "En Ajustes, permite que Coconut Vault acceda a Bluetooth"
+
+pin_check_screen:
+  enter_password: "Introduce tu contraseña"
+  warning: "⚠︎ Si fallas los 3 intentos, Coconut Vault se restablecerá"
+  dialog:
+    restart:
+      title: "Reiniciar"
+      description: "¿Quieres reiniciar Coconut Vault?"
+
+pin_setting_screen:
+  set_password: "Para usar Coconut Vault de forma segura,\nconfigura primero una contraseña"
+  enter_again: "Vuelve a introducirla para confirmar"
+  new_password: "Introduce tu nueva contraseña"
+  keep_in_mind: "Elige una contraseña que puedas recordar con seguridad"
+  character_password_input: "Introducir contraseña de texto"
+  number_password_input: "Introducir PIN"
+
+security_self_check_screen:
+  check1: "Soy responsable de mis propias claves privadas."
+  check2: "No hago capturas ni fotos de la pantalla que muestra mi frase mnemónica."
+  check3: "No almaceno mi frase mnemónica en entornos conectados a la red."
+  check4: "Compruebo el orden y la ortografía de las palabras de mi frase mnemónica."
+  check5: "Vuelvo a comprobar que mi frase de contraseña no incluya caracteres que no quise introducir."
+  check6: "Compruebo mi frase mnemónica y mi frase de contraseña en un lugar seguro donde esté a solas."
+  check7: "Guardo mi frase mnemónica y mi frase de contraseña por separado."
+  check8: "Antes de usar la billetera, hago una prueba enviando una pequeña cantidad."
+  check9: "Revisaré estos puntos periódicamente y guardaré mi frase mnemónica en un lugar seguro."
+  check10: "He leído y entendido todos los puntos anteriores. Asumo toda la responsabilidad por mis claves privadas y mi frase mnemónica."
+  guidance: "Es tu responsabilidad guardar tu frase mnemónica de forma segura. Lee cada frase y tócala para completar la lista."
+
+tutorial_screen:
+  title1: "El tutorial te ayuda\na usar la aplicación"
+  title2: "¿Necesitas ayuda?"
+  subtitle: "Sigue los pasos del tutorial"
+  content: "Introduce esta dirección en tu navegador\n$address"
+
+vault_mode_selection_screen:
+  select_mode: "Elegir modo"
+  change_mode: "Cambiar modo"
+  current_using: "En uso"
+  secure_storage_mode: "Modo de almacenamiento seguro"
+  secure_storage_mode_description: "Guarda tus claves de forma segura.\nPuedes firmar en cuanto te autentiques con tu contraseña."
+  signing_only_mode: "Modo de solo firma"
+  signing_only_mode_description: "Coconut Vault no guarda tus claves.\nPara firmar, debes introducirlas cada vez que abras la aplicación."
+  start: "Empezar"
+  change: "Modificar"
+  mode_change_complete: "Modo cambiado"
+  mode_changed_description_secrue_storage: "Se ha activado el modo de almacenamiento seguro.\nSi quitas el código del dispositivo, ya no podrás usar tu semilla. Haz una copia de seguridad de tu frase mnemónica para poder recuperarla."
+  mode_changed_description_signing_only: "Se ha activado el modo de solo firma.\nCuando termines de firmar, pulsa «Eliminar billeteras» para borrar la semilla de forma segura."
+  secure_storage_mode_warning_title: "Precauciones al activar el modo\nde almacenamiento seguro"
+  secure_storage_mode_warning_descriptions:
+    - "Si quitas el código del teléfono, ya no podrás usar la billetera guardada. Guarda una copia de tu frase mnemónica por separado."
+    - "Si ya has añadido billeteras, guardar sus datos en el dispositivo puede llevar un tiempo."
+    - "Las frases de contraseña no se guardan. Consérvalas por separado en un lugar seguro."
+  secure_storage_mode_precautions_when_first_setting:
+    - "Si quitas el código del teléfono, ya no podrás usar la billetera guardada. Guarda una copia de tu frase mnemónica por separado."
+  signing_only_mode_warning_title: "Precauciones al activar el modo\nde solo firma"
+  signing_only_mode_warning_descriptions:
+    - "Se eliminarán todos los datos de las billeteras guardadas. Asegúrate de completar la copia de seguridad antes de cambiar de modo."
+    - "Coconut Vault empezará a restablecerse cuando confirmes tu contraseña en el siguiente paso."
+  device_password_setting_guide_understood: "Entendido"
+  secure_use_guide_title: "Se necesita un código del dispositivo"
+  secure_use_guide_description: "Para usar la aplicación con seguridad,\nconfigura el código del dispositivo"
+  mode_change_failed_title: "No se pudo cambiar de modo"
+  secure_storage_mode_conversion_failed: "No se pudo activar el modo de almacenamiento seguro."
+  signing_only_mode_conversion_failed: "No se pudo activar el modo de solo firma."
+  converting_to_secure_storage_mode_aos: "Guardando la semilla de forma segura. Si se te pide que te autentiques, hazlo."
+  converting_to_secure_storage_mode_ios: "La semilla se guarda de forma segura. Debes autenticarte una vez por cada billetera de firma única."
+
+multisig:
+  nth_key: "Clave $index"
+  nth_key_with_name: "Clave $index - $name"
+  select_nth_key: "Elegir la clave $index"
+
+psbt_confirmation_screen:
+  title: "Revisar datos escaneados"
+  guide: "Vuelve a comprobar que los datos escaneados de la billetera sean correctos."
+  self_sending: "Esta transacción envía fondos a tu propia billetera."
+  warning: "⚠️ Es posible que este PSBT no se haya creado con esta billetera o que la transacción no tenga saldo."
+  total_cost:
+    total: "Se necesita un total de $n"
+    sentence: "."
+  output_detail_title: "Detalles de salida"
+  flow_input_title: "Entrada $index"
+  flow_output_title: "Salida $index"
+
+psbt_scanner_screen:
+  guide: "Escanea los datos de envío de la billetera o los de una transacción multifirma que se esté firmando en otro Coconut Vault."
+  guide_import_psbt_0: "Escanea el código QR creado en otro Coconut Vault con «"
+  guide_import_psbt_1: "Exportar QR»."
+  guide_single_sig_same_name: "Escanea los datos de envío creados en la billetera. Los nombres de las billeteras deben coincidir."
+  tooltip:
+    scan_QR_code: "Escanea el código QR que aparece en la pantalla de $name."
+    click_button: "Pulsar el botón"
+    press_button: "Pulsar el botón"
+    confirm_sign_info: "Revisa los datos que vas a firmar"
+    seed_signer_text1: "Approve PSBT"
+    jade_text1: "✓"
+    coldcard_text1: "Revisa los datos que vas a firmar. "
+    coldcard_text2: "ENTER"
+    coldcard_text3: "QR"
+    coldcard_text4: "En la pantalla PSBT Signed: "
+    coldcard_text5: "QR"
+    keystone_text1: "Desliza el botón hacia la derecha"
+    keystone_text2: "Introduce tu contraseña"
+    krux_text1: "Toca la pantalla para revisar los datos que vas a firmar"
+    krux_text2: "Sign to QR code"
+    krux_text3: "Selecciona "
+    press_the_en: "Pulsa el botón "
+    click_en: "Pulsa "
+    button_en: "."
+    auto_text: "Escanea el código QR de la transacción multifirma que se está firmando."
+
+signed_transaction_qr_screen:
+  guide_multisig: "Se ha completado la multifirma. Escanea el código QR de abajo con la billetera que creó la transacción."
+  guide_single_sig: "Se ha firmado la transacción creada en la billetera «$name». Escanea el código QR de abajo con la billetera."
+
+single_sig_sign_screen:
+  text: "Esta transacción ya está firmada"
+  creating_qr_code: "Generando código QR"
+
+signer_qr_bottom_sheet:
+  title: "Exportar a $name"
+  at_hww: "con $hwwType."
+  scan_the_qr: "Escanea el código QR de abajo "
+  vault_text1: "En el dispositivo con Coconut Vault que guarda la clave "
+  vault_text2: "«Firmar»."
+  vault_text3: "Escanea el código QR de abajo."
+  vault_text4: "En el dispositivo con Coconut Vault que guarda la clave"
+  vault_text5: "O, en la parte inferior de la pantalla multifirma, pulsa «"
+  vault_text6: "» para escanearlo."
+  seedsigner_text0: "Con la semilla $mfp cargada:\n"
+  seedsigner_text1: "Scan PSBT"
+  seedsigner_text2: "Cuando termine el escaneo en SeedSigner, pulsa «"
+  seedsigner_text3: "Siguiente"
+  seedsigner_text4: "» abajo."
+  seedsigner_text5: "Con la semilla cargada:\n"
+  jade_text0: "Con la billetera $mfp activa:\n"
+  jade_text1: "Scan QR"
+  jade_text2: "Cuando termine el escaneo en Jade, pulsa «"
+  jade_text3: "Siguiente"
+  jade_text4: "» abajo."
+  jade_text5: "Con la billetera activa:\n"
+  coldcard_text0: "En la pantalla de inicio de Coldcard:\n"
+  coldcard_text1: "Ready to Sign"
+  coldcard_text2: "Cuando termine el escaneo en Coldcard, pulsa «"
+  coldcard_text3: "Siguiente"
+  coldcard_text4: "» abajo."
+  keystone_text0: "En la pantalla de inicio de Keystone:\n"
+  keystone_text1: "Scan"
+  keystone_text2: "Cuando termine el escaneo en Keystone, pulsa «"
+  keystone_text3: "Siguiente"
+  keystone_text4: "» abajo."
+  krux_text0: "En la pantalla de inicio de Krux:\n"
+  krux_text1: "Sign"
+  krux_text2: "PSBT"
+  krux_text3: "Load from Camera"
+  krux_text4: "Cuando termine el escaneo en Krux, pulsa «"
+  krux_text5: "Siguiente"
+  krux_text6: "» abajo."
+  select: "Selecciona "
+  low_density_qr: "QR simple"
+  high_density_qr: "QR complejo"
+  view_bbqr: "Ver BBQR"
+  view_ur: "Ver UR"
+  add_to_hww:
+    title: "Añadir billetera a $name"
+    keystone_text0: "En la pantalla de inicio, toca el "
+    keystone_text1: "icono de billetera "
+    keystone_text2: "de arriba a la izquierda"
+    keystone_text3: "Add Multisig Wallet"
+    keystone_text4: "Via Camera"
+    keystone_text5: "Escanea el código QR de abajo para terminar de añadir la billetera"
+    keystone_text6: "Wallet Profile"
+    keystone_text7: ": selecciona la billetera añadida "
+    keystone_text8: "$name"
+    keystone_text9: "Set as Current Wallet"
+    keystone_text0_en: "En la pantalla de inicio, toca el "
+    keystone_text1_en: "icono de billetera "
+    keystone_text2_en: "de arriba a la izquierda"
+    keystone_text3_en: "Add Multisig Wallet"
+    keystone_text4_en: "Via Camera"
+    keystone_text5_en: "Escanea el código QR de abajo para terminar de añadir la billetera"
+    keystone_text6_en: "En "
+    keystone_text7_en: "Wallet Profile"
+    keystone_text8_en: ", selecciona la billetera añadida $noInput"
+    keystone_text9_en: "$name"
+    keystone_text10_en: "Set as Current Wallet"
+    krux_text0: "Con la semilla MFP cargada en modo multifirma / Native Segwit:\n"
+    krux_text1: "Wallet"
+    krux_text2: "Wallet Descriptor - Yes"
+    krux_text3: "Después de escanear los datos en Krux, selecciona "
+    krux_text4: "Yes"
+    krux_text5: "< Back"
+    krux_text0_en: "Con la semilla $mfp cargada en modo multifirma / Native Segwit:\n"
+    krux_text1_en: "Wallet"
+    krux_text2_en: "Wallet Descriptor - Yes"
+    krux_text3_en: "Escanea el código QR de abajo con Krux"
+    krux_text4_en: "Yes"
+    krux_text5_en: "< Back"
+    vault_text0: "En Coconut Vault, en otro dispositivo:\n"
+    vault_text1: "el botón «Añadir billetera» arriba en la pantalla de inicio"
+    vault_text2: "Billetera multifirma"
+    vault_text3: "Tengo datos de respaldo de la billetera"
+    vault_text4: "Escanea el código QR de abajo para terminar de añadir la billetera"
+    vault_text0_en: "En Coconut Vault, en otro dispositivo:\n"
+    vault_text1_en: "el botón «Añadir billetera» arriba en la pantalla de inicio"
+    vault_text2_en: "«Billetera multifirma»"
+    vault_text3_en: "«Tengo datos de respaldo de la billetera»"
+    vault_text4_en: "Escanea el código QR de abajo para terminar de añadir la billetera"
+
+unit_bottom_sheet:
+  basic_unit: "Unidad predeterminada"
+  header_text: "1 BTC = 100,000,000 sats"
+
+coconut_qr_scanner:
+  reading_extra_data: "Ya casi está.\nSigue escaneando los datos restantes"
+  camera_error:
+    title: "Acceso a cámara no disponible"
+    need_camera_permission: "Permite el acceso a la cámara en Ajustes."
+
+app_info_screen:
+  powered_by_noncelab: "Desarrollado por NonceLab."
+  category1_ask: "¿Tienes alguna pregunta?"
+  ask_to_discord: "Preguntar en el canal de Discord"
+  ask_to_x: "Preguntar en X"
+  ask_to_email: "Consultar por correo electrónico"
+  category2_opensource: "Coconut Vault es de código abierto"
+  mit_license: "Licencia MIT"
+  coconut_lib: "coconut_lib"
+  coconut_wallet: "coconut_wallet"
+  coconut_vault: "coconut_vault"
+  github: "GitHub"
+  contribution: "Participar en el desarrollo de código abierto"
+  tos_and_policy: "Términos y políticas"
+  terms_of_service: "Términos de servicio"
+  privacy_policy: "Política de privacidad"
+  license: "Licencia de código abierto"
+  version_and_date: "CoconutVault v. $version (publicado el $releasedAt)"
+  inquiry: "Consulta"
+
+read_file_view_screen:
+  mit_license: "MIT LICENSE"
+  contribution: "Participar en el desarrollo de código abierto"
+
+license_screen:
+  text1: "Coconut Vault utiliza la licencia MIT. Los derechos de autor pertenecen a NonceLab Inc., de Corea del Sur. Consulta la licencia completa en "
+  text2: ".\n\nA continuación se indican los derechos de autor del software de terceros incluido en la aplicación. Si tienes preguntas, escribe a "
+  text3: "."
+
+mnemonic_word_list_screen:
+  search_mnemonic_word: "Letras en inglés o números"
+  result: "Resultados de búsqueda para '$text'"
+  such_no_result: "No se encontraron resultados"
+
+settings_screen:
+  use_biometric: "Usar autenticación biométrica"
+  change_password: "Cambiar contraseña"
+  set_password: "Configurar contraseña"
+  advanced_user: "Opciones avanzadas"
+  use_passphrase: "Usar frase de contraseña"
+  change_account: "Cambiar número de cuenta"
+  change_account_description: "Cambia el valor de account en m/84’/0’/account’"
+  information: "Información"
+  toast:
+    no_enrolled_biometrics: "No hay datos biométricos registrados en este dispositivo"
+  dialog:
+    need_biometrics_setting_title: "Permitir autenticación biométrica"
+    need_biometrics_setting_desc: "Comprueba los ajustes de autenticación biométrica."
+    btn_move_to_setting: "Ir a ajustes"
+    use_passphrase_title: "Usar frase de contraseña"
+    use_passphrase_description: "Usar una frase de contraseña\nequivale a crear\nuna billetera nueva.\nSi la usas mal, podrías perder\ntus bitcoin para siempre."
+    use_passphrase_btn: "Entendido"
+    change_account_title: "Cambiar número de cuenta"
+    disable_change_account_title: "Desactivar el cambio de número de cuenta"
+    change_account_description: "Si cambias el número de cuenta,\nse mostrará otra billetera.\nSi olvidas el número, puede ser difícil\nvolver a encontrar tus bitcoin."
+    disable_change_account_description: "Si desactivas el cambio de número de cuenta,\nel número seleccionado ahora\nquedará guardado como definitivo.\n\n¿Quieres continuar?"
+    change_account_btn: "Entendido"
+    disable_change_account_btn: "Confirmar"
+
+lite_onboarding_screen:
+  skip: "Omitir"
+  start: "Empezar"
+  image_placeholder: "Imagen en preparación"
+  page_1:
+    label: "CARGAR"
+    title: "Carga la billetera con la que vas a firmar"
+    description: "Carga los datos de la billetera para preparar la firma."
+  page_2:
+    label: "FIRMAR"
+    title: "Revisa y firma"
+    description: "Revisa los datos de la transacción y fírmala."
+  page_3:
+    label: "BORRAR"
+    title: "Borra los datos cuando termines de firmar"
+    description: "Puedes borrar los datos de la billetera cargada en cualquier momento."
+
+welcome_screen:
+  screen_1_title: "Empieza en un entorno seguro"
+  screen_1_description: "Para usar la aplicación de forma segura,\ndebes desactivar todas las conexiones inalámbricas"
+  screen_1_button: "Comprobar el entorno"
+  screen_2_title: "Lista de comprobación de seguridad"
+  screen_2_description: "Para empezar a usar Coconut Vault,\ndebes desactivar todas las conexiones"
+  screen_2_button: "Siguiente"
+  screen_3_title: "El entorno seguro está listo"
+  screen_3_description: "Ya puedes empezar a usar\nCoconut Vault"
+  screen_3_button: "Empezar"
+  setting_guide: "Ver instrucciones ⓘ"
+  bluetooth_manual_check: "He comprobado personalmente que Bluetooth está desactivado"
+  bottom_sheet_title: "Instrucciones de configuración"
+  recommendation: "Recomendamos usar un dispositivo sin conexión dedicado exclusivamente a Coconut Vault"
+  airplane_mode_on:
+    title: "Activar modo avión"
+    description_ios: "Desliza hacia abajo desde arriba a la derecha → Centro de control → Toca el icono del modo avión"
+    description_android: "Desliza hacia abajo desde arriba → Ajustes rápidos → Activa el modo avión con su icono\\n※ Se bloquean la red, Bluetooth y la red móvil"
+  wifi_off:
+    title: "Desactivar Wi-Fi"
+    description_ios: "Centro de control → Toca el icono de Wi-Fi"
+    description_android: "Ajustes rápidos → Toca el icono de Wi-Fi para desactivarlo"
+  mobile_data_off:
+    title: "Desactivar la red móvil (LTE / 5G)"
+    description_ios: "Ajustes → Datos móviles → Desactiva los datos móviles\\n"
+    description_android: "Ajustes rápidos → Toca el icono de la red móvil para desactivarla\\n"
+  bluetooth_off:
+    title: "Desactivar Bluetooth"
+    description_ios: "Ajustes → Bluetooth → Desactiva Bluetooth"
+    description_android: "Ajustes rápidos → Toca el icono de Bluetooth para desactivarlo"
+    additional:
+      title: "ⓘ Precauciones con Bluetooth en iOS"
+      highlight:
+        - "no distingue"
+        - "desactivar Bluetooth"
+        - "desconectar"
+      description: "Por su política, iOS no distingue entre desactivar Bluetooth y desconectar desde el Centro de control. Para usar la aplicación de forma segura, recomendamos apagar Bluetooth por completo en Ajustes."
+      control_center_off:
+        title: "Desconectar"
+        description: "Si desactivas Bluetooth en el Centro de control, se bloquean las conexiones nuevas, pero las existentes pueden mantenerse."
+      absolutely_off:
+        title: "Desactivar Bluetooth (recomendado)"
+        description: "Bluetooth está completamente desactivado en Ajustes. Se bloquean todas las conexiones externas."
+  developer_mode_off: "Desactivar modo de desarrollador"
+  developer_mode_description: "1. Ajustes → Sistema → Opciones de desarrollador\n2. Desactiva el interruptor"
+  network: "Red"
+  bluetooth: "Bluetooth"
+  developer_option: "Opciones de desarrollador"
+
+taproot:
+  taproot_inheritance_wallet: "Billetera de herencia Taproot"
+  parent_wallet: "Billetera padre"
+  child_wallet: "Billetera hija"
+  common:
+    prepare_key_option1_title: "Crear con una frase\nmnemónica nueva"
+    prepare_key_option1_desc: "Crea una frase mnemónica nueva\nsolo para la billetera de herencia"
+    prepare_key_option2_title: "Crear con una frase\nmnemónica existente"
+    prepare_key_option2_desc: "Usa una frase mnemónica que ya tienes\npara crear la billetera padre Taproot"
+    create_new_wallet_title: "¿Cómo quieres crear la billetera?"
+    existing_mnemonic_title: "Elige cómo usar tu frase mnemónica"
+    new_option1: "Lanzar una moneda"
+    new_option2: "Lanzar un dado"
+    new_option3: "Generar automáticamente"
+    existing_option1: "Elegir en este\nCoconut Vault"
+    existing_option1_toast: "No hay billeteras de firma única que se puedan importar"
+    existing_option2: "Introducir frase mnemónica"
+    existing_option3: "Escanear Seed QR"
+    wallet_type: "Tipo de billetera"
+    taproot_single_sig_wallet: "Billetera Taproot de firma única"
+    mfp: "MFP"
+    legacy_wallet_title: "Billetera creada en Coconut Vault $version o anterior"
+    legacy_wallet_description: "Recupera la billetera tal como la creaste en esa versión"
+    first_address: "Primera dirección"
+    first_address_description: "Comprueba que coincida con la dirección en la que recibiste fondos antes"
+    requires_wallet_version: "Se puede importar en Coconut Wallet $version o posterior"
+    requires_vault_version: "Se puede importar en Coconut Vault $version o posterior"
+  sync_qr_screen:
+    title: "Exportar a otro Coconut Vault"
+    description: "Comparte la billetera para usarla en otro Coconut Vault."
+    coconut_vault: " Coconut Vault"
+    guide:
+      coconut: " el icono para añadir una billetera en la pantalla de inicio"
+      inheritance: "Billetera de herencia Taproot → Ya tengo una billetera de herencia"
+      common: "Escanea el código QR de abajo."
+  taproot_creation_option:
+    parent_creation_title: "Soy el padre o la madre"
+    parent_creation_description: "Voy a configurar las condiciones de herencia para mi billetera"
+    child_creation_title: "Soy el hijo o la hija"
+    child_creation_description: "Voy a preparar la billetera que podré usar a partir del momento fijado"
+    prepared_creation_title: "Ya tengo una billetera de herencia"
+    prepared_creation_description: "Voy a importar una billetera ya creada"
+  parent_creation_screen:
+    title: "Crear billetera padre"
+    child_wallet_title: "Crear billetera hija"
+    inheritance_wallet_title: "Crear billetera de herencia"
+    creation_intro_title_1: "Configura las condiciones de herencia"
+    creation_intro_title_2: "de la billetera que vas a usar"
+    step_1:
+      title_1: "¿Cuántas claves usará"
+      title_2: "la billetera padre?"
+      single_sig_wallet: "Billetera de firma única"
+      wallet_usable_with_single_key: "Puedes usar la billetera a diario con una sola clave"
+      single_sig_how_to_prepare_key_title_1: "¿Cómo quieres preparar la clave"
+      single_sig_how_to_prepare_key_title_2: "de la billetera padre de firma única?"
+      single_sig_select_from_vault_title_1: "Elige una frase mnemónica"
+      single_sig_select_from_vault_title_2: "guardada en este Coconut Vault"
+      single_sig_select_from_vault_dialog_title: "¿Crear una billetera padre Taproot\ncon esta frase mnemónica?"
+      single_sig_select_from_vault_dialog_description: "La billetera existente se conserva. Se creará una nueva billetera padre Taproot con la misma frase mnemónica."
+      single_sig_select_from_vault_dialog_action: "Continuar"
+      multisig_wallet: "Billetera multifirma"
+      wallet_usable_after_signed_all: "Solo se puede usar si firman ambas billeteras padre"
+      multisig_start_with_another_vault_title_1: "Empieza a crear la billetera padre"
+      multisig_start_with_another_vault_title_2: "también en el otro Coconut Vault"
+      multisig_start_with_another_vault_description_1: "La billetera padre multifirma"
+      multisig_start_with_another_vault_description_2: "se prepara conjuntamente en ambos dispositivos con Coconut Vault"
+      multisig_how_to_prepare_key_title_1: "¿Cómo quieres preparar la clave"
+      multisig_how_to_prepare_key_title_2: "de la billetera padre multifirma?"
+      multisig_qr_title_1: "Escanea este QR en el Coconut Vault"
+      multisig_qr_title_2: "que contiene la otra billetera padre"
+      multisig_list_title_1: "Toca el botón de la billetera padre de abajo"
+      multisig_list_title_2: "para escanear otra billetera padre"
+      multisig_list_description_1: "Toca tu billetera"
+      multisig_list_description_2: "para ver su código QR"
+      parent_wallet: "Billetera padre $index$masterFingerprintSuffix"
+      device_auth_dialog_title: "Autenticar dispositivo"
+      device_auth_dialog_description: "Autentícate en el dispositivo para acceder a la frase mnemónica guardada en el área segura."
+      same_parent_wallet_dialog_title: "Billetera padre ya añadida"
+      same_parent_wallet_dialog_description: "Es la misma que la billetera padre 1. ¿Quieres volver a escanear?"
+      multisig_scanner_title_1: "Escanea la billetera padre creada\nen el otro Coconut Vault"
+      multisig_internal_key_prepared_title_1: "La billetera padre multifirma"
+      multisig_internal_key_prepared_title_2: "está lista"
+    step_2:
+      return_dialog_title: "Restablecer billetera padre"
+      return_dialog_description: "Se restablecerá la billetera padre que acabas de crear. ¿Seguro que quieres continuar?"
+      creation_script_path_intro_title_1: "Añade la billetera hija"
+      creation_script_path_intro_title_2: "que se usará para la herencia"
+      creation_script_path_import: "Importar"
+      creation_script_path_import_description: "Conecta la billetera hija creada\nen otro Coconut Vault"
+      creation_script_path_create: "Crear billetera hija"
+      creation_script_path_create_description: "Puedes crearla en este Coconut Vault y entregarla más adelante"
+      import_scanner_title_1: "Escanea los datos de la billetera hija"
+      import_scanner_title_2: "preparada en el otro Coconut Vault"
+      imported_script_path_title: "Billetera hija importada"
+      created_script_path_title: "Billetera hija creada"
+      imported_script_path_description_1: "Esta es la billetera que recibirá la herencia"
+      imported_script_path_description_2: "En el siguiente paso definirás cuándo podrá usarse"
+      create_dialog_title: "¿Crearla en este Coconut Vault?"
+      create_dialog_description: "Debes entregar la frase mnemónica generada de forma segura. Recomendamos no usarla para otros fines."
+      create_script_path_how_to_prepare_title_1: "¿Cómo quieres preparar"
+      create_script_path_how_to_prepare_title_2: "la billetera hija?"
+      import_again: "Volver a importar"
+      same_child_wallet_as_parent_dialog_title: "Es la misma billetera que la billetera padre"
+      same_child_wallet_as_parent_dialog_description_scan: "No se puede usar como billetera hija. Escanea otra billetera."
+      same_child_wallet_as_parent_dialog_description_select: "No se puede usar como billetera hija. Elige otra billetera."
+      same_child_wallet_as_parent_dialog_description_enter: "No se puede usar como billetera hija. Introduce otra billetera."
+      child_wallet_reset_dialog_title: "Restablecer billetera hija"
+      child_wallet_reset_dialog_description: "Se restablecerá la billetera hija que acabas de añadir. ¿Seguro que quieres continuar?"
+    step_3:
+      set_timelock_title_1: "¿A partir de cuándo se podrá usar"
+      set_timelock_title_2: "la billetera hija?"
+      set_timelock_description_1: "A partir del momento fijado, también podrás"
+      set_timelock_description_2: "enviar bitcoin desde la billetera hija"
+    step_4:
+      title_1: "La billetera de herencia Taproot"
+      title_2: "está lista"
+      timeline:
+        created_parent_wallet: "Se ha creado la billetera padre"
+        set_child_wallet: "Se ha configurado la billetera hija"
+        set_child_wallet_timelock: "Se ha fijado cuándo podrá usarse la billetera hija"
+        active_child_wallet: "La billetera hija se activa"
+        time_after: "Después de $date"
+        maybe_later: "Lo haré más tarde"
+        export_wallet_info: "Exportar datos de la billetera"
+      complete:
+        title_1: "Escanea este QR con Coconut Wallet"
+        title_2: "u otro Coconut Vault para guardar"
+        title_3: "una copia de los datos de la billetera"
+    created_parent_wallet: "Se ha creado la billetera padre"
+    set_child_wallet: "Se ha configurado la billetera hija"
+    set_child_period: "Se ha fijado cuándo podrá usarse la billetera hija"
+    avtive_child_wallet: "La billetera hija se activa"
+    singlesig_wallet_with_mfp: "Billetera de firma única | MFP: $mfp"
+    taproot_wallet_with_mfp: "Billetera Taproot | MFP: $mfp"
+  child_creation_screen:
+    title: "Crear billetera hija"
+    step1:
+      title1: "Prepara una billetera que podrás usar"
+      title2: "a partir del momento fijado"
+    step2:
+      title1: "¿Cómo quieres preparar"
+      title2: "la billetera hija?"
+      option1_title: "Crear con una frase\nmnemónica nueva"
+      option1_desc: "Crea una frase mnemónica nueva\nsolo para la billetera de herencia"
+      option2_title: "Crear con una frase\nmnemónica existente"
+      option2_desc: "Usa una frase mnemónica que ya tienes\npara crear la billetera Taproot"
+    step3:
+      title_new: "¿Cómo quieres crear la billetera?"
+      single_sig_select_from_vault_title_1: "Elige una frase mnemónica"
+      single_sig_select_from_vault_title_2: "guardada en este Coconut Vault"
+      single_sig_select_from_vault_dialog_title: "¿Crear una billetera hija Taproot\ncon esta frase mnemónica?"
+      single_sig_select_from_vault_dialog_description: "La billetera existente se conserva. Se creará una nueva billetera hija Taproot con la misma frase mnemónica."
+      single_sig_select_from_vault_dialog_action: "Continuar"
+      new_option1: "Lanzar una moneda"
+      new_option2: "Lanzar un dado"
+      new_option3: "Generar automáticamente"
+      existing_option1: "Elegir en este\nCoconut Vault"
+      existing_option2: "Introducir frase mnemónica"
+      existing_option3: "Escanear Seed QR"
+      device_auth_dialog_title: "Autenticar dispositivo"
+      device_auth_dialog_description: "Autentícate en el dispositivo para acceder a la frase mnemónica guardada en el área segura."
+    step4:
+      taproot_single_sig_wallet: "Billetera Taproot de firma única"
+      taproot_multisig_wallet: "Billetera Taproot multifirma"
+      title1: "La billetera hija está lista"
+      title2: "Exporta los datos de la billetera"
+      title3: "para usarlos en la billetera padre"
+      return_dialog_title: "Volver al paso anterior"
+      return_dialog_description: "Se restablecerá la billetera hija que acabas de crear. ¿Seguro que quieres continuar?"
+    step5:
+      title1: "Escanea la billetera de herencia"
+      title2: "para importarla"
+    step6:
+      title1: "Coincide con la billetera indicada en la condición de herencia"
+      title2: "No coincide con la billetera de herencia"
+    step7:
+      title1: "La billetera de herencia Taproot"
+      title2: "está lista"
+      timeline:
+        created_wallet: "Billetera creada"
+        exported_to_parent: "Exportada a la billetera padre"
+        imported_inheritance_info: "Se han importado los datos de la billetera de herencia"
+        active_inheritance_wallet: "Se activa la condición de herencia"
+        singlesig_description: "Billetera de firma única | MFP: $mfp"
+        taproot_description: "Billetera Taproot | MFP: $mfp"
+        single_sig_wallet: "Billetera padre de firma única"
+        multisig_wallet: "Billetera padre multifirma"
+        time_after: "Después de $date"
+  setup_summary_card:
+    signer_configuration: "Configuración de firmantes"
+    inheritance_condition: "Condición de herencia"
+  participant_card:
+    me: "Yo"
+    signer: "Firmante"
+    co_signer: "Cosignatario"
+    beneficiary: "Firmante condicional"
+    locktime_after: "Después de ${dateTime}"
+  taproot_import_screen:
+    title: "Importar billetera de herencia"
+    step1:
+      title1: "Se importarán los datos de la billetera"
+      title2: "de herencia que has preparado"
+    step2:
+      title1: "Escanea la billetera de herencia"
+      invalid_wallet_sync_data: "Los datos de la billetera de herencia no son válidos"
+    step3:
+      title1: "Billetera de herencia importada"
+    step4:
+      title1: "Elige tu función"
+      title2: "en esta billetera"
+      description: "Para usarla, conecta la billetera que corresponda a tu función"
+      signer: "Firmante"
+      beneficiary: "Heredero"
+    step6:
+      title_match_inheritance_wallet: "Coincide con la billetera de herencia"
+      description_signer: "Elige una tarjeta para añadir otra clave de billetera padre"
+      description_beneficiary: "Elige una tarjeta para añadir otra clave de billetera hija"
+      title_doesnt_match_inheritance_wallet: "No coincide con la billetera de herencia"
+      enter_again: "Volver a introducir"
+      return_dialog_title: "Volver a la pantalla anterior"
+      return_dialog_parent_role: "padre"
+      return_dialog_child_role: "hija"
+      return_dialog_description: "Se eliminarán los datos de la billetera $role. ¿Seguro que quieres volver?"
+      parent_wallet: "Billetera padre"
+    step7:
+      title1: "La billetera de herencia Taproot"
+      title2: "está lista"
+    timeline:
+      inheritance_wallet_imported: "Billetera de herencia importada"
+      set_child_wallet: "Se ha configurado la billetera hija"
+      set_child_wallet_timelock: "Se ha fijado cuándo podrá usarse la billetera hija"
+      active_child_wallet: "La billetera hija se activa"
+      time_after: "Después de $date"
+      maybe_later: "Lo haré más tarde"
+      export_wallet_info: "Exportar datos de la billetera"
+      single_parent_wallet_with_name: "$name | Billetera padre de firma única"
+      multi_parent_wallet_with_name: "$name | Billetera padre multifirma"
+      signer_wallet_added: "Billetera del firmante añadida"
+      taproot_wallet_with_mfp: "Billetera Taproot | MFP: $mfp"
+      inheritance_wallet_added: "Billetera del heredero añadida"
+      inheritance_wallet_restored: "Billetera de herencia restaurada"
+      inheritance_wallet_activation: "Se activa la condición de herencia"
+      inheritance_wallet_activated: "La condición de herencia está activa"
+      active_after: "Después de ${dateTime}"
+
+mnemonic_coin_flip_screen:
+  title: "Crear frase mnemónica"
+  guide: "Lanza la moneda y selecciona el lado que ha salido"
+  words_passphrase: " palabras, frase de contraseña "
+  use: "activada"
+  do_not: "desactivada"
+  enter_passphrase: "Introduce tu frase de contraseña"
+  coin_head: "Cara"
+  coin_tail: "Cruz"
+
+mnemonic_dice_roll_screen:
+  title: "Crear frase mnemónica"
+  guide1: "Lanza el dado y selecciona los números\nen el orden en que salgan🎲"
+  guide2: "Ya hay suficientes valores aleatorios.\nNo hace falta seguir lanzando el dado🎲"
+  words_passphrase: " palabras, frase de contraseña "
+  use: "activada"
+  do_not: "desactivada"
+  enter_passphrase: "Introduce tu frase de contraseña"
+
+mnemonic_confirm_screen:
+  title: "Revisión final"
+  description: "Se creará la billetera con estos datos"
+  passphrase_character_total_count: " (total de caracteres: $count)"
+  warning:
+    contains_space_character: "⚠︎ Contiene espacios"
+    long_passphrase: "⚠︎ Frase de contraseña larga: ve hasta el final para revisarla entera"
+  btn_confirm_completed: "Revisión completada"
+
+mnemonic_generate_screen:
+  title: "Nueva frase mnemónica"
+  select_word_length: "Elige el número de palabras"
+  twelve: "12 palabras"
+  twenty_four: "24 palabras"
+  use_passphrase: "¿Quieres usar una frase de contraseña?"
+  ensure_backup: "Confirmo que he hecho una copia de seguridad de la frase mnemónica"
+  word_passphrase: " palabras, frase de contraseña "
+  use: "activada"
+  do_not: "desactivada"
+  enter_passphrase: "Introduce tu frase de contraseña"
+  passphrase_not_matched: "Las frases de contraseña no coinciden"
+  memorable_passphrase_guide: "Una frase de contraseña que siempre puedas recordar"
+  passphrase_confirm_guide: "Confirmar frase de contraseña"
+  backup_guide: "Haz una copia de seguridad de tu frase mnemónica en un lugar seguro"
+  backup_complete: "Copia de seguridad completada"
+  warning: "Guarda bien la frase de contraseña introducida y evita que se divulgue"
+  passphrase_warning: "Contiene caracteres que no se pueden introducir en otras billeteras de hardware: $words"
+  passphrase_warning_space: "Contiene espacios."
+  passphrase_warning_normalization: "Algunas aplicaciones podrían restaurar una billetera distinta."
+  regenerate: "Volver a generar"
+
+passphrase_textfield:
+  title: "Introduce tu frase de contraseña"
+  passphrase_hidden: "Ocultar frase de contraseña"
+  passphrase_visible: "Mostrar frase de contraseña"
+
+entropy_bits_bottom_sheet:
+  iancoleman_guide: "En el sitio de Ian Coleman, elige "
+  options:
+    dice: "Valid entropy values → Dice [1-6] "
+    binary: "Valid entropy values → Binary [0-1] "
+  select_option: "y comprueba los valores."
+
+passphrase_wallet_selection:
+  title: "¿Qué billetera buscas?"
+  description: "Cada aplicación puede procesar esta frase de contraseña de forma distinta."
+  option_standard: "Usar el mismo método que Sparrow y otras billeteras (predeterminado)"
+  option_legacy: "Billetera creada en Coconut Vault $version o anterior"
+
+mnemonic_import_screen:
+  title: "Restaurar"
+  enter_mnemonic_phrase: "Introduce tu frase mnemónica"
+  put_spaces_between_words: "Separa las palabras con espacios"
+  use_passphrase: "Usar frase de contraseña"
+  enter_passphrase: "Introduce tu frase de contraseña"
+  need_advanced_mode: "⚠︎ Para usar una frase de contraseña, activa «Usar frase de contraseña» en Ajustes"
+  open_settings: "Abrir ajustes"
+  recommended_words: "Palabras sugeridas"
+  words_24: "24 palabras"
+  words_12: "12 palabras"
+
+mnemonic_view_screen:
+  security_guide: "Consulta tu frase mnemónica en un lugar seguro"
+  warning_title: "La frase mnemónica es la llave de tu billetera"
+  warning_guide: "Quien conozca estas palabras puede llevarse todos tus bitcoin. Asegúrate de que no haya otras personas ni cámaras cerca."
+  warning_btn: "Entendido"
+  alert:
+    failed_get_secret:
+      title: "No se pudo obtener la frase mnemónica"
+
+mnemonic_verify_screen:
+  title: "Verificar frase mnemónica"
+  select_word: "Elige la palabra en la posición ${index}"
+  not_correct: "No coincide"
+
+select_vault_type_screen:
+  title: "Añadir billetera"
+  single_sig: "Una billetera que guarda una sola frase mnemónica"
+  multisig: "Una billetera que requiere un número determinado de firmas"
+  taproot: "Una billetera que permite preparar las condiciones de herencia para cuando hagan falta"
+  empty_key: "No hay claves disponibles en este Coconut Vault"
+  loading_keys: "Cargando las claves guardadas en Coconut Vault"
+
+vault_creation_options_screen:
+  coin_flip: "Quiero crearla lanzando una moneda"
+  dice_roll: "Quiero crearla lanzando un dado"
+  auto_generate: "Quiero que la aplicación la genere"
+  import_mnemonic: "Ya tengo una frase mnemónica"
+  seed_qr: "Tengo un Seed QR guardado"
+
+seed_qr_import_screen:
+  title: "Escanear Seed QR"
+  error_title: "Error de escaneo"
+  error_message: "Se produjo un error al escanear el Seed QR. Vuelve a intentarlo."
+  format_error_title: "Error de formato"
+  format_error_message: "El formato del Seed QR no es válido. Vuelve a intentarlo."
+  guide: "Escanea tu código Seed QR. (21x21 o 25x25)"
+
+seed_qr_confirmation_screen:
+  title: "Confirmar frase mnemónica"
+  check_mnemonic: "Comprueba la frase mnemónica"
+  passphrase_toggle: "Usar frase de contraseña"
+  passphrase_text_field_placeholder: "Introduce tu frase de contraseña"
+
+vault_name_icon_setup_screen:
+  title: "Elegir nombre"
+  saving: "Guardando…"
+
+assign_signers_screen:
+  create_multisig_wallet_by_quorum: "Crear billetera $requiredSignatureCount/$totalSignatureCount"
+  data_verifying: "Verificando los datos…"
+  use_internal_key: "Usar una clave de este Coconut Vault"
+  select_key_option: "Elegir tipo de clave"
+  import_from_other_vault: "Importar desde otro Coconut Vault"
+  import_from_hww: "Importar desde una billetera de hardware"
+  hardware_wallet_type_selection: "Elegir billetera de hardware"
+
+hardware_wallet_type:
+  vault: "Coconut Vault"
+  keystone3pro: "Keystone 3 Pro"
+  keystone: "Keystone"
+  seedsigner: "SeedSigner"
+  jade: "Jade"
+  coldcard: "Coldcard"
+  krux: "Krux"
+
+multisig_creation_options_screen:
+  new_multisig: "Quiero crear una billetera nueva"
+  import_bsms: "Tengo datos de respaldo de la billetera"
+
+multisig_sign_screen:
+  loading_overlay: "Generando los datos para la firma"
+  dialog:
+    preparation:
+      title: "Preparar $name"
+      description_for_vault: "Para firmar con otro Coconut Vault, añade los datos BSMS (billetera multifirma) al dispositivo que guarda la clave. ¿Quieres ver el QR de BSMS?"
+      description: "Para firmar con $hwwType, añade los datos BSMS (billetera multifirma) al dispositivo $hwwType que guarda la clave. ¿Quieres ver el QR de BSMS?"
+    signature_update:
+      title: "Actualizar firma"
+      description: "Se ha actualizado la firma."
+    signature_failed:
+      title: "Error al firmar"
+    signature_update_failed:
+      title: "No se pudo actualizar la firma"
+  creating_qr_code: "Generando código QR"
+  select_signer_hardware_wallet: "Elegir dispositivo"
+  exception:
+    not_segwit: "Formato de transacción no compatible (noSegwit)."
+    invalid_sign_error: "Los datos de la firma no son válidos. Vuelve a intentarlo."
+    needs_more_signature: "Aún faltan firmas en esta transacción."
+    no_signature: "No hay datos de firma."
+
+import_confirmation_screen:
+  guide1: "Comprueba que $hwwType"
+  guide2: "los datos importados de $hwwType"
+  guide3: " coincidan."
+  scan_info: "Datos escaneados"
+  memo: "Notas"
+  placeholder: "Añade una nota breve sobre la clave"
+  other_vault: "otro Coconut Vault"
+
+multisig_wallet_creation: "Crear billetera multifirma"
+
+multisig_quorum_selection_screen:
+  total_key_count: "Número total de claves"
+  required_signature_count: "Quórum"
+  quorum_category:
+    loss_tolerant: "Resistente a la pérdida"
+    balanced: "Equilibrada"
+    high_security: "Alta seguridad"
+  quorum_message:
+    loss_tolerant: "Puedes enviar fondos con una sola clave.\nResiste la pérdida de claves, pero si se filtra una sola, todos los fondos quedan en peligro."
+    balanced: "Configuración recomendada que protege frente a pérdidas y robos.\nBastan $m claves para enviar fondos."
+    high_security: "Para enviar fondos necesitas $m claves.\nOfrece protección contra el robo, pero es más difícil de gestionar."
+    highest_security: "Para enviar fondos necesitas todas las claves.\nEs la opción más segura frente al robo, pero es más difícil de gestionar."
+
+signer_scanner_bottom_sheet:
+  title: "Actualizar firma"
+  guide: "¿Has añadido una firma en otro Coconut Vault? Escanea el QR de la transacción con la nueva firma para actualizar los datos."
+
+bsms_scanner_base:
+  paste: "Importar mediante pegado"
+
+coordinator_bsms_config_scanner_screen:
+  guide1: "Coconut Vault admite BSMS (BIP-129), el estándar para gestionar billeteras multifirma de forma segura."
+  guide2: "Escanea el código QR de BSMS."
+  error_title: "Formato no válido"
+  error_message: "Los datos BSMS no son válidos.\nVuelve a escanear el código QR correcto."
+
+bsms_scanner_screen:
+  import_bsms: "Importar datos de la clave"
+  import_multisig_wallet: "Importar billetera multifirma"
+  select: "Selecciona"
+  press_button: "Pulsa"
+  guide1_1: "Puedes importar una billetera multifirma creada en otro Coconut Vault."
+  guide1_2: "En la pantalla de inicio del otro Coconut Vault:"
+  guide1_3: "la billetera multifirma"
+  guide1_4: "«Exportar a otro Coconut Vault»"
+  guide1_5: "Escanea el código QR que aparece en la pantalla."
+  coconut_vault:
+    guide2_1: "En la pantalla de inicio del Coconut Vault que guarda la clave:"
+    guide2_2: "la billetera"
+    guide2_3: "«Usar como clave multifirma»"
+    guide2_4: " y escanea el código QR que aparece en la pantalla."
+  keystone3pro:
+    guide2_1: "Compatible con Keystone 3 Pro."
+    guide2_2: "En la pantalla de inicio de Keystone"
+    guide2_3: "el icono de billetera de arriba a la izquierda"
+    guide2_4: "Show/Export xPub"
+    guide2_5: "Multisig Wallet"
+    guide2_6: "la opción Native Segwit"
+    guide2_7: "Escanea el QR de"
+  seedsigner:
+    guide2_1: "Después de añadir la semilla:"
+    guide2_2: "Export Xpub"
+    guide2_3: "Multisig - Native Segwit"
+    guide2_4: "BlueWallet"
+    guide2_5: "Después de leer el aviso, selecciona"
+    guide2_6: "I Understand > Export Xpub"
+  jade:
+    guide2_1: "Con Jade en estado"
+    guide2_2: "Active:"
+    guide2_3: "Options"
+    guide2_4: "Wallet"
+    guide2_5: "Export Xpub"
+    guide2_6: "Wallet: Singlesig"
+    guide2_7: "Multisig"
+    guide2_8: "Vuelve atrás después de elegir"
+  cold_card:
+    guide2_1: "Settings"
+    guide2_2: "Multisig Wallets"
+    guide2_3: "Export XPUB"
+    guide2_4: "Enter"
+    guide2_5: "0 y después Enter"
+    guide2_6: "QR"
+  krux:
+    guide2_1: "Después de añadir la frase mnemónica:"
+    guide2_2: "Customize"
+    guide2_3: "Policy Type > Multisig"
+    guide2_4: "< Back"
+    guide2_5: "Load Wallet"
+    guide2_6: "Extended Public Key"
+    guide2_7: "ZPUB - QR Code"
+    guide2_7_regtest: "VPUB - QR Code"
+
+bsms_paste_screen:
+  import_bsms: "Introduce la cadena BSMS."
+  back_scan: "Volver al escaneo de QR"
+  error_message: "Introduce una cadena BSMS válida."
+
+address_list_screen:
+  title: " · Direcciones"
+  address_index: "Dirección - $index"
+
+export_detail_screen:
+  title: "Detalles de exportación"
+  info_copied: "Detalles copiados"
+
+coordinator_bsms_qr_screen:
+  guide:
+    text1: "Comparte la billetera para usarla en otro Coconut Vault."
+    text2: "Esta billetera sigue el estándar BIP-129 (BSMS) para gestionar billeteras multifirma de forma segura."
+    text3: "Todas las claves necesarias para firmar se guardan de forma segura en este Coconut Vault."
+    text4: "La clave **$gen** que necesita esta billetera multifirma está guardada en otro Coconut Vault."
+
+multi_sig_memo_bottom_sheet:
+  imported_wallet_memo: "Nota de la billetera externa"
+  placeholder: "Escribe una nota."
+
+multi_sig_setting_screen:
+  edit_memo: "Editar nota"
+  add_memo: "Añadir nota"
+  export_menu:
+    export_wallet: "Exportar billetera"
+    share_bsms: "Compartir con otro Coconut Vault"
+    share_bsms_description: "Comparte la billetera para usarla en otro Coconut Vault."
+    export_watch_only_wallet: "Exportar a una app de solo lectura"
+    export_watch_only_wallet_description: "Exporta a una aplicación que solo permite consultar el saldo y las direcciones"
+    export_to_coconut_wallet: "Exportar a Coconut Wallet"
+    export_to_coconut_wallet_description: "Puedes usarla con una billetera de solo lectura"
+    backup_wallet_data: "Datos de respaldo de billetera"
+    backup_wallet_data_description: "Exporta los datos de respaldo BSMS necesarios para recuperar la billetera si pierdes o cambias el dispositivo"
+    guide:
+      text1: "Estos datos de respaldo BSMS permiten recuperar la billetera si pierdes o cambias el dispositivo."
+      text2: "Tras añadir la billetera $name a Coconut Wallet, puedes consultar los mismos datos en «Ver datos de respaldo de billetera», en los detalles de la billetera."
+  tooltip:
+    one: "Esta billetera multifirma necesita $n firma\nde un total de $total claves."
+    other: "Esta billetera multifirma necesita $n firmas\nde un total de $total claves."
+  add_key: "Añadir clave"
+  add_key_option: "Opciones para añadir una clave"
+  input_mnemonic_word: "Introducir frase mnemónica"
+  scan_seed_qr: "Escanear Seed QR"
+  add_signer:
+    title: "Elegir dispositivo"
+    coconut_vault: "Coconut Vault"
+    keystone3pro: "Keystone 3 Pro"
+    seed_signer: "SeedSigner"
+    jade: "Jade"
+    cold_card: "Coldcard"
+    krux: "Krux"
+  popup:
+    title: "Selección de $name"
+    description: "Las instrucciones de multifirma se adaptarán a la configuración de $name."
+    button: "Entendido"
+
+select_export_type_screen:
+  title: "Exportar a una app de solo lectura"
+
+signer_bsms_screen:
+  coconut_guide: "En otro Coconut Vault, abre Crear billetera multifirma → Importar datos de la clave y escanea este QR. Se registran los datos públicos BSMS de esta clave. No incluye la frase mnemónica ni la clave privada."
+  nunchuk_guide: "En la barra inferior de Nunchuk, pulsa Keys → Añadir clave (+) → Generic Airgap → Continue → Scan QR. Después, escanea el código QR de abajo."
+  sparrow_guide: "En Sparrow, crea una billetera Multi Signature · Native Segwit. En el almacén de claves, abre xPub / Watch Only Wallet → Scan y escanea este QR. Se registran la clave pública y sus datos de derivación. No incluye la frase mnemónica ni la clave privada."
+  bluewallet_guide: "En BlueWallet, crea una billetera multifirma Native Segwit. En Vault Key → Import → Scan, escanea este QR. Se registran la clave pública y sus datos de derivación. No incluye la frase mnemónica ni la clave privada."
+  guide1_1: "Estás creando una billetera multifirma en otro Coconut Vault."
+  guide1_2: "Escanea el QR de abajo en la pantalla de importación del otro Coconut Vault."
+
+sync_to_wallet_screen:
+  title: "Exportar $name"
+  guide:
+    multisig: "Multisig"
+    coconut: " el icono para añadir una billetera en la pantalla de inicio"
+    sparrow_singlesig:
+      guide0_1: "En el menú"
+      guide1_1: "Import Wallet"
+      guide2_1: "Keystone"
+      guide3_1: "También puedes pulsar xPub/Watch Only Wallet. "
+    nunchuk:
+      guide1_1: "En el menú inferior"
+      guide1_2_singlesig: "Keys"
+      guide1_2_multisig: "Home"
+      guide2_1_siglesig: "Pulsa + en la parte superior derecha"
+      guide2_1_multisig: "Add Wallet"
+      guide3_1_singlesig: "Keystone"
+      guide3_1_multisig: "Recover existing wallet"
+      guide4_1_singlesig: "Continue - Scan Qr"
+      guide4_1_multisig: "Recover using QR code"
+    bluewallet:
+      guide1_1: "En la pantalla de inicio de BlueWallet, pulsa + arriba a la derecha"
+      guide2_1: "Import Wallet"
+      guide3_1: "Scan or import a file"
+    common: "Escanea el código QR de abajo."
+
+wallet_info_screen:
+  taproot_older_to_after_backup_update_dialog:
+    title: "Actualización de los datos de respaldo de la billetera de herencia"
+    step1_title: "1. Si guardaste los datos de respaldo de tu billetera de herencia en otro lugar, sustitúyelos por los nuevos datos."
+    step1_description: "Elige «Exportar billetera» > En «Compartir con otro Coconut Vault», comprueba y copia los datos de respaldo actualizados > Guárdalos en un lugar seguro"
+    step2_title: "2. Actualiza Coconut Wallet a la versión $version o posterior."
+    step2_description: "Los datos de la billetera de herencia añadida a Coconut Wallet también deben estar al día. Se actualizarán automáticamente cuando actualices la aplicación."
+    why_title: "Q. ¿Por qué se ha cambiado?"
+    why_description: "Los datos de respaldo siguen unas reglas definidas (Miniscript). El momento a partir del cual un heredero puede usar los bitcoin debe indicarse con 'after', pero se indicaba por error con 'older'.\n\nEsto solo afecta a la representación de los datos de respaldo. Las direcciones, los fondos y las condiciones de herencia de tu billetera no cambian. Puedes seguir usándola tal como la configuraste, sin crear una nueva."
+    confirm: "Entendido"
+
+taproot_vault_detail_screen:
+  signer: "Soy firmante de esta billetera. Puedo usarla en el día a día."
+  cosigner: "Soy cosignatario de esta billetera. Para usar los fondos, debo firmar junto con los demás cosignatarios."
+  heir: "Soy el heredero de esta billetera. Podré usar los fondos después del momento fijado."
+
+vault_menu_screen:
+  export_wallet: "Exportar billetera"
+  view_xpub: "Ver clave pública extendida"
+  title:
+    view_info: "Información de $name"
+    view_address: "Ver direcciones"
+    export_xpub: "Exportar datos de la billetera"
+    single_sig_sign: "Firmar"
+    multisig_sign: "Firmar multifirma"
+    use_as_multisig_signer: "Usar como clave multifirma"
+    import_bsms: "Importar billetera multifirma"
+  description:
+    view_single_sig_info: "Puedes consultar la frase mnemónica guardada y otros datos"
+    view_multisig_info: "Consulta los datos de la billetera multifirma"
+    import_bsms: "Añade los datos de una billetera multifirma que incluya esta clave"
+    view_address: "Consulta las direcciones de $name"
+    export_xpub: "Añade una billetera de solo lectura a Coconut Wallet"
+    sign: "Escanea los datos creados en la billetera y fírmalos"
+    use_as_multisig_signer: "Usa esta clave para configurar una billetera multifirma"
+
+vault_settings:
+  used_in_multisig: "Se usa en una billetera multifirma"
+  of: " de "
+  nth: "$index"
+  key: "Clave "
+
+verify_passphrase_screen:
+  title: "Verificar frase de contraseña"
+  description: "Introduce la frase de contraseña que recuerdas"
+  enter_passphrase: "Introduce la frase de contraseña"
+  start_verification: "Iniciar comprobación"
+  loading_description: "Comprobando si la frase\nde contraseña es correcta"
+  result_title_success: "La frase de contraseña es correcta"
+  result_description_success: "Con la frase de contraseña introducida se han recuperado los mismos datos de la billetera."
+  mfp: "MFP"
+  xpub: "Clave pública extendida"
+  result_title_failure: "La frase de contraseña no coincide"
+  result_description_failure: "Con la frase de contraseña introducida no se puede restaurar la misma billetera."
+  saved_mfp: "MFP guardado"
+  recovered_mfp: "MFP restaurado"
+
+passphrase_check_screen:
+  title: "Introduce la frase de contraseña"
+  enter_passphrase: "Introduce tu frase de contraseña"
+  passphrase_error: "Vuelve a comprobar la frase de contraseña"
+  alert:
+    failed:
+      title: "No se pudo verificar la frase de contraseña"
+
+multisig_signer_bsms_export_screen:
+  fail_bsms: "No se pudo cargar BSMS"
+
+taproot_sign_screen:
+  exceptions:
+    mixed_path_psbt_error: "Este PSBT de Taproot no es compatible.\nNo se admiten PSBT que combinen firmas de key path y script path."
+    update_sign_fail: "No se pudo actualizar la firma"
+    format_exception:
+      invalid_psbt_format: "Formato de PSBT no válido."
+      transaction_mismatch: "Los datos de la transacción no coinciden."
+      different_wallet: "La transacción pertenece a otra billetera."
+      participant_mismatch: "Los datos de los participantes de MuSig2 no coinciden."
+      no_signature: "No hay datos de firma. Comprueba que se haya completado la firma en la otra billetera padre."
+      no_other_signer_sig: "Falta la firma de la otra billetera padre."
+      nonce_missing: "Faltan los datos de mi nonce."
+      nonce_tampered: "Los datos de mi nonce han sido manipulados."
+  musig2_sign:
+    appbar_title:
+      sign_with_other_signer: "Firmar con la otra billetera padre"
+      update_sign: "Actualizar firma"
+    guide:
+      please_bring_key: "Pulsa el botón de abajo para obtener los datos de la clave con la que vas a firmar."
+      please_do_next: "Pulsa el botón de abajo para continuar con el siguiente paso."
+      scan_with_other_signer: "Escanea el QR de abajo con la otra billetera padre y firma allí. Cuando termines, escanea aquí el QR que se genere."
+      scan_other_signer_qr: "Escanea el QR generado en la otra billetera padre al terminar de firmar."
+      please_sign: "Pulsa el botón de abajo para firmar."
+      scan_with_first_signer: "Escanea el QR de abajo con la billetera padre que inició la firma."
+      first_sign_completed: "La primera firma está lista. Escanea el QR de abajo con la otra billetera padre y completa la firma."
+    button:
+      prepare_sign: "Preparar firma"
+      ready: "Listo"
+
+bottom_sheet:
+  view_mit_license: "Ver licencia MIT completa"
+  contact_by_email: "Consultar por correo electrónico"
+  ask_about_license: "[Coconut Vault] Consulta sobre la licencia"
+  mnemonic_backup: "Haz una copia de seguridad\nde la frase mnemónica generada."
+  mnemonic_backup_and_confirm_passphrase: "Haz una copia de seguridad de la frase mnemónica generada\ny comprueba la frase de contraseña."
+  account_settings:
+    title: "Configurar número de cuenta"
+    description: "Asegúrate de recordar el número de cuenta"
+    placeholder: "Introduce el número de cuenta"
+    account_error_message: "Introduce un valor entre 0 y 2,147,483,647."
+  verify_passphrase:
+    title: "Verificar frase de contraseña"
+    description: "Verifica la frase de contraseña para cambiar el número de cuenta"
+    placeholder: "Introduce tu frase de contraseña"
+    passphrase_error_message: "La frase de contraseña no coincide. Vuelve a introducirla."
+  date_picker:
+    select_date: "Elegir fecha"
+    time: "Hora"
+    placeholder: "Elige la fecha y la hora"
+
+permission:
+  biometric:
+    ask_to_use: "¿Quieres desbloquear la aplicación con biometría?"
+    proceed_biometric_auth: "Autentícate con tus datos biométricos."
+    required: "Se necesita permiso para usar la biometría."
+    denied: "Se ha denegado el permiso para usar la biometría."
+    how_to_allow: "Para desbloquear la aplicación con biometría,\npermite el acceso en Ajustes > Coconut Vault."
+    btn_move_to_setting: "Ir a ajustes"
+  secure_zone_authentication:
+    title: "Acceso al módulo de seguridad"
+    description: "Debes autenticarte para acceder al módulo de seguridad."
+  android_security_folder_auth:
+    description: "‼️ Si usas Carpeta Segura, debes autenticarte con un PIN, un patrón o una contraseña."
+
+alert:
+  delete_vault:
+    title: "Eliminar billetera"
+    description: "Si no tienes una copia de seguridad de la frase mnemónica, nunca podrás recuperar los bitcoin de esta billetera. ¿Seguro que quieres eliminarla?"
+  delete_vault_failed:
+    title: "No se pudo eliminar la billetera"
+    description: "No se pudo eliminar la billetera. Vuelve a intentarlo."
+  forgot_password:
+    title: "¿Olvidaste tu contraseña?"
+    description1: "Al restablecer la contraseña también se restablecerá Coconut Vault. ¿Quieres restablecerla de todos modos?"
+  exit_sign:
+    title: "Terminar firma"
+    description: "Se terminará la firma y volverás a la pantalla de inicio.\n¿Seguro que quieres salir?"
+  stop_sign:
+    title: "Detener firma"
+    description: "Se perderá el historial de firma.\n¿Seguro que quieres detener la firma?"
+  reselect:
+    title: "Volver a elegir"
+    description: "Se perderán todos los datos introducidos.\n¿Seguro que quieres volver a elegir?"
+  back:
+    title: "Volver a la pantalla anterior"
+    description: "Se perderán todos los datos introducidos.\n¿Seguro que quieres volver a la pantalla anterior?"
+  empty_vault:
+    title: "No hay claves disponibles"
+    description: "¿Quieres crear una billetera de firma única para usarla?"
+  quit_creating_mutisig_wallet:
+    title: "Detener creación de billetera multifirma"
+    description: "¿Seguro que quieres dejar de crear la billetera?"
+  reset_nth_key:
+    title: "Restablecer clave $index"
+    description: "¿Quieres eliminar los datos de la clave seleccionada?"
+  stop_importing:
+    title: "Detener importación"
+    description: "Se perderán los datos escaneados.\n¿Seguro que quieres detener la importación?"
+  duplicate_key:
+    title: "La clave ya se ha añadido"
+    description: "Importa una clave distinta que aún no hayas añadido"
+  same_wallet:
+    title: "Es una de tus billeteras"
+    description: "Es la misma billetera que «$name»"
+  include_internal_key:
+    title: "Demasiadas billeteras externas"
+    description: "Usa al menos 1 clave de este Coconut Vault"
+  wallet_creation_failed:
+    title: "No se pudo crear la billetera"
+    description: "Los datos no son válidos"
+  stop_generating_mnemonic:
+    title: "Detener generación de la frase mnemónica"
+    description: "¿Quieres dejar de generar la frase mnemónica?"
+    reselect: "Volver a elegir"
+    confirm: "Confirmar"
+  stop_importing_mnemonic:
+    title: "Detener restauración"
+    description: "¿Quieres dejar de restaurar?"
+  erase_all_entered_so_far: "¿Seguro que quieres borrar todos los datos\nque has introducido hasta ahora?"
+  erase_all_entered_mnemonic:
+    title: "Borrar todo"
+    description: "¿Quieres borrar todas las palabras de la frase mnemónica\nque has introducido?"
+  finish_signing:
+    title: "Terminar la firma de la transacción"
+    description: "Si cierras esta pantalla, se perderán los datos de la firma.\n¿Seguro que quieres salir?"
+  secure_module_use_biometrics:
+    title: "Autenticación biométrica"
+    description: "La aplicación no usa la autenticación biométrica para desbloquearse. Puede solicitarla automáticamente al acceder a los datos guardados en el módulo de seguridad."
+  auth_canceled_when_decrypt:
+    title: "Autenticación del dispositivo cancelada"
+    description_view_mnemonic: "Debes autenticarte en el dispositivo para obtener los datos del área segura."
+    description_export: "Para verificar la frase de contraseña de la billetera que vas a exportar, es necesario acceder al área segura. Así se evita enviar bitcoin a una billetera equivocada."
+    description_passphrase_verify: "Se necesita acceso al área segura para verificar que la frase de contraseña introducida sea correcta."
+  auth_canceled_when_encrypt:
+    title: "Autenticación del dispositivo cancelada"
+    description: "Debes autenticarte en el dispositivo para guardar los datos de la billetera en el área segura."
+  bsms_network_mismatch:
+    title: "BSMS no válido"
+    description_when_mainnet: "Estos datos BSMS son para testnet."
+    description_when_testnet: "Estos datos BSMS son para mainnet."
+
+toast:
+  clipboard_copied: "Copiado al portapapeles"
+  back_exit: "Pulsa de nuevo el botón Atrás para salir"
+  scroll_down: "Desplázate hacia abajo para verlo todo"
+  data_updated: "Se han actualizado los datos. Sincronízalos con la billetera para evitar confusiones."
+  name_already_used: "No puedes cambiar el nombre por uno que ya esté en uso"
+  name_already_used2: "Este nombre ya está en uso"
+  name_multisig_in_use: "No se puede eliminar porque se usa en una billetera multifirma"
+  mnemonic_already_added: "Esta billetera ya se ha añadido"
+  mnemonic_copied: "Frase mnemónica copiada"
+  multisig_already_added: "Esta billetera multifirma ya se ha añadido. ($name)"
+  home_vault_min_one: "Al menos 1 billetera debe permanecer visible en la pantalla de inicio"
+  no_wallet_to_delete: "No hay billeteras para eliminar"
+
+errors:
+  invalid_qr_title: "Formato no válido"
+  invalid_qr: "El código QR no es válido.\nVuelve a comprobarlo."
+  invalid_single_sig_qr_error: "El código QR no es válido. Vuelve a intentarlo."
+  invalid_network_type_error: "El tipo de red de la clave pública extendida no coincide"
+  invalid_multisig_qr_error: "Código QR no válido.\nEn los detalles de la billetera multifirma que vas a importar, escanea el QR de «Ver configuración de la billetera»."
+  unsupport_bsms_version_error: "Versión de BSMS no compatible. Solo se admite BSMS 1.0."
+  unsupport_derivation_path_error: "No se admiten rutas de derivación personalizadas"
+  duplicate_multisig_registered_error: "La billetera multifirma ya está registrada"
+  pin_incorrect_error: "La contraseña no coincide"
+  duplicate_pin_error: "La contraseña ya está en uso"
+  pin_processing_error: "Se produjo un error durante el procesamiento"
+  pin_incorrect_with_remaining_attempts_error: "Intentos restantes: $count"
+  remaining_times_away_from_reset_error: "Intentos hasta el restablecimiento: $count"
+  pin_max_attempts_exceeded_error: "Ya no se puede usar Coconut Vault"
+  restart_vault: "Reiniciar Coconut Vault"
+  retry_after: "Puedes volver a intentarlo en $time"
+  invalid_word_error: "Comprueba la ortografía: $filter"
+  invalid_mnemonic_phrase: "La frase mnemónica no es válida"
+  different_wallet: "Es una billetera distinta"
+  data_loading_error: "Se produjo un error al cargar los datos"
+  data_not_found_error: "No hay datos"
+  cannot_sign_error: "No se puede firmar esta transacción"
+  invalid_sign_error: "Los datos de la firma no son válidos. Vuelve a intentarlo."
+  scan_error: "[Error al escanear] $error"
+  sign_error: "[Error al firmar]: $error"
+  device_info_unavailable_error: "No se pudieron obtener los datos del dispositivo: $error"
+  camera_permission_error: "Falta el permiso de acceso a la cámara"
+  creation_error: "No se pudo crear"
+  export_error: "No se pudo exportar"
+  scan_error_title: "Fallo al escanear el código QR"
+  psbt_parsing_error: "No se pudo analizar el PSBT: $error"
+  not_related_multisig_wallet_error: "La billetera multifirma que intentas importar no incluye la clave de la billetera seleccionada."
+  vault_not_found_error: "No hay ninguna billetera que pueda firmar"
+  user_cancelled_auth: "Has cancelado la autenticación del dispositivo."
+  unexpected_error_title: "Error ocurrido"
+  sign_failed: "Error al firmar"
+
+exceptions:
+  seed_invalidated:
+    title: "Billetera no disponible"
+    description: "Ya no se puede usar la billetera guardada. Elimínala y vuelve a restaurarla con la copia de seguridad de tu frase mnemónica."
+  needs_multisig_setup: "Para firmar con la billetera $name, añade primero una billetera multifirma."
+  taproot_inheritance_needs_legacy_wallet: "Esta transacción pertenece a una billetera creada con Coconut Vault $version o anterior. Tiene las mismas claves que $name. Activa «Billetera creada en Coconut Vault $version o anterior» y vuelve a crear la billetera."
+  taproot_inheritance_needs_wallet_update: "La versión de Coconut Wallet con la que se creó esta transacción no es compatible con $name. Actualiza Coconut Wallet a la versión $version o posterior y vuelve a crear la transacción."
+  account_change_failed:
+    title: "No se pudo cambiar la cuenta"
+  taproot:
+    invalid_psbt_sign_type:
+      key_path: "Esta transacción se puede firmar con la billetera padre"
+      script_path: "Esta transacción se puede firmar con la billetera hija"
+  transaction:
+    already_has_sign: "Esta transacción ya contiene datos de firma."
+    already_signed: "Esta transacción ya se ha firmado por completo."
+    muSig2:
+      already_has_nonce_with_this: "Ya se ha añadido un nonce a esta transacción con esta billetera."
+  unsupported_psbt_state: "Este estado de PSBT no es compatible."
+
+tooltip:
+  mfp: "Es el identificador único de la billetera.\nTambién se llama huella maestra (MFP)."
+
+language:
+  thai: "ไทย"
+  korean: "한국어"
+  english: "English"
+  japanese: "日本語"
+  chinese: "中文"
+  spanish: "Español"
+  french: "Français"
+  german: "Deutsch"
+  italian: "Italiano"
+  portuguese: "Português"
+  russian: "Русский"
+  indonesian: "Bahasa Indonesia"
+
+general:
+  title: "General"
+  language: "Idioma"
+  number_format: "Formato numérico"

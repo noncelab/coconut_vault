@@ -45,11 +45,9 @@ class _InformationItemCardState extends State<InformationItemCard> {
     final leftTextStyle = CoconutTypography.body2_14_Bold;
     final isTooWide = _isTextTooWide(context, widget.label, leftTextStyle, maxLeftWidth);
 
-    RegExp exp = RegExp(
-      r"^[^(+외]+|\([^)]*\)|\+.*$|외.*$",
-    ); // Recipient에서 '(', '+', '외' 구분용 정규식 -> (0.5 BTC), +1 more, 외 1개
-
-    RegExp expSimple = RegExp(r"^[^+외]+|\+.*$|외.*$"); // '+', '외'만 구분용 정규식 -> +1 more, 외 1개
+    // 주소 뒤의 줄바꿈에서 추가 수신자 안내를 분리한다.
+    final exp = RegExp(r'^[^(+외\n]+|\([^)]*\)|\n.*$|\+.*$|외.*$');
+    final expSimple = RegExp(r'^[^+외\n]+|\n.*$|\+.*$|외.*$');
 
     bool isAmountToken(String token) {
       return token.contains('BTC') || token.contains('sats');

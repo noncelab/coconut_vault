@@ -10,6 +10,7 @@ import 'package:coconut_vault/utils/app_settings_util.dart';
 import 'package:coconut_vault/widgets/bottom_sheet.dart';
 import 'package:coconut_vault/widgets/button/fixed_bottom_button.dart';
 import 'package:coconut_vault/widgets/check_list.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:permission_handler/permission_handler.dart' hide openAppSettings;
@@ -272,17 +273,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           builder: (context, provider, child) {
             final isNetworkOn = provider.isNetworkOn ?? false;
             final isDeveloperModeOn = provider.isDeveloperModeOn ?? false;
-            // iOS에서 블루투스 권한이 거부됐거나(unauthorized),
-            // 사용자가 권한 요청 자체를 취소해서 확인되지 않은 경우(isBluetoothOn == null)
-            // 사용자가 직접 확인했음을 체크하도록 요구함.
-            final needsBluetoothManualCheck =
-                Platform.isIOS && (provider.isBluetoothUnauthorized == true || provider.isBluetoothOn == null);
+            final needsBluetoothManualCheck = _needsBluetoothManualCheck(provider);
             final isBluetoothOn = provider.isBluetoothOn ?? false;
 
-            return Align(
+            final checklist = Align(
               alignment: Alignment.topCenter,
               child: Padding(
-                padding: const EdgeInsets.all(32.0),
+                padding: EdgeInsets.fromLTRB(32, 32, 32, needsBluetoothManualCheck ? 0 : 32),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -321,6 +318,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                     if (needsBluetoothManualCheck) ...[
                       CoconutLayout.spacing_300h,
                       ChecklistTile(
+                        bottomPadding: 0,
                         item: ChecklistItem(
                           title: t.welcome_screen.bluetooth_manual_check,
                           isChecked: provider.isBluetoothManuallyConfirmedOff,
@@ -334,9 +332,46 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 ),
               ),
             );
+            return needsBluetoothManualCheck ? _buildScrollableChecklist(checklist) : checklist;
           },
         );
     }
+  }
+
+  // iOS에서 권한 거부나 요청 취소로 상태를 읽을 수 없으면 수동 확인을 요구한다.
+  bool _needsBluetoothManualCheck(ConnectivityProvider provider) =>
+      defaultTargetPlatform == TargetPlatform.iOS &&
+      (provider.isBluetoothUnauthorized == true || provider.isBluetoothOn == null);
+
+  Widget _buildScrollableChecklist(Widget checklist) {
+    // iOS FixedBottomButton은 기본 높이에 3과 위아래 1px 테두리를 더한다.
+    const actionExtent =
+        FixedBottomButton.fixedBottomButtonDefaultHeight + 5 + FixedBottomButton.fixedBottomButtonDefaultBottomPadding;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: actionExtent),
+      child: LayoutBuilder(
+        builder:
+            (context, viewport) => SingleChildScrollView(
+              reverse: true,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: viewport.maxHeight),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    checklist,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: CoconutLayout.defaultPadding),
+                      // 기존 링크 아래 간격을 패딩으로 옮겨, 텍스트 위치와 터치 영역 높이를 유지한다.
+                      child: _buildSubButton(padding: const EdgeInsets.fromLTRB(12, 0, 12, 24)),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+      ),
+    );
   }
 
   Widget _getConnectionState(String label, bool isOn, String stateText) {
@@ -400,7 +435,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             isActive: isActive,
             onButtonClicked: _screenItems[_currentScreenIndex].onButtonPressed,
             text: _screenItems[_currentScreenIndex].buttonText,
-            subWidget: _currentScreenIndex == 1 ? _buildSubButton() : null,
+            subWidget: _currentScreenIndex == 1 && !_needsBluetoothManualCheck(provider) ? _buildSubButton() : null,
           );
         },
       );
@@ -413,8 +448,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     );
   }
 
-  Widget _buildSubButton() {
+  Widget _buildSubButton({EdgeInsets? padding}) {
     return CoconutButton(
+      padding: padding,
       onPressed: _showSettingGuide,
       text: t.welcome_screen.setting_guide,
       backgroundColor: Colors.transparent,

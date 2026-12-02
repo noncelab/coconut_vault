@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:coconut_design_system/coconut_design_system.dart';
 import 'package:flutter/foundation.dart';
 import 'package:coconut_vault/constants/app_routes.dart';
-import 'package:coconut_vault/constants/app_language.dart';
 import 'package:coconut_vault/constants/build_config.dart';
 import 'package:coconut_vault/enums/pin_check_context_enum.dart';
 import 'package:coconut_vault/localization/strings.g.dart';
@@ -251,6 +250,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       enableShrinkAnim: true,
                       animationEndValue: 0.97,
                       title: t.vault_mode_selection_screen.change_mode,
+                      verticalSubtitleWhenNarrow: true,
                       subtitle:
                           context.read<PreferenceProvider>().isSigningOnlyMode
                               ? t.vault_mode_selection_screen.signing_only_mode
@@ -288,6 +288,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       buttonPosition: buttonPosition,
       title: title,
       subtitle: subtitle,
+      verticalSubtitleWhenNarrow: subtitle != null,
       onPressed: onPressed,
     );
   }
@@ -476,7 +477,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 _buildAnimatedButton(
                   title: t.general.language,
-                  subtitle: _getCurrentLanguageDisplayName(provider.appLanguage),
+                  subtitle: provider.appLanguage.displayName,
                   buttonPosition: SingleButtonPosition.top,
                   onPressed: () async {
                     MyBottomSheet.showBottomSheet_ratio(
@@ -506,20 +507,5 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       ],
     );
-  }
-
-  String _getCurrentLanguageDisplayName(AppLanguage language) {
-    switch (language) {
-      case AppLanguage.ko:
-        return t.language.korean;
-      case AppLanguage.en:
-        return t.language.english;
-      case AppLanguage.ja:
-        return t.language.japanese;
-      case AppLanguage.th:
-        return t.language.thai;
-      default: // AppLanguage enum covers all supported cases, but a default is good practice.
-        return t.language.english; // Or handle other languages if added in the future.
-    }
   }
 }

@@ -124,25 +124,29 @@ class _GuideContentRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (showGuideLine || showBranch)
-            SizedBox(
-              width: TaprootSetupSummaryCard._sectionIndent,
-              child: CustomPaint(
-                painter: _GuideRailPainter(
-                  showGuideLine: showGuideLine,
-                  showBranch: showBranch,
-                  drawBottom: !isLastGuideRow,
-                  isRoundedEnd: isLastGuideRow,
-                ),
-              ),
+    if (!showGuideLine && !showBranch) return child;
+
+    // The rail follows the card's height so the card can lay out against its real width.
+    return Stack(
+      fit: StackFit.passthrough,
+      clipBehavior: Clip.none,
+      children: [
+        Positioned(
+          left: 0,
+          width: TaprootSetupSummaryCard._sectionIndent,
+          top: 0,
+          bottom: 0,
+          child: CustomPaint(
+            painter: _GuideRailPainter(
+              showGuideLine: showGuideLine,
+              showBranch: showBranch,
+              drawBottom: !isLastGuideRow,
+              isRoundedEnd: isLastGuideRow,
             ),
-          Expanded(child: child),
-        ],
-      ),
+          ),
+        ),
+        Padding(padding: const EdgeInsets.only(left: TaprootSetupSummaryCard._sectionIndent), child: child),
+      ],
     );
   }
 }

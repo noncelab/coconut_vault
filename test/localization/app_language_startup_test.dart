@@ -32,21 +32,26 @@ void main() {
   });
 
   for (final lite in [false, true]) {
-    testWidgets('${lite ? 'Lite' : 'Full'} entry point starts a new Thai installation in Thai', (tester) async {
-      tester.platformDispatcher.localeTestValue = const Locale('th', 'TH');
-      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
-      SharedPreferences.setMockInitialValues({});
-      await SharedPrefsRepository().init();
-      await tester.pumpWidget(lite ? const CoconutVaultLiteApp() : const CoconutVaultApp());
-      await tester.pump(const Duration(seconds: 2));
-      await tester.pump();
-      final screen = find.byType(lite ? LiteStartGuideScreen : WelcomeScreen);
-      expect(screen, findsOneWidget);
-      final provider = tester.element(screen).read<VisibilityProvider>();
-      expect(provider.appLanguage.code, 'th');
-      expect(LocaleSettings.currentLocale, AppLocale.th);
-      expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), 'th');
-      await tester.pumpWidget(const SizedBox());
-    });
+    for (final locale in const [Locale('es', 'ES'), Locale('de', 'DE'), Locale('th', 'TH'), Locale('id', 'ID')]) {
+      final code = locale.languageCode;
+      testWidgets('${lite ? 'Lite' : 'Full'} entry point starts and saves $code on a new $locale installation', (
+        tester,
+      ) async {
+        tester.platformDispatcher.localeTestValue = locale;
+        addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+        SharedPreferences.setMockInitialValues({});
+        await SharedPrefsRepository().init();
+        await tester.pumpWidget(lite ? const CoconutVaultLiteApp() : const CoconutVaultApp());
+        await tester.pump(const Duration(seconds: 2));
+        await tester.pump();
+        final screen = find.byType(lite ? LiteStartGuideScreen : WelcomeScreen);
+        expect(screen, findsOneWidget);
+        final provider = tester.element(screen).read<VisibilityProvider>();
+        expect(provider.appLanguage.code, code);
+        expect(LocaleSettings.currentLocale.languageCode, code);
+        expect(SharedPrefsRepository().getString(SharedPrefsKeys.kLanguage), code);
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
   }
 }
