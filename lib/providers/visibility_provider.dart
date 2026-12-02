@@ -112,17 +112,17 @@ class VisibilityProvider extends ChangeNotifier {
     }
   }
 
-  /// 기존 설치 표식을 쓰기 전에 자동 감지 언어의 저장을 한 번 더 시도합니다.
-  Future<void> _retryStartupLanguage(SharedPrefsRepository prefs) async {
+  /// 기존 설치 표식을 쓰기 전에 자동 감지 언어의 저장을 한 번 더 시도하고, 언어가 저장됐는지 돌려줍니다.
+  Future<bool> _retryStartupLanguage(SharedPrefsRepository prefs) async {
     final previous = _startupLanguageSave;
-    if (previous == null || await previous) return;
+    if (previous == null || await previous) return true;
 
     // 동시에 표식을 기록하는 호출은 같은 재시도를 기다립니다.
     final language = _detectedStartupLanguage;
     if (language != null && identical(_startupLanguageSave, previous)) {
       _startupLanguageSave = _saveStartupLanguage(prefs, language);
     }
-    await _startupLanguageSave;
+    return _startupLanguageSave!;
   }
 
   /// UI에 실제 번역이 존재하는 언어인지 확인하고, 지원하지 않으면 영어로 fallback 합니다.
@@ -152,7 +152,8 @@ class VisibilityProvider extends ChangeNotifier {
   }
 
   /// OS locale을 기반으로 숫자 포맷 preset을 초기화합니다.
-  /// 이미 저장된 값이 있으면 해당 값을 사용하고, 없으면 시스템 locale에서 유추하여 저장합니다.
+  /// 이미 저장된 값이 있으면 해당 값을 사용하고, 없으면 시스템 locale에서 유추해 바로 적용합니다.
+  /// 유추한 값은 자동 감지 언어가 저장된 뒤에만 저장합니다.
   void _initializeNumberFormatFromLocale(SharedPrefsRepository prefs) {
     NumberFormatPreset preset;
 
@@ -162,15 +163,21 @@ class VisibilityProvider extends ChangeNotifier {
       final locale = WidgetsBinding.instance.platformDispatcher.locale;
       final localeName = Intl.canonicalizedLocale(locale.toLanguageTag());
       preset = NumberFormatPreset.fromLocale(localeName);
-      unawaited(_saveNumberFormatPreset(prefs, preset));
+      unawaited(_saveNumberFormatPreset(prefs, preset, isDefault: true));
     }
 
     _numberFormatPreset = preset;
     NumberFormatConfig.instance.applyPreset(preset);
   }
 
-  Future<void> _saveNumberFormatPreset(SharedPrefsRepository prefs, NumberFormatPreset preset) async {
-    if (_startupLanguageSave != null) await _retryStartupLanguage(prefs);
+  Future<void> _saveNumberFormatPreset(
+    SharedPrefsRepository prefs,
+    NumberFormatPreset preset, {
+    bool isDefault = false,
+  }) async {
+    final languageSaved = _startupLanguageSave == null || await _retryStartupLanguage(prefs);
+    // 자동 감지 언어를 못 저장했으면 기본 숫자 형식을 남기지 않아, 이 기본값만으로 기존 설치로 판정되지 않게 합니다.
+    if (isDefault && !languageSaved) return;
     await prefs.setString(SharedPrefsKeys.kNumberFormatPreset, preset.name);
   }
 

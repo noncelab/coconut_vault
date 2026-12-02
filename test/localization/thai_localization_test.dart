@@ -163,7 +163,7 @@ void main() {
             }
           }
 
-          test('saving the guide retries language after the default number format captures a failed retry', () async {
+          test('saving the guide retries language after a failed retry skipped the default number format', () async {
             final store = await RecordingPreferencesStore.install();
             store.onWriteLanguage = () async => false;
             final provider = VisibilityProvider(isSigningOnlyMode: signingOnly);
@@ -171,7 +171,7 @@ void main() {
             await Future<void>.delayed(Duration.zero);
 
             const languageKey = 'flutter.${SharedPrefsKeys.kLanguage}';
-            expect(await store.getAll(), {'flutter.${SharedPrefsKeys.kNumberFormatPreset}': preset.name});
+            expect(await store.getAll(), isEmpty);
             store.onWriteLanguage = null;
             await provider.setHasSeenGuide();
             expect(store.writes.reversed.take(2).toList().reversed, [
@@ -180,6 +180,35 @@ void main() {
             ]);
             expect((await store.getAll())[languageKey], code);
           });
+
+          for (final throwsOnWrite in [false, true]) {
+            test('quitting before the guide after ${throwsOnWrite ? 'throwing' : 'rejected'} language writes '
+                'keeps the device language on the next launch', () async {
+              final store = await RecordingPreferencesStore.install();
+              store.onWriteLanguage = () async {
+                if (throwsOnWrite) throw StateError('test language write failure');
+                return false;
+              };
+              final provider = VisibilityProvider(isSigningOnlyMode: signingOnly, setLocale: (locale) async => locale);
+              await Future<void>.delayed(Duration.zero);
+              provider.dispose();
+              expect(await store.getAll(), isEmpty);
+
+              // A new process reads the recovered store, not SharedPreferences' optimistic cache.
+              store.onWriteLanguage = null;
+              SharedPreferences.resetStatic();
+              await SharedPrefsRepository().init();
+              final restarted = VisibilityProvider(isSigningOnlyMode: signingOnly, setLocale: (locale) async => locale);
+              addTearDown(restarted.dispose);
+              await Future<void>.delayed(Duration.zero);
+
+              expect(restarted.appLanguage.code, code);
+              expect(await store.getAll(), {
+                'flutter.${SharedPrefsKeys.kLanguage}': code,
+                'flutter.${SharedPrefsKeys.kNumberFormatPreset}': preset.name,
+              });
+            });
+          }
 
           test('first startup saves the language while translations are still loading', () async {
             SharedPreferences.setMockInitialValues({});
