@@ -297,9 +297,7 @@ class _SendTransactionFlowCardState extends State<SendTransactionFlowCard> with 
       );
     }
 
-    if (widget.fee != null) {
-      nodes.add(_FlowNode(type: _FlowNodeType.fee, title: t.fee, amount: widget.fee));
-    }
+    nodes.add(_FlowNode(type: _FlowNodeType.fee, title: t.fee, amount: widget.fee));
 
     if (hasChange) {
       nodes.add(
