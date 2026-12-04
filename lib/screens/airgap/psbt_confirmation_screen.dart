@@ -127,7 +127,7 @@ class _PsbtConfirmationScreenState extends State<PsbtConfirmationScreen> {
                             ),
                           ),
                         ],
-                        if (viewModel.hasWarning && !viewModel.isPayjoin) ...[
+                        if (viewModel.hasWarning) ...[
                           const SizedBox(height: 20),
                           Container(
                             margin: const EdgeInsets.symmetric(horizontal: 16),

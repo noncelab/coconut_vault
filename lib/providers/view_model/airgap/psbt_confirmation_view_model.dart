@@ -28,6 +28,8 @@ class PsbtConfirmationViewModel extends ChangeNotifier {
   int? _sendingAmount;
   List<int?> _inputs = [];
   List<PsbtConfirmationOutput> _outputs = [];
+  // 현재 사용하지 않지만 관련 UI가 존재
+  final bool _hasWarning = false;
   List<PsbtConfirmationForeignInput> _foreignInputs = [];
   int? _payjoinNetAmount;
 
@@ -55,7 +57,7 @@ class PsbtConfirmationViewModel extends ChangeNotifier {
   /// party's input amounts, which this vault cannot verify (BIP 143 commits a
   /// signature only to the amount of the input it signs).
   int? get estimatedFee => isPayjoin ? null : _psbt?.fee;
-  bool get hasWarning => isPayjoin;
+  bool get hasWarning => _hasWarning;
 
   /// Input amounts in transaction order; null for an input the other party
   /// added, whose amount is unverified.

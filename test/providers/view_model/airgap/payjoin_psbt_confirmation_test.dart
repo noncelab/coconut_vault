@@ -56,7 +56,6 @@ void main() {
     expect(viewModel.foreignInputs.map((input) => input.index), [1]);
     expect(viewModel.inputs, [100000, null, 100000]);
     expect(viewModel.estimatedFee, isNull);
-    expect(viewModel.hasWarning, isTrue);
     expect(signProvider.payjoinNetAmount, -51000);
     expect(signProvider.sendingAmount, 51000);
     expect(signProvider.recipientAddress, counterparty.getAddress(5));
@@ -107,7 +106,6 @@ void main() {
     final (viewModel, signProvider) = review(Psbt.fromTransaction(tx, ours));
 
     expect(viewModel.isPayjoin, isFalse);
-    expect(viewModel.hasWarning, isFalse);
     expect(viewModel.estimatedFee, isNotNull);
     expect(viewModel.sendingAmount, 15000);
     expect(signProvider.payjoinNetAmount, isNull);
