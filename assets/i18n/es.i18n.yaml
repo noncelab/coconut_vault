@@ -294,6 +294,15 @@ psbt_confirmation_screen:
   output_detail_title: "Detalles de salida"
   flow_input_title: "Entrada $index"
   flow_output_title: "Salida $index"
+  payjoin:
+    received: "Cantidad a recibir"
+    sent: "Cantidad a enviar"
+    notice_title: "Transacción Payjoin"
+    notice_receive: "Las entradas de quien envía ya están firmadas. Coconut Vault solo firma las entradas de esta billetera, con la que recibes la cantidad indicada arriba. No muestra el importe de la comisión porque no puede comprobar el valor de las entradas de quien envía."
+    notice_send: "Las entradas de quien recibe ya están firmadas. Coconut Vault solo firma las entradas de esta billetera, con la que envías la cantidad indicada arriba (comisión incluida). No muestra el importe de la comisión porque no puede comprobar el valor de las entradas de quien recibe."
+    party_receiver: "quien recibe"
+    party_sender: "quien envía"
+    foreign_inputs_title: "Entradas de $party"
 
 psbt_scanner_screen:
   guide: "Escanea los datos de envío de la billetera o los de una transacción multifirma que se esté firmando en otro Coconut Vault."
@@ -1407,6 +1416,7 @@ errors:
   data_loading_error: "Se produjo un error al cargar los datos"
   data_not_found_error: "No hay datos"
   cannot_sign_error: "No se puede firmar esta transacción"
+  payjoin_single_sig_only: "Por ahora, solo puedes firmar transacciones Payjoin con una billetera de firma única."
   invalid_sign_error: "Los datos de la firma no son válidos. Vuelve a intentarlo."
   scan_error: "[Error al escanear] $error"
   sign_error: "[Error al firmar]: $error"

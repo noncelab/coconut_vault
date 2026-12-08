@@ -294,6 +294,15 @@ psbt_confirmation_screen:
   output_detail_title: "Ausgabedetails"
   flow_input_title: "Eingabe $index"
   flow_output_title: "Ausgabe $index"
+  payjoin:
+    received: "Empfangsbetrag"
+    sent: "Sendebetrag"
+    notice_title: "Payjoin-Transaktion"
+    notice_receive: "Die Eingaben des Senders sind bereits signiert. Coconut Vault signiert nur die Eingaben dieser Wallet, mit der du den oben angezeigten Betrag empfängst. Die Höhe der Gebühr wird nicht angezeigt, weil Coconut Vault die Eingabebeträge des Senders nicht prüfen kann."
+    notice_send: "Die Eingaben des Empfängers sind bereits signiert. Coconut Vault signiert nur die Eingaben dieser Wallet, mit der du den oben angezeigten Betrag sendest. Darin ist die Gebühr bereits enthalten. Ihre Höhe wird nicht angezeigt, weil Coconut Vault die Eingabebeträge des Empfängers nicht prüfen kann."
+    party_receiver: "des Empfängers"
+    party_sender: "des Senders"
+    foreign_inputs_title: "Eingaben $party"
 
 psbt_scanner_screen:
   guide: "Scanne die Sendedaten aus der Wallet oder die Multisig-Daten, die gerade auf einem anderen Coconut Vault signiert werden."
@@ -1407,6 +1416,7 @@ errors:
   data_loading_error: "Beim Laden der Daten ist ein Fehler aufgetreten"
   data_not_found_error: "Keine Daten vorhanden"
   cannot_sign_error: "Diese Transaktion kann nicht signiert werden"
+  payjoin_single_sig_only: "Derzeit kannst du Payjoin-Transaktionen nur mit einer Single-Sig-Wallet signieren."
   invalid_sign_error: "Die Signaturdaten sind ungültig. Versuche es erneut."
   scan_error: "[Scan fehlgeschlagen] $error"
   sign_error: "[Signieren fehlgeschlagen]: $error"
