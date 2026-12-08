@@ -110,7 +110,7 @@ void main() {
           }
         }
         // The other party finalizes and broadcasts; the result must be a valid spend.
-        final tx = signed.finalizeInputs().getSignedTransaction(AddressType.p2wpkh);
+        final tx = signed.finalizeInputs().getSignedTransaction(AddressType.p2wpkh, allowFinalizedInputs: true);
         expect(tx.inputs, hasLength(psbt.inputs.length));
       });
     }
