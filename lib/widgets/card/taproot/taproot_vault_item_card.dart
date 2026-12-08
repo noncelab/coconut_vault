@@ -138,21 +138,30 @@ class _TaprootVaultItemCardState extends State<TaprootVaultItemCard> {
   }
 
   Widget _buildDescriptionText(String text) {
-    final pattern = RegExp(r'共同署名者|공동 서명자|cosigner|署名者|서명자|signer|상속자|相続人|heir', caseSensitive: false);
+    final pattern = RegExp(
+      r'共同署名者|공동 서명자|cosigner|cosignatario|Mitunterzeichner|ผู้ร่วมลงนาม|penanda tangan bersama|'
+      r'署名者|서명자|signer|firmante|Unterzeichner|ผู้ลงนาม|penanda tangan|'
+      r'상속자|相続人|heir|heredero|Erbe|ผู้รับมรดก|ahli waris',
+      caseSensitive: false,
+    );
     final match = pattern.firstMatch(text);
 
     if (match == null) {
       return Text(text, style: CoconutTypography.body3_12.setColor(CoconutColors.gray800));
     }
 
-    return RichText(
-      text: TextSpan(
-        style: CoconutTypography.body3_12.setColor(CoconutColors.gray800),
+    return Text.rich(
+      TextSpan(
         children: [
           TextSpan(text: text.substring(0, match.start)),
-          TextSpan(text: match.group(0), style: CoconutTypography.body3_12_Bold.setColor(CoconutColors.gray800)),
+          TextSpan(text: match.group(0), style: const TextStyle(fontWeight: FontWeight.bold, letterSpacing: -0.02)),
           TextSpan(text: text.substring(match.end)),
         ],
+      ),
+      style: CoconutTypography.body3_12.copyWith(
+        color: CoconutColors.gray800,
+        letterSpacing: 0,
+        leadingDistribution: TextLeadingDistribution.proportional,
       ),
     );
   }

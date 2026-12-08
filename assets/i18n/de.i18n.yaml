@@ -1,0 +1,1465 @@
+coconut_vault: "Coconut Vault"
+coconut: "Coconut"
+vault: "Vault"
+btc: "BTC"
+sats: "sats"
+bitcoin_en: "Bitcoin"
+bitcoin_kr: "Bitcoin"
+bitcoin: "Bitcoin"
+satoshi: "Satoshi"
+unit: "Einheit"
+hour: " Std."
+minute: " Min."
+second: " Sek."
+am: "AM"
+pm: "PM"
+locale_datetime: "${day}.${month}.${year}, ${hour}:${minute} ${dayPeriod}"
+settings: "Einstellungen"
+OK: "OK"
+confirm: "Bestätigen"
+complete: "Fertig"
+cancel: "Abbrechen"
+retry: "Erneut versuchen"
+reset_failed: "Zurücksetzen fehlgeschlagen"
+close: "Schließen"
+abort: "Beenden"
+abort_sign: "Signieren beenden"
+scan_qr: "QR-Code scannen"
+export_qr: "QR-Code exportieren"
+next: "Weiter"
+save: "Speichern"
+select: "Wähle"
+tap: "Tippe auf"
+warning: "Achtung"
+security: "Sicherheit"
+yes: "Ja"
+no: "Nein"
+memo: "Notizen"
+stop: "Stoppen"
+start: "Starten"
+quit: "Beenden"
+import: "Importieren"
+testnet: "Testnet"
+license: "Lizenz"
+name: "Name"
+skip: "Überspringen"
+restore: "Wiederherstellen"
+change: "Wechselgeld"
+receiving: "Empfangen"
+email_subject: "[Coconut Vault] Frage zur App"
+delete_vault: "Wallets löschen"
+delete_vault_description: "Alle in Coconut Vault gespeicherten Wallets werden gelöscht. Auch das App-Passwort wird gelöscht und die biometrische Entsperrung der App deaktiviert.\nMöchtest du wirklich fortfahren?"
+verify_security: "Sicherheit wird geprüft..."
+go_to_settings: "Zu den Einstellungen"
+sign_completion: "Signiert"
+sign: "Signieren"
+add_sign: "Signatur hinzufügen"
+signed_tx: "Signierte Transaktion"
+sign_completed: "Signierung abgeschlossen"
+stop_sign: "Signieren beenden"
+checklist: "Sicherheitscheckliste"
+mnemonic_wordlist: "Mnemonische Wortliste"
+tool: "Werkzeug"
+tutorial: "Anleitung"
+single_sig_wallet: "Single-Sig-Wallet"
+multisig_wallet: "Multisig-Wallet"
+extended_public_key: "Erweiterter öffentlicher Schlüssel"
+app_info: "App-Info"
+inquiry_details: "Anfrage"
+license_details: "Lizenzinformationen"
+external_wallet: "Externe Wallet"
+recipient: "Empfängeradresse"
+send_amount: "Betrag"
+estimated_fee: "Geschätzte Gebühr"
+fee: "Gebühr"
+total_amount: "Gesamtkosten"
+key_list: "Schlüsselliste"
+view_mnemonic: "Mnemonik anzeigen"
+verify_passphrase: "Passphrase prüfen"
+view_app_info: "App-Info anzeigen"
+view_all: "Alle anzeigen"
+view_address: "Adressen anzeigen"
+view_tutorial: "Zur Anleitung gehen"
+delete_all: "Alles löschen"
+delete_one: "Einzeln löschen"
+name_wallet: "Wallet $name"
+one_sign_guide: "Tippe zum Signieren auf die Schaltfläche"
+bitcoin_text: "$bitcoin BTC"
+
+sign_required_amount:
+  one: "$n Signatur erforderlich"
+  other: "$n Signaturen erforderlich"
+
+wallet_delete_failed: "Keine Wallets zum Löschen"
+wallet_delete_failed_description: "Es sind keine Wallets gespeichert, die du löschen müsstest"
+name_text_count: "($count / 20)"
+wallet_subtitle: "Schlüssel $index von $name"
+forgot_password: "Passwort vergessen?"
+scan_qr_url_link: "Scanne den QR-Code mit einem Gerät mit Netzwerkverbindung oder öffne die URL oben"
+scan_qr_email_link: "Scanne den QR-Code mit einem Gerät mit Netzwerkverbindung oder schreib an die E-Mail-Adresse oben"
+developer_option: "Entwickleroptionen"
+extra_count: "und $count weitere"
+edit: "Bearbeiten"
+descriptor: "Deskriptor"
+precautions: "Sicherheitshinweise"
+wallet_type: "Wallet-Typ"
+mfp: "MFP"
+rescan: "Erneut scannen"
+
+watch_only_options:
+  title: "Watch-only-App auswählen"
+  coconut_wallet: "Coconut Wallet"
+  sparrow: "Sparrow"
+  nunchuk: "Nunchuk"
+  bluewallet: "BlueWallet"
+
+connectivity_state:
+  connected: "Verbunden"
+  disconnected: "Getrennt"
+  enabled: "Eingeschaltet"
+  disabled: "Ausgeschaltet"
+  active: "Aktiv"
+  inactive: "Inaktiv"
+  unknown: "Unbekannt"
+
+vault_home_screen:
+  view_all_wallets: "Alle Wallets anzeigen"
+  view_details: "Details anzeigen"
+  wallet_count: "$count"
+  action_items:
+    sign: "Signieren"
+    view_address: "Adressen\nanzeigen"
+    export_wallet: "In Watch-only-\nApp exportieren"
+    import_multisig_wallet: "Multisig-Wallet\nimportieren"
+    mnemonic_wordlist: "Mnemonische\nWortliste"
+  toast:
+    wallet_added_but_not_favorite: "Wallet hinzugefügt. Du findest sie unter „Alle Wallets anzeigen“."
+  secure_zone_checking: "Der Zugriff auf den sicheren Bereich wird geprüft."
+  secure_zone_check_failed: "Geschützte Daten konnten nicht geprüft werden"
+  taproot_older_to_after_backup_update_notice:
+    title: "Backup aktualisieren"
+    description: "Ein Teil der Sicherungsdaten der Erbschafts-Wallet wird jetzt anders dargestellt.\nAktualisiere auch Coconut Wallet auf die neueste Version.\nDas Update übernimmt die Änderungen automatisch.\nSichere anschließend die Konfigurationsdaten erneut."
+  taproot_older_to_after_backup_update_notice_action: "Details anzeigen"
+
+vault_list_screen:
+  primary_wallet: "Haupt-Wallet"
+  settings:
+    primary_wallet: "Als Haupt-Wallet festlegen"
+    primary_wallet_disabled_description: "Sie wird auf dem Startbildschirm standardmäßig zum Empfangen und Senden verwendet."
+    primary_wallet_abled_description: "Wenn du eine andere Haupt-Wallet auswählst, wird diese Einstellung automatisch deaktiviert."
+  edit:
+    wallet_list: "Wallet-Liste bearbeiten"
+    star_description: "für bis zu 5 Wallets auf dem Startbildschirm."
+    order_description: "zum Ändern der Wallet-Reihenfolge."
+    delete_description: "Wische auf einer Wallet nach links, um sie zu löschen."
+    finish: "Bearbeitung beenden"
+    unsaved_changes_confirm_exit: "Du hast ungespeicherte Änderungen.\nMöchtest du trotzdem gehen?"
+  alert:
+    save_failed:
+      title: "Speichern fehlgeschlagen"
+      timing_delete: "Beim Löschen der Wallet ist ein Fehler aufgetreten."
+      timing_order: "Beim Ändern der Wallet-Reihenfolge ist ein Fehler aufgetreten."
+      timing_favorite: "Beim Ändern der Favoriten ist ein Fehler aufgetreten."
+
+select_vault_bottom_sheet:
+  select_wallet: "Wallet auswählen"
+
+vault_list_tab:
+  add_wallet: "Wallet hinzufügen"
+  top_right_icon: "Du kannst auch oben rechts auf + tippen"
+  btn_add: "Jetzt hinzufügen"
+
+app_unavailable_notification_screen:
+  restart_app: "Um Coconut Vault zu verwenden,\nmusst du die App neu starten"
+  step1: "Schließe die App vollständig"
+  step2: "Prüfe den Verbindungsstatus"
+  step3: "Starte die App neu"
+  vault_reset:
+    reset_completed: "Alle Daten wurden gelöscht"
+    step_1: "Alle gespeicherten Daten wurden gelöscht"
+    step_2: "Schließe die App aus Sicherheitsgründen vollständig"
+    step_3: "Schalte das Gerät nach dem Schließen der App aus, um die Sicherheit weiter zu erhöhen"
+
+device_password_detection_screen:
+  device_password_required: "Um Coconut Vault zu verwenden,\nmusst du einen Gerätecode festlegen"
+  device_password_setting_guide: "Verwende für mehr Sicherheit ein Passwort aus Buchstaben und Zahlen.\n\nAktiviere die biometrische Authentifizierung, um die App bequem und sicher zu nutzen."
+  device_password_changed_question: "Hast du den Gerätecode entfernt\nund erneut festgelegt?"
+  device_password_changed_guide: "Wenn du den Gerätecode entfernst, kannst du die gespeicherten Daten nicht mehr nutzen."
+  delete_data_to_use: "Um Coconut Vault wieder zu verwenden, musst du alle Daten löschen."
+  go_to_settings: "Zu den Einstellungen"
+  delete_data: "Daten löschen"
+  ios_settings_dialog_title: "Einstellungen öffnen"
+  ios_settings_dialog_description: "iOS erlaubt es nicht, die Hauptseite der Einstellungen direkt zu öffnen. Gehe nach dem Öffnen zur Hauptseite der Einstellungen und lege deinen Gerätecode fest."
+
+jail_break_detection_screen:
+  title: "Spuren eines Jailbreaks oder Root-Zugriffs erkannt"
+  description: "Die Sicherheitsbeschränkungen dieses Geräts sind aufgehoben\noder das Gerät hatte früher einen Jailbreak oder Root-Zugriff."
+  description2: "Auf solchen Geräten lassen sich sensible Daten wie Verschlüsselungsschlüssel\noder Wallet-Informationen möglicherweise nur schwer schützen."
+  jail_break_guide_title: "Was sind Jailbreak und Root-Zugriff?"
+  jail_break_guide_description: "Ein Jailbreak (iOS) oder Root-Zugriff (Android) hebt die Sicherheitsbeschränkungen des Betriebssystems auf und erlaubt freien Zugriff auf Systembereiche.\nDu erhältst mehr Kontrolle. Gleichzeitig steigt das Risiko von Schadsoftware oder unbefugtem Zugriff."
+  continue_anyway: "Trotzdem fortfahren"
+  delete_data: "Daten löschen"
+
+bluetooth_permission_dialog:
+  title: "Bluetooth-Berechtigung"
+  description: "Coconut Vault unterbricht die Nutzung der App, wenn das Gerät mit einem Netzwerk verbunden oder Bluetooth eingeschaltet ist. Das verringert das Risiko, dass Schlüsseldaten durch externe Kommunikation offengelegt werden. Die App benötigt Bluetooth-Zugriff, um zu prüfen, ob Bluetooth eingeschaltet ist."
+  request_button: "Weiter"
+
+ios_bluetooth_auth_notification_screen:
+  allow_permission: "Erlaube den Bluetooth-Zugriff,\ndamit der Bluetooth-Status geprüft werden kann"
+  guide1: "Die Bluetooth-Berechtigung wird benötigt, um zu prüfen, dass keine Verbindung zu anderen Geräten besteht"
+  guide2: "Erlaube Coconut Vault in den Einstellungen den Zugriff auf Bluetooth"
+
+pin_check_screen:
+  enter_password: "Gib dein Passwort ein"
+  warning: "⚠︎ Nach 3 Fehlversuchen wird Coconut Vault zurückgesetzt"
+  dialog:
+    restart:
+      title: "Neu starten"
+      description: "Möchtest du Coconut Vault neu starten?"
+
+pin_setting_screen:
+  set_password: "Lege zuerst ein Passwort fest,\num Coconut Vault sicher zu verwenden"
+  enter_again: "Gib es zur Bestätigung erneut ein"
+  new_password: "Gib dein neues Passwort ein"
+  keep_in_mind: "Wähle ein Passwort, das du dir sicher merken kannst"
+  character_password_input: "Textpasswort eingeben"
+  number_password_input: "PIN eingeben"
+
+security_self_check_screen:
+  check1: "Ich bin für meine eigenen privaten Schlüssel verantwortlich."
+  check2: "Ich mache weder Screenshots noch Fotos von der Anzeige meiner Mnemonik."
+  check3: "Ich speichere meine Mnemonik in keiner Umgebung mit Netzwerkverbindung."
+  check4: "Ich prüfe die Reihenfolge und die Schreibweise der Wörter meiner Mnemonik."
+  check5: "Ich prüfe noch einmal, ob meine Passphrase versehentlich eingegebene Zeichen enthält."
+  check6: "Ich prüfe meine Mnemonik und meine Passphrase an einem sicheren Ort, an dem ich allein bin."
+  check7: "Ich bewahre meine Mnemonik und meine Passphrase getrennt auf."
+  check8: "Vor der Nutzung der Wallet teste ich sie mit einer kleinen Überweisung."
+  check9: "Ich werde diese Punkte regelmäßig prüfen und meine Mnemonik sicher aufbewahren."
+  check10: "Ich habe alle obigen Punkte gelesen und verstanden. Ich trage die volle Verantwortung für meine privaten Schlüssel und meine Mnemonik."
+  guidance: "Du musst deine Mnemonik selbst sicher aufbewahren. Lies jeden Satz und tippe ihn an, um die Checkliste abzuschließen."
+
+tutorial_screen:
+  title1: "Die Anleitung erleichtert dir\nden Einstieg in die App"
+  title2: "Brauchst du Hilfe?"
+  subtitle: "Nutze die Anleitung"
+  content: "Gib diese Adresse im Browser ein\n$address"
+
+vault_mode_selection_screen:
+  select_mode: "Modus auswählen"
+  change_mode: "Modus wechseln"
+  current_using: "In Verwendung"
+  secure_storage_mode: "Modus für sichere Speicherung"
+  secure_storage_mode_description: "Deine Schlüssel werden sicher gespeichert.\nNach der Anmeldung mit deinem Passwort kannst du sofort signieren."
+  signing_only_mode: "Reiner Signiermodus"
+  signing_only_mode_description: "Coconut Vault speichert deine Schlüssel nicht.\nZum Signieren musst du sie bei jedem Öffnen der App eingeben."
+  start: "Starten"
+  change: "Ändern"
+  mode_change_complete: "Modus gewechselt"
+  mode_changed_description_secrue_storage: "Der Modus für sichere Speicherung ist aktiviert.\nWenn du den Gerätecode entfernst, kannst du deinen Seed nicht mehr verwenden. Sichere deine Mnemonik, damit du ihn wiederherstellen kannst."
+  mode_changed_description_signing_only: "Der reine Signiermodus ist aktiviert.\nTippe nach dem Signieren auf „Wallets löschen“, um den Seed sicher zu löschen."
+  secure_storage_mode_warning_title: "Sicherheitshinweise zum Wechsel\nzur sicheren Speicherung"
+  secure_storage_mode_warning_descriptions:
+    - "Wenn du den Gerätecode entfernst, kannst du die gespeicherte Wallet nicht mehr verwenden. Sichere deine Mnemonik separat."
+    - "Wenn du bereits Wallets hinzugefügt hast, kann das Speichern ihrer Daten auf dem Gerät etwas dauern."
+    - "Passphrasen werden nicht gespeichert. Bewahre sie separat an einem sicheren Ort auf."
+  secure_storage_mode_precautions_when_first_setting:
+    - "Wenn du den Gerätecode entfernst, kannst du die gespeicherte Wallet nicht mehr verwenden. Sichere deine Mnemonik separat."
+  signing_only_mode_warning_title: "Sicherheitshinweise zum Wechsel\nin den reinen Signiermodus"
+  signing_only_mode_warning_descriptions:
+    - "Alle gespeicherten Wallet-Daten werden gelöscht. Schließe das Backup unbedingt ab, bevor du den Modus wechselst."
+    - "Sobald du im nächsten Schritt dein Passwort bestätigt hast, beginnt das Zurücksetzen von Coconut Vault."
+  device_password_setting_guide_understood: "Verstanden"
+  secure_use_guide_title: "Gerätecode erforderlich"
+  secure_use_guide_description: "Lege für die sichere Nutzung\neinen Gerätecode fest"
+  mode_change_failed_title: "Moduswechsel fehlgeschlagen"
+  secure_storage_mode_conversion_failed: "Der Modus für sichere Speicherung konnte nicht aktiviert werden."
+  signing_only_mode_conversion_failed: "Der reine Signiermodus konnte nicht aktiviert werden."
+  converting_to_secure_storage_mode_aos: "Der Seed wird sicher gespeichert. Authentifiziere dich, wenn du dazu aufgefordert wirst."
+  converting_to_secure_storage_mode_ios: "Der Seed wird sicher gespeichert. Du musst dich für jede Single-Sig-Wallet einmal authentifizieren."
+
+multisig:
+  nth_key: "Schlüssel $index"
+  nth_key_with_name: "Schlüssel $index - $name"
+  select_nth_key: "Schlüssel $index auswählen"
+
+psbt_confirmation_screen:
+  title: "Gescannte Daten prüfen"
+  guide: "Prüfe noch einmal, ob die aus der Wallet gescannten Daten stimmen."
+  self_sending: "Diese Transaktion enthält eine Zahlung an deine eigene Wallet."
+  warning: "⚠️ Möglicherweise stammen die PSBT-Daten nicht aus dieser Wallet. Die Transaktion könnte auch kein Guthaben haben."
+  total_cost:
+    total: "Insgesamt werden $n"
+    sentence: " benötigt."
+  output_detail_title: "Ausgabedetails"
+  flow_input_title: "Eingabe $index"
+  flow_output_title: "Ausgabe $index"
+
+psbt_scanner_screen:
+  guide: "Scanne die Sendedaten aus der Wallet oder die Multisig-Daten, die gerade auf einem anderen Coconut Vault signiert werden."
+  guide_import_psbt_0: "Scanne den QR-Code, der auf einem anderen Coconut Vault über „"
+  guide_import_psbt_1: "QR-Code exportieren“ erstellt wurde."
+  guide_single_sig_same_name: "Scanne die in der Wallet erstellten Sendedaten. Die Wallet-Namen müssen übereinstimmen."
+  tooltip:
+    scan_QR_code: "Scanne den QR-Code auf dem Bildschirm von $name."
+    click_button: "Taste antippen"
+    press_button: "Taste drücken"
+    confirm_sign_info: "Prüfe die zu signierenden Daten"
+    seed_signer_text1: "Approve PSBT"
+    jade_text1: "✓"
+    coldcard_text1: "Prüfe die zu signierenden Daten. "
+    coldcard_text2: "ENTER"
+    coldcard_text3: "QR"
+    coldcard_text4: "Auf dem Bildschirm PSBT Signed: "
+    coldcard_text5: "QR"
+    keystone_text1: "Schiebe den Regler nach rechts"
+    keystone_text2: "Gib dein Passwort ein"
+    krux_text1: "Tippe auf den Bildschirm, um die zu signierenden Daten zu prüfen"
+    krux_text2: "Sign to QR code"
+    krux_text3: "Wähle "
+    press_the_en: "Drücke die Taste "
+    click_en: "Tippe auf "
+    button_en: "."
+    auto_text: "Scanne den QR-Code der Multisig-Transaktion, die gerade signiert wird."
+
+signed_transaction_qr_screen:
+  guide_multisig: "Die Multisig-Transaktion ist fertig signiert. Scanne den QR-Code unten mit der Wallet, in der die Transaktion erstellt wurde."
+  guide_single_sig: "Die in der Wallet „$name“ erstellte Transaktion ist signiert. Scanne den QR-Code unten mit der Wallet."
+
+single_sig_sign_screen:
+  text: "Diese Transaktion ist bereits signiert"
+  creating_qr_code: "QR-Code wird erstellt"
+
+signer_qr_bottom_sheet:
+  title: "Nach $name exportieren"
+  at_hww: "mit $hwwType."
+  scan_the_qr: "Scanne den QR-Code unten "
+  vault_text1: "In Coconut Vault auf dem Gerät mit Schlüssel "
+  vault_text2: "„Signieren“."
+  vault_text3: "Scanne den QR-Code unten."
+  vault_text4: "In Coconut Vault auf dem Gerät mit dem Schlüssel"
+  vault_text5: "Oder tippe unten auf dem Multisig-Bildschirm auf „"
+  vault_text6: "“, um den Code zu scannen."
+  seedsigner_text0: "Mit geladenem Seed $mfp:\n"
+  seedsigner_text1: "Scan PSBT"
+  seedsigner_text2: "Wenn der Scan auf dem SeedSigner abgeschlossen ist, tippe unten auf „"
+  seedsigner_text3: "Weiter"
+  seedsigner_text4: "“."
+  seedsigner_text5: "Mit geladenem Seed:\n"
+  jade_text0: "Mit aktiver Wallet $mfp:\n"
+  jade_text1: "Scan QR"
+  jade_text2: "Wenn der Scan auf dem Jade abgeschlossen ist, tippe unten auf „"
+  jade_text3: "Weiter"
+  jade_text4: "“."
+  jade_text5: "Mit aktiver Wallet:\n"
+  coldcard_text0: "Auf dem Startbildschirm der Coldcard:\n"
+  coldcard_text1: "Ready to Sign"
+  coldcard_text2: "Wenn der Scan auf der Coldcard abgeschlossen ist, tippe unten auf „"
+  coldcard_text3: "Weiter"
+  coldcard_text4: "“."
+  keystone_text0: "Auf dem Startbildschirm des Keystone:\n"
+  keystone_text1: "Scan"
+  keystone_text2: "Wenn der Scan auf dem Keystone abgeschlossen ist, tippe unten auf „"
+  keystone_text3: "Weiter"
+  keystone_text4: "“."
+  krux_text0: "Auf dem Startbildschirm von Krux:\n"
+  krux_text1: "Sign"
+  krux_text2: "PSBT"
+  krux_text3: "Load from Camera"
+  krux_text4: "Wenn der Scan auf Krux abgeschlossen ist, tippe unten auf „"
+  krux_text5: "Weiter"
+  krux_text6: "“."
+  select: "Wähle "
+  low_density_qr: "Einfacher QR"
+  high_density_qr: "Komplexer QR"
+  view_bbqr: "BBQR anzeigen"
+  view_ur: "UR anzeigen"
+  add_to_hww:
+    title: "Wallet zu $name hinzufügen"
+    keystone_text0: "Tippe auf dem Startbildschirm auf das "
+    keystone_text1: "Wallet-Symbol "
+    keystone_text2: "oben links"
+    keystone_text3: "Add Multisig Wallet"
+    keystone_text4: "Via Camera"
+    keystone_text5: "Scanne den QR-Code unten, um die Wallet hinzuzufügen"
+    keystone_text6: "Wallet Profile"
+    keystone_text7: ": Wähle die hinzugefügte Wallet "
+    keystone_text8: "$name"
+    keystone_text9: "Set as Current Wallet"
+    keystone_text0_en: "Tippe auf dem Startbildschirm auf das "
+    keystone_text1_en: "Wallet-Symbol "
+    keystone_text2_en: "oben links"
+    keystone_text3_en: "Add Multisig Wallet"
+    keystone_text4_en: "Via Camera"
+    keystone_text5_en: "Scanne den QR-Code unten, um die Wallet hinzuzufügen"
+    keystone_text6_en: "Unter "
+    keystone_text7_en: "Wallet Profile"
+    keystone_text8_en: " wählst du die hinzugefügte Wallet $noInput"
+    keystone_text9_en: "$name"
+    keystone_text10_en: "Set as Current Wallet"
+    krux_text0: "Mit dem als Multisig / Native Segwit geladenen MFP-Seed:\n"
+    krux_text1: "Wallet"
+    krux_text2: "Wallet Descriptor - Yes"
+    krux_text3: "Wähle nach dem Scannen der Daten in Krux "
+    krux_text4: "Yes"
+    krux_text5: "< Back"
+    krux_text0_en: "Mit dem als Multisig / Native Segwit geladenen Seed $mfp:\n"
+    krux_text1_en: "Wallet"
+    krux_text2_en: "Wallet Descriptor - Yes"
+    krux_text3_en: "Scanne den QR-Code unten mit Krux"
+    krux_text4_en: "Yes"
+    krux_text5_en: "< Back"
+    vault_text0: "In Coconut Vault auf einem anderen Gerät:\n"
+    vault_text1: "oben auf dem Startbildschirm „Wallet hinzufügen“"
+    vault_text2: "Multisig-Wallet"
+    vault_text3: "Ich habe Sicherungsdaten für die Wallet"
+    vault_text4: "Scanne den QR-Code unten, um die Wallet hinzuzufügen"
+    vault_text0_en: "In Coconut Vault auf einem anderen Gerät:\n"
+    vault_text1_en: "oben auf dem Startbildschirm „Wallet hinzufügen“"
+    vault_text2_en: "„Multisig-Wallet“"
+    vault_text3_en: "„Ich habe Sicherungsdaten für die Wallet“"
+    vault_text4_en: "Scanne den QR-Code unten, um die Wallet hinzuzufügen"
+
+unit_bottom_sheet:
+  basic_unit: "Standardeinheit"
+  header_text: "1 BTC = 100.000.000 sats"
+
+coconut_qr_scanner:
+  reading_extra_data: "Fast fertig.\nScanne die restlichen Daten weiter"
+  camera_error:
+    title: "Kamerazugriff nicht verfügbar"
+    need_camera_permission: "Erlaube den Kamerazugriff in den Einstellungen."
+
+app_info_screen:
+  powered_by_noncelab: "Entwickelt von NonceLab."
+  category1_ask: "Hast du Fragen?"
+  ask_to_discord: "Im Discord-Kanal nachfragen"
+  ask_to_x: "Über X nachfragen"
+  ask_to_email: "Per E-Mail nachfragen"
+  category2_opensource: "Coconut Vault ist Open Source"
+  mit_license: "MIT-Lizenz"
+  coconut_lib: "coconut_lib"
+  coconut_wallet: "coconut_wallet"
+  coconut_vault: "coconut_vault"
+  github: "GitHub"
+  contribution: "An der Open-Source-Entwicklung teilnehmen"
+  tos_and_policy: "Bedingungen und Richtlinien"
+  terms_of_service: "Nutzungsbedingungen"
+  privacy_policy: "Datenschutzrichtlinie"
+  license: "Open-Source-Lizenz"
+  version_and_date: "CoconutVault Version $version (veröffentlicht am $releasedAt)"
+  inquiry: "Anfrage"
+
+read_file_view_screen:
+  mit_license: "MIT LICENSE"
+  contribution: "An der Open-Source-Entwicklung teilnehmen"
+
+license_screen:
+  text1: "Coconut Vault steht unter der MIT-Lizenz. Das Urheberrecht liegt bei NonceLab Inc. in Südkorea. Den vollständigen Lizenztext findest du unter "
+  text2: ".\n\nIm Folgenden findest du die Urheberrechtshinweise zur enthaltenen Drittsoftware. Bei Fragen schreib an "
+  text3: "."
+
+mnemonic_word_list_screen:
+  search_mnemonic_word: "Englische Buchstaben oder Zahlen"
+  result: "Suchergebnisse für '$text'"
+  such_no_result: "Keine Suchergebnisse"
+
+settings_screen:
+  use_biometric: "Biometrische Authentifizierung verwenden"
+  change_password: "Passwort ändern"
+  set_password: "Passwort festlegen"
+  advanced_user: "Erweiterte Optionen"
+  use_passphrase: "Passphrase verwenden"
+  change_account: "Kontonummer ändern"
+  change_account_description: "Ändert den Wert für account in m/84’/0’/account’"
+  information: "Informationen"
+  toast:
+    no_enrolled_biometrics: "Auf diesem Gerät sind keine biometrischen Daten hinterlegt"
+  dialog:
+    need_biometrics_setting_title: "Biometrische Authentifizierung erlauben"
+    need_biometrics_setting_desc: "Prüfe die Einstellungen für die biometrische Authentifizierung."
+    btn_move_to_setting: "Zu den Einstellungen"
+    use_passphrase_title: "Passphrase verwenden"
+    use_passphrase_description: "Eine Passphrase zu verwenden\nist wie das Erstellen\neiner neuen Wallet.\nBei falscher Verwendung kannst du\ndeine Bitcoin für immer verlieren."
+    use_passphrase_btn: "Verstanden"
+    change_account_title: "Kontonummer ändern"
+    disable_change_account_title: "Änderung der Kontonummer deaktivieren"
+    change_account_description: "Wenn du die Kontonummer änderst,\nwird eine andere Wallet angezeigt.\nWenn du die Nummer vergisst, kann es schwer sein,\ndeine Bitcoin wiederzufinden."
+    disable_change_account_description: "Wenn du die Änderung der Kontonummer deaktivierst,\nwird die aktuell gewählte Nummer\nendgültig gespeichert.\n\nMöchtest du fortfahren?"
+    change_account_btn: "Verstanden"
+    disable_change_account_btn: "Bestätigen"
+
+lite_onboarding_screen:
+  skip: "Überspringen"
+  start: "Starten"
+  image_placeholder: "Bild in Vorbereitung"
+  page_1:
+    label: "LADEN"
+    title: "Lade die Wallet zum Signieren"
+    description: "Lade die Wallet-Daten, um das Signieren vorzubereiten."
+  page_2:
+    label: "SIGNIEREN"
+    title: "Prüfen und signieren"
+    description: "Prüfe die Transaktionsdaten und signiere dann."
+  page_3:
+    label: "LÖSCHEN"
+    title: "Lösche die Daten nach dem Signieren"
+    description: "Du kannst die geladenen Wallet-Daten jederzeit löschen."
+
+welcome_screen:
+  screen_1_title: "Starte in einer sicheren Umgebung"
+  screen_1_description: "Für die sichere Nutzung musst du\nalle drahtlosen Verbindungen ausschalten"
+  screen_1_button: "Umgebung prüfen"
+  screen_2_title: "Sicherheitscheckliste"
+  screen_2_description: "Um Coconut Vault zu starten,\nmusst du alle Verbindungen trennen"
+  screen_2_button: "Weiter"
+  screen_3_title: "Die sichere Umgebung ist bereit"
+  screen_3_description: "Jetzt kannst du\nCoconut Vault starten"
+  screen_3_button: "Starten"
+  setting_guide: "Anleitung anzeigen ⓘ"
+  bluetooth_manual_check: "Ich habe selbst geprüft, dass Bluetooth ausgeschaltet ist"
+  bottom_sheet_title: "Anleitung zur Einrichtung"
+  recommendation: "Wir empfehlen für Coconut Vault ein eigenes Gerät ohne Netzverbindung"
+  airplane_mode_on:
+    title: "Flugmodus einschalten"
+    description_ios: "Von oben rechts nach unten wischen → Kontrollzentrum → Auf das Flugmodus-Symbol tippen"
+    description_android: "Von oben nach unten wischen → Schnelleinstellungen → Flugmodus per Symbol aktivieren\\n※ Netzwerk-, Bluetooth- und Mobilfunkverbindungen werden blockiert"
+  wifi_off:
+    title: "WLAN ausschalten"
+    description_ios: "Kontrollzentrum → Auf das WLAN-Symbol tippen"
+    description_android: "Schnelleinstellungen → Zum Ausschalten auf das WLAN-Symbol tippen"
+  mobile_data_off:
+    title: "Mobilfunknetz (LTE / 5G) ausschalten"
+    description_ios: "Einstellungen → Mobilfunk → Mobile Daten ausschalten\\n"
+    description_android: "Schnelleinstellungen → Zum Ausschalten auf das Mobilfunk-Symbol tippen\\n"
+  bluetooth_off:
+    title: "Bluetooth ausschalten"
+    description_ios: "Einstellungen → Bluetooth → Bluetooth ausschalten"
+    description_android: "Schnelleinstellungen → Zum Ausschalten auf das Bluetooth-Symbol tippen"
+    additional:
+      title: "ⓘ Hinweis zu Bluetooth unter iOS"
+      highlight:
+        - "unterscheidet nicht"
+        - "ausgeschaltetem Bluetooth"
+        - "getrennten Verbindungen"
+      description: "iOS unterscheidet nicht zwischen ausgeschaltetem Bluetooth und getrennten Verbindungen im Kontrollzentrum. Zur sicheren Nutzung empfehlen wir, Bluetooth in den Einstellungen vollständig auszuschalten."
+      control_center_off:
+        title: "Verbindung trennen"
+        description: "Wenn du Bluetooth im Kontrollzentrum ausschaltest, werden neue Verbindungen blockiert. Bestehende Verbindungen können aktiv bleiben."
+      absolutely_off:
+        title: "Bluetooth ausschalten (empfohlen)"
+        description: "Bluetooth ist in den Einstellungen vollständig ausgeschaltet. Alle externen Verbindungen sind blockiert."
+  developer_mode_off: "Entwicklermodus ausschalten"
+  developer_mode_description: "1. Einstellungen → System → Entwickleroptionen\n2. Schalter ausschalten"
+  network: "Netzwerk"
+  bluetooth: "Bluetooth"
+  developer_option: "Entwickleroptionen"
+
+taproot:
+  taproot_inheritance_wallet: "Taproot-Erbschafts-Wallet"
+  parent_wallet: "Übergeordnete Wallet"
+  child_wallet: "Untergeordnete Wallet"
+  common:
+    prepare_key_option1_title: "Mit neuer Mnemonik\nerstellen"
+    prepare_key_option1_desc: "Erstelle eine neue Mnemonik\neigens für die Erbschafts-Wallet"
+    prepare_key_option2_title: "Mit vorhandener Mnemonik\nerstellen"
+    prepare_key_option2_desc: "Erstelle die übergeordnete Taproot-Wallet\nmit einer vorhandenen Mnemonik"
+    create_new_wallet_title: "Wie möchtest du die Wallet erstellen?"
+    existing_mnemonic_title: "Wähle, wie du deine Mnemonik verwenden möchtest"
+    new_option1: "Münze werfen"
+    new_option2: "Würfeln"
+    new_option3: "Automatisch generieren"
+    existing_option1: "Aus diesem\nVault wählen"
+    existing_option1_toast: "Es gibt keine Single-Sig-Wallet zum Importieren"
+    existing_option2: "Mnemonik eingeben"
+    existing_option3: "Seed QR scannen"
+    wallet_type: "Wallet-Typ"
+    taproot_single_sig_wallet: "Taproot-Single-Sig-Wallet"
+    mfp: "MFP"
+    legacy_wallet_title: "Wallet aus Coconut Vault $version oder älter"
+    legacy_wallet_description: "Lade die Wallet so, wie du sie in dieser Version erstellt hast"
+    first_address: "Erste Adresse"
+    first_address_description: "Prüfe, ob sie mit der Adresse übereinstimmt, auf der du früher Zahlungen empfangen hast"
+    requires_wallet_version: "Import in Coconut Wallet ab Version $version möglich"
+    requires_vault_version: "Import in Coconut Vault ab Version $version möglich"
+  sync_qr_screen:
+    title: "An anderen Coconut Vault exportieren"
+    description: "Teile diese Wallet, um sie auf einem anderen Coconut Vault zu nutzen."
+    coconut_vault: " Coconut Vault"
+    guide:
+      coconut: " das Symbol zum Hinzufügen einer Wallet auf dem Startbildschirm"
+      inheritance: "Taproot-Erbschafts-Wallet → Ich habe bereits eine Erbschafts-Wallet"
+      common: "Scanne den QR-Code unten."
+  taproot_creation_option:
+    parent_creation_title: "Ich bin ein Elternteil"
+    parent_creation_description: "Ich richte die Vererbungsbedingungen für meine Wallet ein"
+    child_creation_title: "Ich bin das Kind"
+    child_creation_description: "Ich richte die Wallet ein, die ich ab dem festgelegten Zeitpunkt nutzen kann"
+    prepared_creation_title: "Ich habe bereits eine Erbschafts-Wallet"
+    prepared_creation_description: "Ich importiere eine bereits erstellte Wallet"
+  parent_creation_screen:
+    title: "Übergeordnete Wallet erstellen"
+    child_wallet_title: "Untergeordnete Wallet erstellen"
+    inheritance_wallet_title: "Erbschafts-Wallet erstellen"
+    creation_intro_title_1: "Richte die Vererbungsbedingungen"
+    creation_intro_title_2: "für deine Wallet ein"
+    step_1:
+      title_1: "Wie viele Schlüssel soll die"
+      title_2: "übergeordnete Wallet verwenden?"
+      single_sig_wallet: "Single-Sig-Wallet"
+      wallet_usable_with_single_key: "Du kannst die Wallet im Alltag mit einem einzigen Schlüssel nutzen"
+      single_sig_how_to_prepare_key_title_1: "Wie möchtest du den Schlüssel"
+      single_sig_how_to_prepare_key_title_2: "für die übergeordnete Single-Sig-Wallet einrichten?"
+      single_sig_select_from_vault_title_1: "Wähle eine Mnemonik,"
+      single_sig_select_from_vault_title_2: "die hier in Coconut Vault gespeichert ist"
+      single_sig_select_from_vault_dialog_title: "Mit dieser Mnemonik eine übergeordnete\nTaproot-Wallet erstellen?"
+      single_sig_select_from_vault_dialog_description: "Die bestehende Wallet bleibt erhalten. Mit derselben Mnemonik wird eine neue übergeordnete Taproot-Wallet erstellt."
+      single_sig_select_from_vault_dialog_action: "Weiter"
+      multisig_wallet: "Multisig-Wallet"
+      wallet_usable_after_signed_all: "Zur Nutzung müssen beide übergeordneten Wallets signieren"
+      multisig_start_with_another_vault_title_1: "Beginne mit dem Erstellen der übergeordneten Wallet"
+      multisig_start_with_another_vault_title_2: "auch auf dem anderen Gerät mit Coconut Vault"
+      multisig_start_with_another_vault_description_1: "Die übergeordnete Multisig-Wallet"
+      multisig_start_with_another_vault_description_2: "muss auf beiden Geräten mit Coconut Vault gemeinsam eingerichtet werden"
+      multisig_how_to_prepare_key_title_1: "Wie möchtest du den Schlüssel"
+      multisig_how_to_prepare_key_title_2: "für die übergeordnete Multisig-Wallet einrichten?"
+      multisig_qr_title_1: "Scanne diesen QR-Code auf dem Gerät mit Coconut Vault,"
+      multisig_qr_title_2: "auf dem die andere übergeordnete Wallet liegt"
+      multisig_list_title_1: "Tippe unten auf die übergeordnete Wallet,"
+      multisig_list_title_2: "um eine weitere übergeordnete Wallet zu scannen"
+      multisig_list_description_1: "Tippe auf deine Wallet,"
+      multisig_list_description_2: "um ihren QR-Code anzuzeigen"
+      parent_wallet: "Übergeordnete Wallet $index$masterFingerprintSuffix"
+      device_auth_dialog_title: "Gerät authentifizieren"
+      device_auth_dialog_description: "Authentifiziere dich auf dem Gerät, um auf die im sicheren Bereich gespeicherte Mnemonik zuzugreifen."
+      same_parent_wallet_dialog_title: "Übergeordnete Wallet bereits hinzugefügt"
+      same_parent_wallet_dialog_description: "Das ist dieselbe Wallet wie die übergeordnete Wallet 1. Möchtest du erneut scannen?"
+      multisig_scanner_title_1: "Scanne die übergeordnete Wallet\naus dem anderen Coconut Vault"
+      multisig_internal_key_prepared_title_1: "Die übergeordnete Multisig-Wallet"
+      multisig_internal_key_prepared_title_2: "ist bereit"
+    step_2:
+      return_dialog_title: "Übergeordnete Wallet zurücksetzen"
+      return_dialog_description: "Die soeben erstellte übergeordnete Wallet wird zurückgesetzt. Möchtest du wirklich fortfahren?"
+      creation_script_path_intro_title_1: "Füge die untergeordnete Wallet"
+      creation_script_path_intro_title_2: "für die Erbschaft hinzu"
+      creation_script_path_import: "Importieren"
+      creation_script_path_import_description: "Verbinde die untergeordnete Wallet\naus einem anderen Coconut Vault"
+      creation_script_path_create: "Untergeordnete Wallet erstellen"
+      creation_script_path_create_description: "Du kannst sie hier in Coconut Vault erstellen und später weitergeben"
+      import_scanner_title_1: "Scanne die Daten der untergeordneten Wallet,"
+      import_scanner_title_2: "die auf dem anderen Gerät mit Coconut Vault vorbereitet wurde"
+      imported_script_path_title: "Untergeordnete Wallet importiert"
+      created_script_path_title: "Untergeordnete Wallet erstellt"
+      imported_script_path_description_1: "Diese Wallet erhält die Erbschaft"
+      imported_script_path_description_2: "Im nächsten Schritt legst du fest, ab wann sie genutzt werden kann"
+      create_dialog_title: "Hier in Coconut Vault erstellen?"
+      create_dialog_description: "Du musst die erstellte Mnemonik sicher weitergeben. Wir empfehlen, sie für keinen anderen Zweck zu verwenden."
+      create_script_path_how_to_prepare_title_1: "Wie möchtest du die"
+      create_script_path_how_to_prepare_title_2: "untergeordnete Wallet einrichten?"
+      import_again: "Erneut importieren"
+      same_child_wallet_as_parent_dialog_title: "Identisch mit der übergeordneten Wallet"
+      same_child_wallet_as_parent_dialog_description_scan: "Diese Wallet kann nicht als untergeordnete Wallet dienen. Scanne eine andere Wallet."
+      same_child_wallet_as_parent_dialog_description_select: "Diese Wallet kann nicht als untergeordnete Wallet dienen. Wähle eine andere Wallet."
+      same_child_wallet_as_parent_dialog_description_enter: "Diese Wallet kann nicht als untergeordnete Wallet dienen. Gib eine andere Wallet ein."
+      child_wallet_reset_dialog_title: "Untergeordnete Wallet zurücksetzen"
+      child_wallet_reset_dialog_description: "Die soeben hinzugefügte untergeordnete Wallet wird zurückgesetzt. Möchtest du wirklich fortfahren?"
+    step_3:
+      set_timelock_title_1: "Ab wann soll die"
+      set_timelock_title_2: "untergeordnete Wallet nutzbar sein?"
+      set_timelock_description_1: "Ab dem festgelegten Zeitpunkt kannst du Bitcoin auch"
+      set_timelock_description_2: "mit der untergeordneten Wallet senden"
+    step_4:
+      title_1: "Die Taproot-Erbschafts-Wallet"
+      title_2: "ist bereit"
+      timeline:
+        created_parent_wallet: "Übergeordnete Wallet erstellt"
+        set_child_wallet: "Untergeordnete Wallet eingerichtet"
+        set_child_wallet_timelock: "Nutzungsbeginn der untergeordneten Wallet festgelegt"
+        active_child_wallet: "Die untergeordnete Wallet wird aktiv"
+        time_after: "Nach $date"
+        maybe_later: "Später erledigen"
+        export_wallet_info: "Wallet-Daten exportieren"
+      complete:
+        title_1: "Scanne diesen QR-Code mit Coconut Wallet"
+        title_2: "oder einem anderen Coconut Vault,"
+        title_3: "um deine Wallet-Daten zu sichern"
+    created_parent_wallet: "Übergeordnete Wallet erstellt"
+    set_child_wallet: "Untergeordnete Wallet eingerichtet"
+    set_child_period: "Nutzungsbeginn der untergeordneten Wallet festgelegt"
+    avtive_child_wallet: "Die untergeordnete Wallet wird aktiv"
+    singlesig_wallet_with_mfp: "Single-Sig-Wallet | MFP: $mfp"
+    taproot_wallet_with_mfp: "Taproot-Wallet | MFP: $mfp"
+  child_creation_screen:
+    title: "Untergeordnete Wallet erstellen"
+    step1:
+      title1: "Richte eine Wallet ein, die du"
+      title2: "ab dem festgelegten Zeitpunkt nutzen kannst"
+    step2:
+      title1: "Wie möchtest du die"
+      title2: "untergeordnete Wallet einrichten?"
+      option1_title: "Mit neuer Mnemonik\nerstellen"
+      option1_desc: "Erstelle eine neue Mnemonik\neigens für die Erbschafts-Wallet"
+      option2_title: "Mit vorhandener Mnemonik\nerstellen"
+      option2_desc: "Erstelle die Taproot-Wallet\nmit einer vorhandenen Mnemonik"
+    step3:
+      title_new: "Wie möchtest du die Wallet erstellen?"
+      single_sig_select_from_vault_title_1: "Wähle eine Mnemonik,"
+      single_sig_select_from_vault_title_2: "die hier in Coconut Vault gespeichert ist"
+      single_sig_select_from_vault_dialog_title: "Mit dieser Mnemonik eine untergeordnete\nTaproot-Wallet erstellen?"
+      single_sig_select_from_vault_dialog_description: "Die bestehende Wallet bleibt erhalten. Mit derselben Mnemonik wird eine neue untergeordnete Taproot-Wallet erstellt."
+      single_sig_select_from_vault_dialog_action: "Weiter"
+      new_option1: "Münze werfen"
+      new_option2: "Würfeln"
+      new_option3: "Automatisch generieren"
+      existing_option1: "Aus diesem\nVault wählen"
+      existing_option2: "Mnemonik eingeben"
+      existing_option3: "Seed QR scannen"
+      device_auth_dialog_title: "Gerät authentifizieren"
+      device_auth_dialog_description: "Authentifiziere dich auf dem Gerät, um auf die im sicheren Bereich gespeicherte Mnemonik zuzugreifen."
+    step4:
+      taproot_single_sig_wallet: "Taproot-Single-Sig-Wallet"
+      taproot_multisig_wallet: "Taproot-Multisig-Wallet"
+      title1: "Die untergeordnete Wallet ist bereit"
+      title2: "Exportiere die Wallet-Daten,"
+      title3: "um sie in der übergeordneten Wallet zu verwenden"
+      return_dialog_title: "Zum vorherigen Schritt"
+      return_dialog_description: "Die soeben erstellte untergeordnete Wallet wird zurückgesetzt. Möchtest du wirklich fortfahren?"
+    step5:
+      title1: "Scanne die Erbschafts-Wallet,"
+      title2: "um sie zu importieren"
+    step6:
+      title1: "Die Wallet entspricht der in der Vererbungsbedingung festgelegten Wallet"
+      title2: "Keine Übereinstimmung mit der Erbschafts-Wallet"
+    step7:
+      title1: "Die Taproot-Erbschafts-Wallet"
+      title2: "ist bereit"
+      timeline:
+        created_wallet: "Wallet erstellt"
+        exported_to_parent: "In die übergeordnete Wallet exportiert"
+        imported_inheritance_info: "Daten der Erbschafts-Wallet importiert"
+        active_inheritance_wallet: "Die Vererbungsbedingung wird aktiv"
+        singlesig_description: "Single-Sig-Wallet | MFP: $mfp"
+        taproot_description: "Taproot-Wallet | MFP: $mfp"
+        single_sig_wallet: "Übergeordnete Single-Sig-Wallet"
+        multisig_wallet: "Übergeordnete Multisig-Wallet"
+        time_after: "Nach $date"
+  setup_summary_card:
+    signer_configuration: "Unterzeichnerkonfiguration"
+    inheritance_condition: "Vererbungsbedingung"
+  participant_card:
+    me: "Ich"
+    signer: "Unterzeichner"
+    co_signer: "Mitunterzeichner"
+    beneficiary: "Bedingter Unterzeichner"
+    locktime_after: "Nach ${dateTime}"
+  taproot_import_screen:
+    title: "Erbschafts-Wallet importieren"
+    step1:
+      title1: "Die vorbereiteten Daten der"
+      title2: "Erbschafts-Wallet werden importiert"
+    step2:
+      title1: "Scanne die Erbschafts-Wallet"
+      invalid_wallet_sync_data: "Die Daten der Erbschafts-Wallet sind ungültig"
+    step3:
+      title1: "Erbschafts-Wallet importiert"
+    step4:
+      title1: "Wähle deine Rolle"
+      title2: "in dieser Wallet"
+      description: "Verbinde die Wallet, die zu deiner Rolle passt, um sie zu nutzen"
+      signer: "Unterzeichner"
+      beneficiary: "Erbe"
+    step6:
+      title_match_inheritance_wallet: "Stimmt mit der Erbschafts-Wallet überein"
+      description_signer: "Wähle eine Karte, um einen weiteren Schlüssel für die übergeordnete Wallet hinzuzufügen"
+      description_beneficiary: "Wähle eine Karte, um einen weiteren Schlüssel für die untergeordnete Wallet hinzuzufügen"
+      title_doesnt_match_inheritance_wallet: "Keine Übereinstimmung mit der Erbschafts-Wallet"
+      enter_again: "Erneut eingeben"
+      return_dialog_title: "Zum vorherigen Bildschirm"
+      return_dialog_parent_role: "übergeordneten"
+      return_dialog_child_role: "untergeordneten"
+      return_dialog_description: "Die Daten der $role Wallet werden gelöscht. Möchtest du wirklich zurückgehen?"
+      parent_wallet: "Übergeordnete Wallet"
+    step7:
+      title1: "Die Taproot-Erbschafts-Wallet"
+      title2: "ist bereit"
+    timeline:
+      inheritance_wallet_imported: "Erbschafts-Wallet importiert"
+      set_child_wallet: "Untergeordnete Wallet eingerichtet"
+      set_child_wallet_timelock: "Nutzungsbeginn der untergeordneten Wallet festgelegt"
+      active_child_wallet: "Die untergeordnete Wallet wird aktiv"
+      time_after: "Nach $date"
+      maybe_later: "Später erledigen"
+      export_wallet_info: "Wallet-Daten exportieren"
+      single_parent_wallet_with_name: "$name | Übergeordnete Single-Sig-Wallet"
+      multi_parent_wallet_with_name: "$name | Übergeordnete Multisig-Wallet"
+      signer_wallet_added: "Wallet des Unterzeichners hinzugefügt"
+      taproot_wallet_with_mfp: "Taproot-Wallet | MFP: $mfp"
+      inheritance_wallet_added: "Wallet des Erben hinzugefügt"
+      inheritance_wallet_restored: "Erbschafts-Wallet wiederhergestellt"
+      inheritance_wallet_activation: "Die Vererbungsbedingung wird aktiv"
+      inheritance_wallet_activated: "Die Vererbungsbedingung ist aktiv"
+      active_after: "Nach ${dateTime}"
+
+mnemonic_coin_flip_screen:
+  title: "Mnemonik erstellen"
+  guide: "Wirf die Münze und wähle die Seite, die oben liegt"
+  words_passphrase: " Wörter, Passphrase "
+  use: "aktiviert"
+  do_not: "deaktiviert"
+  enter_passphrase: "Gib deine Passphrase ein"
+  coin_head: "Kopf"
+  coin_tail: "Zahl"
+
+mnemonic_dice_roll_screen:
+  title: "Mnemonik erstellen"
+  guide1: "Würfle und wähle die Augenzahlen\nin der gewürfelten Reihenfolge🎲"
+  guide2: "Es sind genügend Zufallswerte gesammelt.\nDu brauchst nicht weiterzuwürfeln🎲"
+  words_passphrase: " Wörter, Passphrase "
+  use: "aktiviert"
+  do_not: "deaktiviert"
+  enter_passphrase: "Gib deine Passphrase ein"
+
+mnemonic_confirm_screen:
+  title: "Endgültige Überprüfung"
+  description: "Mit diesen Daten wird die Wallet erstellt"
+  passphrase_character_total_count: " (Zeichen insgesamt: $count)"
+  warning:
+    contains_space_character: "⚠︎ Enthält Leerzeichen"
+    long_passphrase: "⚠︎ Lange Passphrase: Scrolle bis zum Ende, um sie vollständig zu prüfen"
+  btn_confirm_completed: "Prüfung abgeschlossen"
+
+mnemonic_generate_screen:
+  title: "Neue Mnemonik"
+  select_word_length: "Wähle die Anzahl der Wörter"
+  twelve: "12 Wörter"
+  twenty_four: "24 Wörter"
+  use_passphrase: "Möchtest du eine Passphrase verwenden?"
+  ensure_backup: "Ich bestätige, dass ich meine Mnemonik gesichert habe"
+  word_passphrase: " Wörter, Passphrase "
+  use: "aktiviert"
+  do_not: "deaktiviert"
+  enter_passphrase: "Gib deine Passphrase ein"
+  passphrase_not_matched: "Die Passphrasen stimmen nicht überein"
+  memorable_passphrase_guide: "Eine Passphrase, an die du dich immer erinnern kannst"
+  passphrase_confirm_guide: "Passphrase bestätigen"
+  backup_guide: "Sichere deine Mnemonik an einem sicheren Ort"
+  backup_complete: "Backup abgeschlossen"
+  warning: "Bewahre die eingegebene Passphrase sicher und vertraulich auf"
+  passphrase_warning: "Enthält Zeichen, die sich auf anderen Hardware-Wallets nicht eingeben lassen: $words"
+  passphrase_warning_space: "Enthält Leerzeichen."
+  passphrase_warning_normalization: "Je nach App wird möglicherweise eine andere Wallet wiederhergestellt."
+  regenerate: "Neu generieren"
+
+passphrase_textfield:
+  title: "Gib deine Passphrase ein"
+  passphrase_hidden: "Passphrase verbergen"
+  passphrase_visible: "Passphrase anzeigen"
+
+entropy_bits_bottom_sheet:
+  iancoleman_guide: "Wähle auf der Website von Ian Coleman "
+  options:
+    dice: "Valid entropy values → Dice [1-6] "
+    binary: "Valid entropy values → Binary [0-1] "
+  select_option: "und prüfe die Werte."
+
+passphrase_wallet_selection:
+  title: "Welche Wallet suchst du?"
+  description: "Diese Passphrase kann je nach App unterschiedlich verarbeitet werden."
+  option_standard: "Wie bei Sparrow und anderen Wallet-Apps (Standard)"
+  option_legacy: "Wallet aus Coconut Vault $version oder älter"
+
+mnemonic_import_screen:
+  title: "Wiederherstellen"
+  enter_mnemonic_phrase: "Gib deine Mnemonik ein"
+  put_spaces_between_words: "Trenne die Wörter durch Leerzeichen"
+  use_passphrase: "Passphrase verwenden"
+  enter_passphrase: "Gib deine Passphrase ein"
+  need_advanced_mode: "⚠︎ Um eine Passphrase zu verwenden, aktiviere in den Einstellungen „Passphrase verwenden“"
+  open_settings: "Einstellungen öffnen"
+  recommended_words: "Wortvorschläge"
+  words_24: "24 Wörter"
+  words_12: "12 Wörter"
+
+mnemonic_view_screen:
+  security_guide: "Sieh dir deine Mnemonik an einem sicheren Ort an"
+  warning_title: "Die Mnemonik ist der Schlüssel zu deiner Wallet"
+  warning_guide: "Wer diese Wörter kennt, kann dir alle deine Bitcoin nehmen. Vergewissere dich, dass weder andere Personen noch Kameras in der Nähe sind."
+  warning_btn: "Verstanden"
+  alert:
+    failed_get_secret:
+      title: "Mnemonik konnte nicht abgerufen werden"
+
+mnemonic_verify_screen:
+  title: "Mnemonik prüfen"
+  select_word: "Wähle das Wort an Position ${index}"
+  not_correct: "Stimmt nicht überein"
+
+select_vault_type_screen:
+  title: "Wallet hinzufügen"
+  single_sig: "Eine Wallet, die eine einzelne Mnemonik speichert"
+  multisig: "Eine Wallet, die eine festgelegte Anzahl von Signaturen erfordert"
+  taproot: "Eine Wallet, mit der du die Bedingungen für den Erbfall vorbereitest"
+  empty_key: "Dieser Coconut Vault hat keine verfügbaren Schlüssel"
+  loading_keys: "In Coconut Vault gespeicherte Schlüssel werden geladen"
+
+vault_creation_options_screen:
+  coin_flip: "Ich möchte sie selbst mit Münzwürfen erstellen"
+  dice_roll: "Ich möchte sie selbst mit Würfelwürfen erstellen"
+  auto_generate: "Die App soll sie für mich erstellen"
+  import_mnemonic: "Ich habe bereits eine Mnemonik"
+  seed_qr: "Ich habe einen gesicherten Seed QR"
+
+seed_qr_import_screen:
+  title: "Seed QR scannen"
+  error_title: "Scanfehler"
+  error_message: "Beim Scannen des Seed QR ist ein Fehler aufgetreten. Versuche es erneut."
+  format_error_title: "Formatfehler"
+  format_error_message: "Das Format des Seed QR ist ungültig. Versuche es erneut."
+  guide: "Scanne deinen Seed QR (21x21 oder 25x25)."
+
+seed_qr_confirmation_screen:
+  title: "Mnemonik bestätigen"
+  check_mnemonic: "Prüfe die Mnemonik"
+  passphrase_toggle: "Passphrase verwenden"
+  passphrase_text_field_placeholder: "Gib deine Passphrase ein"
+
+vault_name_icon_setup_screen:
+  title: "Namen festlegen"
+  saving: "Wird gespeichert…"
+
+assign_signers_screen:
+  create_multisig_wallet_by_quorum: "$requiredSignatureCount/$totalSignatureCount-Wallet erstellen"
+  data_verifying: "Daten werden geprüft…"
+  use_internal_key: "Schlüssel aus diesem Coconut Vault verwenden"
+  select_key_option: "Schlüsseltyp auswählen"
+  import_from_other_vault: "Von einem anderen Coconut Vault importieren"
+  import_from_hww: "Von einer Hardware-Wallet importieren"
+  hardware_wallet_type_selection: "Hardware-Wallet auswählen"
+
+hardware_wallet_type:
+  vault: "Coconut Vault"
+  keystone3pro: "Keystone 3 Pro"
+  keystone: "Keystone"
+  seedsigner: "SeedSigner"
+  jade: "Jade"
+  coldcard: "Coldcard"
+  krux: "Krux"
+
+multisig_creation_options_screen:
+  new_multisig: "Ich möchte eine neue Wallet erstellen"
+  import_bsms: "Ich habe Sicherungsdaten für die Wallet"
+
+multisig_sign_screen:
+  loading_overlay: "Signierdaten werden erstellt"
+  dialog:
+    preparation:
+      title: "$name vorbereiten"
+      description_for_vault: "Zum Signieren auf einem anderen Coconut Vault braucht das Gerät mit dem Schlüssel die BSMS-Daten (Multisig-Wallet). BSMS-QR-Code anzeigen?"
+      description: "Zum Signieren mit $hwwType braucht das Gerät $hwwType, das den Schlüssel speichert, die BSMS-Daten (Multisig-Wallet). BSMS-QR-Code anzeigen?"
+    signature_update:
+      title: "Signatur aktualisieren"
+      description: "Die Signatur wurde aktualisiert."
+    signature_failed:
+      title: "Signaturfehler"
+    signature_update_failed:
+      title: "Signatur konnte nicht aktualisiert werden"
+  creating_qr_code: "QR-Code wird erstellt"
+  select_signer_hardware_wallet: "Gerät wählen"
+  exception:
+    not_segwit: "Nicht unterstütztes Transaktionsformat (noSegwit)."
+    invalid_sign_error: "Die Signaturdaten sind ungültig. Versuche es erneut."
+    needs_more_signature: "Diese Transaktion ist noch nicht vollständig signiert."
+    no_signature: "Keine Signaturdaten vorhanden."
+
+import_confirmation_screen:
+  guide1: "Prüfe, ob $hwwType"
+  guide2: "die von $hwwType importierten Daten"
+  guide3: " übereinstimmen."
+  scan_info: "Gescannte Daten"
+  memo: "Notizen"
+  placeholder: "Füge eine kurze Notiz zum Schlüssel hinzu"
+  other_vault: "einem anderen Coconut Vault"
+
+multisig_wallet_creation: "Multisig-Wallet erstellen"
+
+multisig_quorum_selection_screen:
+  total_key_count: "Schlüssel insgesamt"
+  required_signature_count: "Quorum"
+  quorum_category:
+    loss_tolerant: "Schutz bei Schlüsselverlust"
+    balanced: "Ausgewogen"
+    high_security: "Hohe Sicherheit"
+  quorum_message:
+    loss_tolerant: "Ein einziger Schlüssel genügt, um Geld zu senden.\nDer Verlust von Schlüsseln ist verkraftbar, doch schon ein offengelegter Schlüssel gefährdet das gesamte Guthaben."
+    balanced: "Empfohlene Konfiguration zum Schutz vor Verlust und Diebstahl.\nZum Senden genügen $m Schlüssel."
+    high_security: "Zum Senden brauchst du $m Schlüssel.\nDas schützt vor Diebstahl, erfordert aber mehr Aufwand bei der Verwaltung."
+    highest_security: "Zum Senden brauchst du alle Schlüssel.\nDas bietet den höchsten Schutz vor Diebstahl, ist aber aufwendig zu verwalten."
+
+signer_scanner_bottom_sheet:
+  title: "Signatur aktualisieren"
+  guide: "Neue Signatur auf einem anderen Coconut Vault hinzugefügt? Scanne den QR-Code der neu signierten Transaktion, um die Daten zu aktualisieren."
+
+bsms_scanner_base:
+  paste: "Aus Zwischenablage importieren"
+
+coordinator_bsms_config_scanner_screen:
+  guide1: "Coconut Vault unterstützt BSMS (BIP-129), den Standard zur sicheren Verwaltung von Multisig-Wallets."
+  guide2: "Scanne den BSMS-QR-Code."
+  error_title: "Ungültiges Format"
+  error_message: "Die BSMS-Daten sind ungültig.\nScanne den richtigen QR-Code erneut."
+
+bsms_scanner_screen:
+  import_bsms: "Schlüsseldaten importieren"
+  import_multisig_wallet: "Multisig-Wallet importieren"
+  select: "Wähle"
+  press_button: "Drücke"
+  guide1_1: "Du kannst eine auf einem anderen Coconut Vault erstellte Multisig-Wallet importieren."
+  guide1_2: "Auf dem Startbildschirm des anderen Coconut Vault:"
+  guide1_3: "die Multisig-Wallet"
+  guide1_4: "„An anderen Coconut Vault exportieren“"
+  guide1_5: "Scanne den auf dem Bildschirm angezeigten QR-Code."
+  coconut_vault:
+    guide2_1: "Auf dem Startbildschirm des Coconut Vault mit dem gewünschten Schlüssel:"
+    guide2_2: "die Wallet"
+    guide2_3: "„Als Multisig-Schlüssel verwenden“"
+    guide2_4: " und scanne den angezeigten QR-Code."
+  keystone3pro:
+    guide2_1: "Kompatibel mit Keystone 3 Pro."
+    guide2_2: "Auf dem Startbildschirm des Keystone"
+    guide2_3: "das Wallet-Symbol oben links"
+    guide2_4: "Show/Export xPub"
+    guide2_5: "Multisig Wallet"
+    guide2_6: "die Option Native Segwit"
+    guide2_7: "Scanne den QR-Code für"
+  seedsigner:
+    guide2_1: "Nach dem Hinzufügen des Seeds:"
+    guide2_2: "Export Xpub"
+    guide2_3: "Multisig - Native Segwit"
+    guide2_4: "BlueWallet"
+    guide2_5: "Lies den Hinweis und wähle"
+    guide2_6: "I Understand > Export Xpub"
+  jade:
+    guide2_1: "Auf dem Jade im Zustand"
+    guide2_2: "Active:"
+    guide2_3: "Options"
+    guide2_4: "Wallet"
+    guide2_5: "Export Xpub"
+    guide2_6: "Wallet: Singlesig"
+    guide2_7: "Multisig"
+    guide2_8: "Gehe zurück nach der Auswahl von"
+  cold_card:
+    guide2_1: "Settings"
+    guide2_2: "Multisig Wallets"
+    guide2_3: "Export XPUB"
+    guide2_4: "Enter"
+    guide2_5: "0 und dann Enter"
+    guide2_6: "QR"
+  krux:
+    guide2_1: "Nach dem Hinzufügen der Mnemonik:"
+    guide2_2: "Customize"
+    guide2_3: "Policy Type > Multisig"
+    guide2_4: "< Back"
+    guide2_5: "Load Wallet"
+    guide2_6: "Extended Public Key"
+    guide2_7: "ZPUB - QR Code"
+    guide2_7_regtest: "VPUB - QR Code"
+
+bsms_paste_screen:
+  import_bsms: "Gib die BSMS-Zeichenfolge ein."
+  back_scan: "Zurück zum QR-Scan"
+  error_message: "Gib eine gültige BSMS-Zeichenfolge ein."
+
+address_list_screen:
+  title: " · Adressen"
+  address_index: "Adresse - $index"
+
+export_detail_screen:
+  title: "Exportdetails"
+  info_copied: "Details kopiert"
+
+coordinator_bsms_qr_screen:
+  guide:
+    text1: "Teile diese Wallet, um sie auf einem anderen Coconut Vault zu nutzen."
+    text2: "Diese Wallet verwendet den Standard BIP-129 (BSMS) zur sicheren Verwaltung von Multisig-Wallets."
+    text3: "Alle zum Signieren erforderlichen Schlüssel sind sicher auf diesem Coconut Vault gespeichert."
+    text4: "Der für diese Multisig-Wallet erforderliche Schlüssel **$gen** ist auf einem anderen Coconut Vault gespeichert."
+
+multi_sig_memo_bottom_sheet:
+  imported_wallet_memo: "Notiz zur externen Wallet"
+  placeholder: "Gib eine Notiz ein."
+
+multi_sig_setting_screen:
+  edit_memo: "Notiz bearbeiten"
+  add_memo: "Notiz hinzufügen"
+  export_menu:
+    export_wallet: "Wallet exportieren"
+    share_bsms: "Mit anderem Coconut Vault teilen"
+    share_bsms_description: "Teile diese Wallet, um sie auf einem anderen Coconut Vault zu nutzen."
+    export_watch_only_wallet: "In Watch-only-App exportieren"
+    export_watch_only_wallet_description: "Exportiert in eine App, mit der sich nur Guthaben und Adressen ansehen lassen"
+    export_to_coconut_wallet: "Nach Coconut Wallet exportieren"
+    export_to_coconut_wallet_description: "Du kannst sie zusammen mit einer Watch-only-Wallet verwenden"
+    backup_wallet_data: "Wallet-Daten sichern"
+    backup_wallet_data_description: "Exportiert die BSMS-Sicherungsdaten, die du bei Verlust oder Wechsel des Geräts zur Wiederherstellung der Wallet brauchst"
+    guide:
+      text1: "Mit diesen BSMS-Sicherungsdaten kannst du die Wallet wiederherstellen, wenn du das Gerät verlierst oder wechselst."
+      text2: "Wenn du die Wallet $name zu Coconut Wallet hinzugefügt hast, findest du dieselben Daten in den Wallet-Details unter „Wallet-Sicherungsdaten anzeigen“."
+  tooltip:
+    one: "Diese Multisig-Wallet benötigt $n Signatur\nvon insgesamt $total Schlüsseln."
+    other: "Diese Multisig-Wallet benötigt $n Signaturen\nvon insgesamt $total Schlüsseln."
+  add_key: "Schlüssel hinzufügen"
+  add_key_option: "Optionen zum Hinzufügen eines Schlüssels"
+  input_mnemonic_word: "Mnemonik eingeben"
+  scan_seed_qr: "Seed QR scannen"
+  add_signer:
+    title: "Gerät wählen"
+    coconut_vault: "Coconut Vault"
+    keystone3pro: "Keystone 3 Pro"
+    seed_signer: "SeedSigner"
+    jade: "Jade"
+    cold_card: "Coldcard"
+    krux: "Krux"
+  popup:
+    title: "$name ausgewählt"
+    description: "Die Anleitung zum Signieren mit Multisig richtet sich nach den Einstellungen von $name."
+    button: "Verstanden"
+
+select_export_type_screen:
+  title: "In Watch-only-App exportieren"
+
+signer_bsms_screen:
+  coconut_guide: "Scanne den QR-Code in einem anderen Coconut Vault unter „Multisig-Wallet erstellen“ → „Schlüsseldaten importieren“. Er registriert die öffentlichen BSMS-Daten dieses Schlüssels und enthält weder Mnemonik noch privaten Schlüssel."
+  nunchuk_guide: "Öffne in der unteren Navigationsleiste von Nunchuk Keys → Schlüssel hinzufügen (+) → Generic Airgap → Continue → Scan QR. Scanne dann den QR-Code unten."
+  sparrow_guide: "Erstelle in Sparrow eine Wallet mit Multi Signature · Native Segwit. Scanne diesen QR-Code im Keystore unter xPub / Watch Only Wallet → Scan. Dabei werden der öffentliche Schlüssel und seine Ableitungsdaten registriert. Mnemonik und privater Schlüssel sind nicht enthalten."
+  bluewallet_guide: "Erstelle in BlueWallet eine Multisig-Wallet mit Native Segwit. Scanne diesen QR-Code unter Vault Key → Import → Scan. Er registriert den öffentlichen Schlüssel und dessen Ableitungsdaten und enthält weder Mnemonik noch privaten Schlüssel."
+  guide1_1: "Du erstellst gerade eine Multisig-Wallet auf einem anderen Coconut Vault."
+  guide1_2: "Scanne den QR-Code unten auf dem Importbildschirm des anderen Coconut Vault."
+
+sync_to_wallet_screen:
+  title: "$name exportieren"
+  guide:
+    multisig: "Multisig"
+    coconut: " das Symbol zum Hinzufügen einer Wallet auf dem Startbildschirm"
+    sparrow_singlesig:
+      guide0_1: "Im Menü"
+      guide1_1: "Import Wallet"
+      guide2_1: "Keystone"
+      guide3_1: "Alternativ kannst du auf xPub/Watch Only Wallet klicken. "
+    nunchuk:
+      guide1_1: "Im unteren Menü"
+      guide1_2_singlesig: "Keys"
+      guide1_2_multisig: "Home"
+      guide2_1_siglesig: "Tippe oben rechts auf +"
+      guide2_1_multisig: "Add Wallet"
+      guide3_1_singlesig: "Keystone"
+      guide3_1_multisig: "Recover existing wallet"
+      guide4_1_singlesig: "Continue - Scan Qr"
+      guide4_1_multisig: "Recover using QR code"
+    bluewallet:
+      guide1_1: "Tippe auf dem Startbildschirm von BlueWallet oben rechts auf +"
+      guide2_1: "Import Wallet"
+      guide3_1: "Scan or import a file"
+    common: "Scanne den QR-Code unten."
+
+wallet_info_screen:
+  taproot_older_to_after_backup_update_dialog:
+    title: "Aktualisierung der Sicherungsdaten der Erbschafts-Wallet"
+    step1_title: "1. Wenn du die Sicherungsdaten deiner Erbschafts-Wallet an einem anderen Ort aufbewahrst, ersetze sie durch die neuen Daten."
+    step1_description: "Wähle „Wallet exportieren“ > Prüfe und kopiere unter „Mit anderem Coconut Vault teilen“ die aktualisierten Sicherungsdaten > Bewahre sie an einem sicheren Ort auf"
+    step2_title: "2. Aktualisiere Coconut Wallet auf Version $version oder neuer."
+    step2_description: "Auch die zu Coconut Wallet hinzugefügten Daten der Erbschafts-Wallet müssen aktuell sein. Beim App-Update werden die Änderungen automatisch übernommen."
+    why_title: "F. Warum wurde dies geändert?"
+    why_description: "Die Sicherungsdaten folgen festgelegten Regeln (Miniscript). Der Zeitpunkt, ab dem ein Erbe die Bitcoin verwenden kann, muss mit „after“ angegeben werden, wurde aber fälschlich mit „older“ angegeben.\n\nDas betrifft nur die Darstellung der Sicherungsdaten. Adressen, Guthaben und die festgelegten Vererbungsbedingungen deiner Wallet bleiben unberührt. Du kannst sie wie ursprünglich eingerichtet weiterverwenden und brauchst keine neue Wallet zu erstellen."
+    confirm: "Verstanden"
+
+taproot_vault_detail_screen:
+  signer: "Ich bin Unterzeichner dieser Wallet. Ich kann sie im Alltag nutzen."
+  cosigner: "Ich bin Mitunterzeichner dieser Wallet. Um das Guthaben zu verwenden, muss ich gemeinsam mit den anderen Mitunterzeichnern signieren."
+  heir: "Ich bin Erbe dieser Wallet. Nach dem festgelegten Zeitpunkt kann ich über das Guthaben verfügen."
+
+vault_menu_screen:
+  export_wallet: "Wallet exportieren"
+  view_xpub: "Erweiterten öffentlichen Schlüssel anzeigen"
+  title:
+    view_info: "Informationen zu $name"
+    view_address: "Adressen anzeigen"
+    export_xpub: "Wallet-Daten exportieren"
+    single_sig_sign: "Signieren"
+    multisig_sign: "Multisig signieren"
+    use_as_multisig_signer: "Als Multisig-Schlüssel verwenden"
+    import_bsms: "Multisig-Wallet importieren"
+  description:
+    view_single_sig_info: "Du kannst die gespeicherte Mnemonik und weitere Daten ansehen"
+    view_multisig_info: "Sieh dir die Daten der Multisig-Wallet an"
+    import_bsms: "Füge die Daten einer Multisig-Wallet hinzu, die diesen Schlüssel enthält"
+    view_address: "Sieh dir die Adressen von $name an"
+    export_xpub: "Füge eine Watch-only-Wallet zu Coconut Wallet hinzu"
+    sign: "Scanne die in der Wallet erstellten Daten und signiere sie"
+    use_as_multisig_signer: "Richte mit diesem Schlüssel eine Multisig-Wallet ein"
+
+vault_settings:
+  used_in_multisig: "Wird in einer Multisig-Wallet verwendet"
+  of: " von "
+  nth: "$index"
+  key: "Schlüssel "
+
+verify_passphrase_screen:
+  title: "Passphrase prüfen"
+  description: "Gib die Passphrase ein, an die du dich erinnerst"
+  enter_passphrase: "Passphrase eingeben"
+  start_verification: "Prüfung starten"
+  loading_description: "Die angegebene Passphrase\nwird geprüft"
+  result_title_success: "Die Passphrase ist korrekt"
+  result_description_success: "Mit der eingegebenen Passphrase wurden dieselben Wallet-Daten wiederhergestellt."
+  mfp: "MFP"
+  xpub: "Erweiterter öffentlicher Schlüssel"
+  result_title_failure: "Die Passphrase stimmt nicht überein"
+  result_description_failure: "Mit der eingegebenen Passphrase lässt sich dieselbe Wallet nicht wiederherstellen."
+  saved_mfp: "Gespeicherter MFP"
+  recovered_mfp: "Wiederhergestellter MFP"
+
+passphrase_check_screen:
+  title: "Passphrase eingeben"
+  enter_passphrase: "Gib deine Passphrase ein"
+  passphrase_error: "Prüfe deine Passphrase erneut"
+  alert:
+    failed:
+      title: "Passphrase konnte nicht geprüft werden"
+
+multisig_signer_bsms_export_screen:
+  fail_bsms: "BSMS konnte nicht geladen werden"
+
+taproot_sign_screen:
+  exceptions:
+    mixed_path_psbt_error: "Dieser Taproot-PSBT wird nicht unterstützt.\nPSBT mit gemischten Key-Path- und Script-Path-Signaturen werden nicht unterstützt."
+    update_sign_fail: "Signatur konnte nicht aktualisiert werden"
+    format_exception:
+      invalid_psbt_format: "Ungültiges PSBT-Format."
+      transaction_mismatch: "Die Transaktionsdaten stimmen nicht überein."
+      different_wallet: "Die Transaktion stammt aus einer anderen Wallet."
+      participant_mismatch: "Die Daten der MuSig2-Teilnehmer stimmen nicht überein."
+      no_signature: "Es sind keine Signaturdaten vorhanden. Prüfe, ob das Signieren in der anderen übergeordneten Wallet abgeschlossen ist."
+      no_other_signer_sig: "Die Signatur der anderen übergeordneten Wallet fehlt."
+      nonce_missing: "Meine Nonce-Daten fehlen."
+      nonce_tampered: "Meine Nonce-Daten wurden manipuliert."
+  musig2_sign:
+    appbar_title:
+      sign_with_other_signer: "Mit der anderen übergeordneten Wallet signieren"
+      update_sign: "Signatur aktualisieren"
+    guide:
+      please_bring_key: "Tippe unten auf die Schaltfläche, um die Schlüsseldaten zum Signieren zu laden."
+      please_do_next: "Tippe unten auf die Schaltfläche, um zum nächsten Schritt zu gelangen."
+      scan_with_other_signer: "Scanne den QR-Code unten mit der anderen übergeordneten Wallet und signiere dort. Scanne anschließend hier den erzeugten QR-Code."
+      scan_other_signer_qr: "Scanne den QR-Code, der nach dem Signieren in der anderen übergeordneten Wallet erzeugt wurde."
+      please_sign: "Tippe unten auf die Schaltfläche, um zu signieren."
+      scan_with_first_signer: "Scanne den QR-Code unten mit der übergeordneten Wallet, die den Signiervorgang begonnen hat."
+      first_sign_completed: "Die erste Signatur ist fertig. Scanne den QR-Code unten mit der anderen übergeordneten Wallet und schließe das Signieren ab."
+    button:
+      prepare_sign: "Signieren vorbereiten"
+      ready: "Bereit"
+
+bottom_sheet:
+  view_mit_license: "Vollständige MIT-Lizenz anzeigen"
+  contact_by_email: "Per E-Mail nachfragen"
+  ask_about_license: "[Coconut Vault] Frage zur Lizenz"
+  mnemonic_backup: "Sichere die neu erstellte\nMnemonik."
+  mnemonic_backup_and_confirm_passphrase: "Sichere die neu erstellte Mnemonik\nund prüfe die Passphrase."
+  account_settings:
+    title: "Kontonummer festlegen"
+    description: "Merke dir unbedingt deine Kontonummer"
+    placeholder: "Gib die Kontonummer ein"
+    account_error_message: "Gib einen Wert zwischen 0 und 2.147.483.647 ein."
+  verify_passphrase:
+    title: "Passphrase prüfen"
+    description: "Prüfe deine Passphrase, um die Kontonummer zu ändern"
+    placeholder: "Gib deine Passphrase ein"
+    passphrase_error_message: "Die Passphrase stimmt nicht überein. Gib sie erneut ein."
+  date_picker:
+    select_date: "Datum auswählen"
+    time: "Uhrzeit"
+    placeholder: "Wähle Datum und Uhrzeit"
+
+permission:
+  biometric:
+    ask_to_use: "Möchtest du die App per Biometrie entsperren?"
+    proceed_biometric_auth: "Authentifiziere dich mit deinen biometrischen Daten."
+    required: "Berechtigung zur biometrischen Authentifizierung erforderlich."
+    denied: "Berechtigung zur biometrischen Authentifizierung verweigert."
+    how_to_allow: "Um die App per Biometrie zu entsperren,\nerlaube den Zugriff unter Einstellungen > Coconut Vault."
+    btn_move_to_setting: "Zu den Einstellungen"
+  secure_zone_authentication:
+    title: "Zugriff auf das Sicherheitsmodul"
+    description: "Für den Zugriff auf das Sicherheitsmodul musst du dich authentifizieren."
+  android_security_folder_auth:
+    description: "‼️ Wenn du den Sicheren Ordner verwendest, musst du dich mit PIN, Muster oder Passwort authentifizieren."
+
+alert:
+  delete_vault:
+    title: "Wallet löschen"
+    description: "Ohne ein Backup der Mnemonik kannst du die Bitcoin in dieser Wallet nie wiederherstellen. Möchtest du sie wirklich löschen?"
+  delete_vault_failed:
+    title: "Wallet konnte nicht gelöscht werden"
+    description: "Die Wallet konnte nicht gelöscht werden. Versuche es erneut."
+  forgot_password:
+    title: "Passwort vergessen?"
+    description1: "Wenn du das Passwort zurücksetzt, wird auch Coconut Vault zurückgesetzt. Möchtest du es trotzdem zurücksetzen?"
+  exit_sign:
+    title: "Signieren beenden"
+    description: "Das Signieren endet und du kehrst zum Startbildschirm zurück.\nWirklich beenden?"
+  stop_sign:
+    title: "Signieren abbrechen"
+    description: "Der Signaturverlauf geht verloren.\nSignieren wirklich abbrechen?"
+  reselect:
+    title: "Erneut auswählen"
+    description: "Alle bisher eingegebenen Daten gehen verloren.\nMöchtest du wirklich erneut auswählen?"
+  back:
+    title: "Zum vorherigen Bildschirm"
+    description: "Alle Eingaben gehen verloren.\nWirklich zum vorherigen Bildschirm zurückgehen?"
+  empty_vault:
+    title: "Keine Schlüssel verfügbar"
+    description: "Möchtest du eine neue Single-Sig-Wallet erstellen und verwenden?"
+  quit_creating_mutisig_wallet:
+    title: "Erstellung der Multisig-Wallet abbrechen"
+    description: "Möchtest du die Erstellung der Wallet wirklich abbrechen?"
+  reset_nth_key:
+    title: "Schlüssel $index zurücksetzen"
+    description: "Möchtest du die Daten des ausgewählten Schlüssels löschen?"
+  stop_importing:
+    title: "Import abbrechen"
+    description: "Die gescannten Daten gehen verloren.\nMöchtest du den Import wirklich abbrechen?"
+  duplicate_key:
+    title: "Schlüssel bereits hinzugefügt"
+    description: "Importiere einen anderen Schlüssel, der noch nicht hinzugefügt wurde"
+  same_wallet:
+    title: "Das ist eine deiner Wallets"
+    description: "Dies ist dieselbe Wallet wie „$name“"
+  include_internal_key:
+    title: "Zu viele externe Wallets"
+    description: "Verwende mindestens 1 Schlüssel aus diesem Coconut Vault"
+  wallet_creation_failed:
+    title: "Wallet konnte nicht erstellt werden"
+    description: "Ungültige Daten"
+  stop_generating_mnemonic:
+    title: "Erstellen der Mnemonik abbrechen"
+    description: "Möchtest du das Erstellen der Mnemonik wirklich abbrechen?"
+    reselect: "Erneut auswählen"
+    confirm: "Bestätigen"
+  stop_importing_mnemonic:
+    title: "Wiederherstellung abbrechen"
+    description: "Möchtest du die Wiederherstellung abbrechen?"
+  erase_all_entered_so_far: "Möchtest du wirklich alle bisher\neingegebenen Daten löschen?"
+  erase_all_entered_mnemonic:
+    title: "Alles löschen"
+    description: "Möchtest du alle bisher eingegebenen\nWörter der Mnemonik löschen?"
+  finish_signing:
+    title: "Signieren der Transaktion abschließen"
+    description: "Beim Schließen gehen die Signaturdaten verloren.\nBildschirm wirklich schließen?"
+  secure_module_use_biometrics:
+    title: "Biometrische Authentifizierung"
+    description: "Zum Entsperren der App wird keine biometrische Authentifizierung verwendet. Beim Zugriff auf Daten im Sicherheitsmodul kann sie automatisch angefordert werden."
+  auth_canceled_when_decrypt:
+    title: "Geräteauthentifizierung abgebrochen"
+    description_view_mnemonic: "Du musst dich auf dem Gerät authentifizieren, um Daten aus dem sicheren Bereich abzurufen."
+    description_export: "Der Zugriff auf den sicheren Bereich ist erforderlich, um die Passphrase der zu exportierenden Wallet zu prüfen. So lässt sich verhindern, dass Bitcoin versehentlich an die falsche Wallet gesendet werden."
+    description_passphrase_verify: "Um die eingegebene Passphrase zu prüfen, ist Zugriff auf den sicheren Bereich erforderlich."
+  auth_canceled_when_encrypt:
+    title: "Geräteauthentifizierung abgebrochen"
+    description: "Du musst dich auf dem Gerät authentifizieren, um Wallet-Daten im sicheren Bereich zu speichern."
+  bsms_network_mismatch:
+    title: "Ungültige BSMS-Daten"
+    description_when_mainnet: "Diese BSMS-Daten sind für das Testnet."
+    description_when_testnet: "Diese BSMS-Daten sind für das Mainnet."
+
+toast:
+  clipboard_copied: "In die Zwischenablage kopiert"
+  back_exit: "Drücke zum Beenden noch einmal die Zurück-Taste"
+  scroll_down: "Scrolle nach unten, um alles anzusehen"
+  data_updated: "Die Daten wurden aktualisiert. Synchronisiere sie mit der Wallet, um Verwechslungen zu vermeiden."
+  name_already_used: "Du kannst keinen Namen wählen, der bereits vergeben ist"
+  name_already_used2: "Dieser Name ist bereits vergeben"
+  name_multisig_in_use: "Löschen nicht möglich, da die Wallet in einer Multisig-Wallet verwendet wird"
+  mnemonic_already_added: "Diese Wallet wurde bereits hinzugefügt"
+  mnemonic_copied: "Mnemonik kopiert"
+  multisig_already_added: "Diese Multisig-Wallet wurde bereits hinzugefügt. ($name)"
+  home_vault_min_one: "Auf dem Startbildschirm muss mindestens 1 Wallet sichtbar sein"
+  no_wallet_to_delete: "Keine Wallets zum Löschen"
+
+errors:
+  invalid_qr_title: "Ungültiges Format"
+  invalid_qr: "Ungültiger QR-Code.\nPrüfe ihn erneut."
+  invalid_single_sig_qr_error: "Ungültiger QR-Code. Versuche es erneut."
+  invalid_network_type_error: "Der Netzwerktyp des erweiterten öffentlichen Schlüssels stimmt nicht überein"
+  invalid_multisig_qr_error: "Ungültiger QR-Code.\nScanne in den Details der zu importierenden Multisig-Wallet den QR-Code unter „Wallet-Einstellungen anzeigen“."
+  unsupport_bsms_version_error: "Nicht unterstützte BSMS-Version. Nur BSMS 1.0 wird unterstützt."
+  unsupport_derivation_path_error: "Benutzerdefinierte Ableitungspfade werden nicht unterstützt"
+  duplicate_multisig_registered_error: "Die Multisig-Wallet ist bereits registriert"
+  pin_incorrect_error: "Passwort stimmt nicht überein"
+  duplicate_pin_error: "Passwort bereits in Verwendung"
+  pin_processing_error: "Problem während der Verarbeitung aufgetreten"
+  pin_incorrect_with_remaining_attempts_error: "Verbleibende Versuche: $count"
+  remaining_times_away_from_reset_error: "Versuche bis zum Zurücksetzen: $count"
+  pin_max_attempts_exceeded_error: "Coconut Vault kann nicht mehr verwendet werden"
+  restart_vault: "Coconut Vault neu starten"
+  retry_after: "Du kannst es nach $time erneut versuchen"
+  invalid_word_error: "Prüfe die Schreibweise: $filter"
+  invalid_mnemonic_phrase: "Ungültige Mnemonik"
+  different_wallet: "Das ist eine andere Wallet"
+  data_loading_error: "Beim Laden der Daten ist ein Fehler aufgetreten"
+  data_not_found_error: "Keine Daten vorhanden"
+  cannot_sign_error: "Diese Transaktion kann nicht signiert werden"
+  invalid_sign_error: "Die Signaturdaten sind ungültig. Versuche es erneut."
+  scan_error: "[Scan fehlgeschlagen] $error"
+  sign_error: "[Signieren fehlgeschlagen]: $error"
+  device_info_unavailable_error: "Geräteinformationen konnten nicht geladen werden: $error"
+  camera_permission_error: "Kameraberechtigung fehlt"
+  creation_error: "Erstellen fehlgeschlagen"
+  export_error: "Export fehlgeschlagen"
+  scan_error_title: "Scan fehlgeschlagen"
+  psbt_parsing_error: "PSBT konnte nicht gelesen werden: $error"
+  not_related_multisig_wallet_error: "Diese Multisig-Wallet enthält den Schlüssel der ausgewählten Wallet nicht."
+  vault_not_found_error: "Es ist keine Wallet zum Signieren verfügbar"
+  user_cancelled_auth: "Du hast die Geräteauthentifizierung abgebrochen."
+  unexpected_error_title: "Fehler aufgetreten"
+  sign_failed: "Signaturfehler"
+
+exceptions:
+  seed_invalidated:
+    title: "Wallet nicht verfügbar"
+    description: "Die gespeicherte Wallet lässt sich nicht mehr verwenden. Lösche sie und stelle sie mit deiner gesicherten Mnemonik wieder her."
+  needs_multisig_setup: "Füge zuerst eine Multisig-Wallet hinzu, um mit der Wallet $name zu signieren."
+  taproot_inheritance_needs_legacy_wallet: "Diese Transaktion gehört zu einer Wallet aus Coconut Vault $version oder älter. Ihre Schlüssel entsprechen denen von $name. Aktiviere „Wallet aus Coconut Vault $version oder älter“ und erstelle die Wallet erneut."
+  taproot_inheritance_needs_wallet_update: "Diese Transaktion wurde mit einer Version von Coconut Wallet erstellt, die nicht zu $name passt. Aktualisiere Coconut Wallet auf Version $version oder neuer und erstelle die Transaktion erneut."
+  account_change_failed:
+    title: "Kontowechsel fehlgeschlagen"
+  taproot:
+    invalid_psbt_sign_type:
+      key_path: "Diese Transaktion kann mit der übergeordneten Wallet signiert werden"
+      script_path: "Diese Transaktion kann mit der untergeordneten Wallet signiert werden"
+  transaction:
+    already_has_sign: "Diese Transaktion enthält bereits Signaturdaten."
+    already_signed: "Diese Transaktion ist bereits vollständig signiert."
+    muSig2:
+      already_has_nonce_with_this: "Mit dieser Wallet wurde der Transaktion bereits ein Nonce hinzugefügt."
+  unsupported_psbt_state: "Dieser PSBT-Status wird nicht unterstützt."
+
+tooltip:
+  mfp: "Das ist der eindeutige Kennwert der Wallet.\nEr wird auch Master-Fingerprint (MFP) genannt."
+
+language:
+  thai: "ไทย"
+  korean: "한국어"
+  english: "English"
+  japanese: "日本語"
+  chinese: "中文"
+  spanish: "Español"
+  french: "Français"
+  german: "Deutsch"
+  italian: "Italiano"
+  portuguese: "Português"
+  russian: "Русский"
+  indonesian: "Bahasa Indonesia"
+
+general:
+  title: "Allgemein"
+  language: "Sprache"
+  number_format: "Zahlenformat"

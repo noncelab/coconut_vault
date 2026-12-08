@@ -27,14 +27,18 @@ class _TutorialScreenState extends State<TutorialScreen> {
   late String subtitleText;
   late String contentText;
 
+  String get _tutorialUrl =>
+      LocaleSettings.currentLocale == AppLocale.ko ? COCONUT_TUTORIAL_URL_KO : COCONUT_TUTORIAL_URL_EN;
+
   @override
   void initState() {
     super.initState();
+    final address = _tutorialUrl.replaceAll(RegExp(r'^https://|/$'), '');
+    final content = t.tutorial_screen.content(address: address);
     titleText =
         (widget.screenStatus == TutorialScreenStatus.entrance) ? t.tutorial_screen.title1 : t.tutorial_screen.title2;
-    subtitleText =
-        (widget.screenStatus == TutorialScreenStatus.entrance) ? t.tutorial_screen.content : t.tutorial_screen.subtitle;
-    contentText = (widget.screenStatus == TutorialScreenStatus.entrance) ? '' : t.tutorial_screen.content;
+    subtitleText = (widget.screenStatus == TutorialScreenStatus.entrance) ? content : t.tutorial_screen.subtitle;
+    contentText = (widget.screenStatus == TutorialScreenStatus.entrance) ? '' : content;
   }
 
   @override
@@ -88,7 +92,7 @@ class _TutorialScreenState extends State<TutorialScreen> {
                         builder: (context, networkOn, _) {
                           return FixedBottomButton(
                             isActive: networkOn,
-                            onButtonClicked: () => launchURL(COCONUT_TUTORIAL_URL, defaultMode: false),
+                            onButtonClicked: () => launchURL(_tutorialUrl, defaultMode: false),
                             text: t.view_tutorial,
                             subWidget: CoconutButton(
                               onPressed: () {

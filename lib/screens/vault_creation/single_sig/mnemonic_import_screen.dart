@@ -706,6 +706,7 @@ class _MnemonicImportScreenState extends State<MnemonicImportScreen> {
         context: context,
         builder:
             (context) => CoconutPopup(
+              rightButtonText: t.OK,
               languageCode: context.read<VisibilityProvider>().appLanguage.code,
               title: t.errors.creation_error,
               description: e.toString(),
@@ -1287,10 +1288,12 @@ class _MnemonicImportScreenState extends State<MnemonicImportScreen> {
   }
 
   Widget _buildPassphraseToggleRow() {
+    final label = Text(t.mnemonic_import_screen.use_passphrase, style: CoconutTypography.body2_14_Bold);
+    final wrapLabel = const {AppLocale.es, AppLocale.de, AppLocale.id}.contains(LocaleSettings.currentLocale);
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(t.mnemonic_import_screen.use_passphrase, style: CoconutTypography.body2_14_Bold),
-        const Spacer(),
+        if (wrapLabel) Flexible(child: label) else label,
         CupertinoSwitch(
           value: _usePassphrase,
           activeTrackColor: CoconutColors.gray800,
