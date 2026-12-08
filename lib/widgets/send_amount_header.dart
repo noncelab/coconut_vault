@@ -12,6 +12,12 @@ class SendAmountHeader extends StatelessWidget {
   final TextAlign textAlign;
   final String totalCostAmountText;
 
+  /// Shown above the amount when set.
+  final String? title;
+
+  /// 총 소요 금액 줄, 페이조인은 수수료를 알 수 없어 숨긴다
+  final bool showsTotalCost;
+
   const SendAmountHeader({
     super.key,
     required this.amountText,
@@ -22,14 +28,25 @@ class SendAmountHeader extends StatelessWidget {
     this.fiatTextStyle,
     this.topMargin = 40,
     this.textAlign = TextAlign.center,
+    this.title,
+    this.showsTotalCost = true,
   });
 
   @override
   Widget build(BuildContext context) {
     final content = Column(
       children: [
+        if (title != null)
+          Padding(
+            padding: EdgeInsets.only(top: topMargin),
+            child: Text(
+              title!,
+              style: CoconutTypography.body2_14_Bold.setColor(CoconutColors.gray800),
+              textScaler: const TextScaler.linear(1.0),
+            ),
+          ),
         Container(
-          margin: EdgeInsets.only(top: topMargin),
+          margin: EdgeInsets.only(top: title != null ? 8 : topMargin),
           child: Center(
             child: Text.rich(
               TextSpan(
@@ -42,12 +59,14 @@ class SendAmountHeader extends StatelessWidget {
             ),
           ),
         ),
-        CoconutLayout.spacing_800h,
-        Text(
-          '${t.psbt_confirmation_screen.total_cost.total(n: '$totalCostAmountText $unitText')}${t.psbt_confirmation_screen.total_cost.sentence}',
-          style: CoconutTypography.body3_12_Number.setColor(CoconutColors.gray800),
-          textScaler: const TextScaler.linear(1.0),
-        ),
+        if (showsTotalCost) ...[
+          CoconutLayout.spacing_800h,
+          Text(
+            '${t.psbt_confirmation_screen.total_cost.total(n: '$totalCostAmountText $unitText')}${t.psbt_confirmation_screen.total_cost.sentence}',
+            style: CoconutTypography.body3_12_Number.setColor(CoconutColors.gray800),
+            textScaler: const TextScaler.linear(1.0),
+          ),
+        ],
       ],
     );
 
