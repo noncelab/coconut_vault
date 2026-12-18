@@ -309,6 +309,15 @@ psbt_confirmation_screen:
   output_detail_title: "ดูรายละเอียดเอาต์พุต"
   flow_input_title: "อินพุต $index"
   flow_output_title: "เอาต์พุต $index"
+  payjoin:
+    received: "จำนวนที่จะรับ"
+    sent: "จำนวนที่จะส่ง"
+    notice_title: "ธุรกรรม Payjoin"
+    notice_receive: "ผู้ส่งลงนามในอินพุตของตัวเองแล้ว Vault จะลงนามเฉพาะอินพุตของกระเป๋านี้ ซึ่งจะได้รับเงินตามจำนวนด้านบน Vault ตรวจสอบมูลค่าอินพุตของผู้ส่งไม่ได้ จึงไม่แสดงจำนวนค่าธรรมเนียม"
+    notice_send: "ผู้รับลงนามในอินพุตของตัวเองแล้ว Vault จะลงนามเฉพาะอินพุตของกระเป๋านี้ ยอดที่กระเป๋านี้จะส่งคือจำนวนด้านบน ซึ่งรวมค่าธรรมเนียมแล้ว Vault ตรวจสอบมูลค่าอินพุตของผู้รับไม่ได้ จึงไม่แสดงจำนวนค่าธรรมเนียม"
+    party_receiver: "ผู้รับ"
+    party_sender: "ผู้ส่ง"
+    foreign_inputs_title: "อินพุตของ$party"
 psbt_scanner_screen:
   guide: "กรุณาสแกนข้อมูลการส่งที่สร้างใน Wallet หรือข้อมูลที่อยู่ระหว่างลงนามหลายลายเซ็นใน Vault ภายนอก"
   guide_import_psbt_0: "กรุณาสแกนรหัส QR ที่สร้างใน Vault ภายนอกโดยใช้ "
@@ -1398,6 +1407,7 @@ errors:
   data_loading_error: "เกิดข้อผิดพลาดขณะโหลดข้อมูล"
   data_not_found_error: "ไม่มีข้อมูล"
   cannot_sign_error: "ลงนามธุรกรรมนี้ไม่ได้"
+  payjoin_single_sig_only: "ตอนนี้ลงนามธุรกรรม Payjoin ได้เฉพาะในกระเป๋าลายเซ็นเดียว"
   invalid_sign_error: "ข้อมูลลายเซ็นไม่ถูกต้อง กรุณาลองอีกครั้ง"
   scan_error: "[สแกนไม่สำเร็จ] $error"
   sign_error: "[ลงนามไม่สำเร็จ]: $error"

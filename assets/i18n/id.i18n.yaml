@@ -293,6 +293,15 @@ psbt_confirmation_screen:
   output_detail_title: "Lihat detail output"
   flow_input_title: "Input $index"
   flow_output_title: "Output $index"
+  payjoin:
+    received: "Jumlah yang diterima"
+    sent: "Jumlah yang dikirim"
+    notice_title: "Transaksi Payjoin"
+    notice_receive: "Input pengirim sudah ditandatangani. Vault hanya menandatangani input milik dompet ini untuk menerima jumlah di atas. Besarnya biaya tidak ditampilkan karena Vault tidak dapat memeriksa nilai input pengirim."
+    notice_send: "Input penerima sudah ditandatangani. Vault hanya menandatangani input milik dompet ini untuk mengirim jumlah di atas, yang sudah termasuk biaya. Besarnya biaya tidak ditampilkan karena Vault tidak dapat memeriksa nilai input penerima."
+    party_receiver: "penerima"
+    party_sender: "pengirim"
+    foreign_inputs_title: "Input $party"
 
 psbt_scanner_screen:
   guide: "Pindai detail pengiriman yang dibuat di Wallet atau data transaksi yang sedang ditandatangani bersama di Vault lain."
@@ -1405,6 +1414,7 @@ errors:
   data_loading_error: "Terjadi kesalahan saat memuat data"
   data_not_found_error: "Tidak ada data"
   cannot_sign_error: "Transaksi ini tidak dapat ditandatangani"
+  payjoin_single_sig_only: "Saat ini, hanya dompet tanda tangan tunggal yang dapat menandatangani transaksi Payjoin."
   invalid_sign_error: "Informasi tanda tangan tidak valid. Coba lagi."
   scan_error: "[Gagal memindai] $error"
   sign_error: "[Gagal menandatangani]: $error"
