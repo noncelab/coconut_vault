@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:coconut_vault/packages/bc-ur-dart/lib/ur_decoder.dart';
+import 'package:ur/ur_decoder.dart';
 import 'package:coconut_vault/utils/bb_qr/bb_qr_decoder.dart';
 import 'package:coconut_vault/utils/logger.dart';
 import 'package:coconut_vault/utils/ur_bytes_converter.dart';

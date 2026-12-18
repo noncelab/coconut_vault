@@ -5,7 +5,7 @@ import 'package:coconut_vault/services/blockchain_commons/ur_type.dart';
 import 'package:coconut_vault/widgets/animated_qr/view_data_handler/bc_ur_qr_view_handler.dart';
 import 'package:coconut_vault/widgets/animated_qr/view_data_handler/i_qr_view_data_handler.dart';
 
-import 'package:coconut_vault/packages/bc-ur-dart/lib/cbor_lite.dart';
+import 'package:ur/cbor_lite.dart';
 import 'package:coconut_lib/coconut_lib.dart';
 import 'package:coconut_vault/model/common/vault_list_item_base.dart';
 import 'package:coconut_vault/model/single_sig/single_sig_vault_list_item.dart';
