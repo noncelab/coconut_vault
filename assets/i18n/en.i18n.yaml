@@ -1184,8 +1184,8 @@ vault_menu_screen:
     view_info: "$name Details"
     view_address: "View Addresses"
     export_xpub: "Export Wallet Data"
-    single_sig_sign: "Sign Tx"
-    multisig_sign: "Sign Multisig Tx"
+    single_sig_sign: "Sign"
+    multisig_sign: "Sign Multisig"
     use_as_multisig_signer: "Use as Multisig Key"
     import_bsms: "Import Multisig Wallet"
   description:
