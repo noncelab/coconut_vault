@@ -504,7 +504,10 @@ class _FlowNodeTile extends StatelessWidget {
               node.title,
               style: isEllipsis ? CoconutTypography.body1_16.copyWith(color: CoconutColors.gray400) : titleStyle,
             ),
-            if (!isEllipsis && !node.isForeign && node.amount != null) ...[const SizedBox(height: 4), Text(amountText, style: amountStyle)],
+            if (!isEllipsis && !node.isForeign && node.amount != null) ...[
+              const SizedBox(height: 4),
+              Text(amountText, style: amountStyle),
+            ],
           ],
         ),
       ),
