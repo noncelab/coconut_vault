@@ -46,6 +46,7 @@ class SingleButton extends StatelessWidget {
   final double animationEndValue;
   final bool isDescriptionUnderTitle;
   final bool showNotificationDot;
+  final bool verticalSubtitleWhenNarrow;
 
   const SingleButton({
     super.key,
@@ -62,7 +63,8 @@ class SingleButton extends StatelessWidget {
     this.titleStyle,
     this.isDescriptionUnderTitle = false,
     this.showNotificationDot = false,
-  });
+    this.verticalSubtitleWhenNarrow = false,
+  }) : assert(!verticalSubtitleWhenNarrow || (leftElement == null && rightElement == null));
 
   @override
   Widget build(BuildContext context) {
@@ -92,6 +94,57 @@ class SingleButton extends StatelessWidget {
   }
 
   Widget _buildButtonContent(BuildContext context) {
+    if (!verticalSubtitleWhenNarrow || subtitle == null) return _buildRow(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // The existing row divides its text space equally between title and subtitle.
+        final arrowWidth = IconTheme.of(context).size ?? Sizes.size24;
+        final textWidth = (constraints.maxWidth - arrowWidth - Sizes.size16) / 2;
+        final stackSubtitle =
+            _textWidth(context, title, _titleStyle) > textWidth ||
+            _textWidth(context, subtitle!, _subtitleStyle) > textWidth;
+        return _buildRow(context, stackSubtitle: stackSubtitle);
+      },
+    );
+  }
+
+  TextStyle get _titleStyle => titleStyle ?? CoconutTypography.body2_14_Bold.setColor(CoconutColors.black);
+
+  TextStyle get _subtitleStyle =>
+      subtitleStyle ?? CoconutTypography.body3_12_Number.copyWith(color: CoconutColors.gray600, height: 1.2);
+
+  double _textWidth(BuildContext context, String text, TextStyle style) {
+    var effectiveStyle = DefaultTextStyle.of(context).style.merge(style);
+    if (MediaQuery.boldTextOf(context)) effectiveStyle = effectiveStyle.copyWith(fontWeight: FontWeight.bold);
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: effectiveStyle),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
+  }
+
+  Widget _buildRow(BuildContext context, {bool stackSubtitle = false}) {
+    final titleContent = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Text(title, style: _titleStyle),
+        if (showNotificationDot)
+          Positioned(
+            top: -1,
+            right: -8,
+            child: Container(
+              width: 6,
+              height: 6,
+              decoration: const BoxDecoration(color: CoconutColors.hotPink, shape: BoxShape.circle),
+            ),
+          ),
+      ],
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -104,46 +157,26 @@ class SingleButton extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Text(title, style: titleStyle ?? CoconutTypography.body2_14_Bold.setColor(CoconutColors.black)),
-                        if (showNotificationDot)
-                          Positioned(
-                            top: -1,
-                            right: -8,
-                            child: Container(
-                              width: 6,
-                              height: 6,
-                              decoration: const BoxDecoration(color: CoconutColors.hotPink, shape: BoxShape.circle),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
+                  if (stackSubtitle)
+                    titleContent
+                  else
+                    FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: titleContent),
                   if (isDescriptionUnderTitle && description != null)
                     MediaQuery(
                       data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.0)),
                       child: Text(description!, style: CoconutTypography.caption_10.setColor(CoconutColors.gray600)),
                     ),
+                  if (stackSubtitle) Text(subtitle!, style: _subtitleStyle),
                 ],
               ),
             ),
-            if (subtitle != null) ...[
+            if (subtitle != null && !stackSubtitle) ...[
               CoconutLayout.spacing_400w,
               Expanded(
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
-                  child: Text(
-                    subtitle!,
-                    style:
-                        subtitleStyle ??
-                        CoconutTypography.body3_12_Number.copyWith(color: CoconutColors.gray600, height: 1.2),
-                  ),
+                  child: Text(subtitle!, style: _subtitleStyle),
                 ),
               ),
             ],

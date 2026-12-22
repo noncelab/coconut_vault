@@ -12,8 +12,9 @@ class ChecklistItem {
 class ChecklistTile extends StatefulWidget {
   final ChecklistItem item;
   final ValueChanged<bool?> onChanged;
+  final double bottomPadding;
 
-  const ChecklistTile({super.key, required this.item, required this.onChanged});
+  const ChecklistTile({super.key, required this.item, required this.onChanged, this.bottomPadding = 20});
 
   @override
   State<ChecklistTile> createState() => _ChecklistTileState();
@@ -39,7 +40,7 @@ class _ChecklistTileState extends State<ChecklistTile> {
         });
       },
       child: Container(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+        padding: EdgeInsets.fromLTRB(16, 0, 16, widget.bottomPadding),
         color: Colors.transparent, // 터치 이벤트를 감지할 수 있도록 배경색을 설정
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

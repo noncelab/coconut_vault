@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:coconut_design_system/coconut_design_system.dart';
 import 'package:coconut_vault/localization/strings.g.dart';
 import 'package:coconut_vault/widgets/button/shrink_animation_button.dart';
@@ -10,6 +12,14 @@ enum TaprootParticipantRole { parent, child }
 
 /// 지갑 카드 내에 서명자 구성, 상속 조건에 사용되는 카드
 class TaprootParticipantCard extends StatelessWidget {
+  static const _iconSize = 16.0;
+  static const _iconInset = 5.0;
+  static const _iconBorder = 1.0;
+  static const _leadingWidth = _iconSize + 2 * (_iconInset + _iconBorder) + Sizes.size8;
+  static const _badgePadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
+  static const _badgeBorder = 0.5;
+  static const _fingerprintGap = 4.0;
+
   final TaprootParticipantRole role;
   final bool isMine;
   final bool isValid;
@@ -85,6 +95,12 @@ class TaprootParticipantCard extends StatelessWidget {
 
   Widget _buildCardContainer() {
     final style = _style;
+    final lockIcon = _lockStatusIcon;
+    final dateTime = _formattedDateTime;
+    final roleLabel = showRoleWidget ? _roleText : null;
+    final metadataStyle = CoconutTypography.caption_10.setColor(CoconutColors.gray600);
+    final badgeStyle = CoconutTypography.caption_10.setColor(style.roleTextColor);
+    final path = ' · $derivationPath';
 
     return Container(
       decoration: BoxDecoration(
@@ -93,54 +109,110 @@ class TaprootParticipantCard extends StatelessWidget {
         border: Border.all(color: style.border, width: 1),
       ),
       padding: const EdgeInsets.only(top: 18, bottom: 18, left: 16, right: 20),
-      child: Row(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: CoconutColors.gray200, width: 1),
-              borderRadius: BorderRadius.circular(8),
-              color: CoconutColors.white,
-            ),
-            padding: const EdgeInsets.all(5),
-            child: SvgPicture.asset(style.iconAssetPath, width: 16, height: 16),
-          ),
-          CoconutLayout.spacing_200w,
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final badge = roleLabel == null ? null : _roleLabel(style, roleLabel, badgeStyle);
+          final badgeBelow =
+              roleLabel != null &&
+              constraints.maxWidth - _leadingWidth <
+                  _textWidth(context, roleLabel, badgeStyle) +
+                      _badgePadding.horizontal +
+                      2 * _badgeBorder +
+                      _minimumDetailsWidth(context, path, metadataStyle, dateTime, lockIcon != null);
+          final title =
+              dateTime == null
+                  ? Text(
+                    walletName ?? '',
+                    style: CoconutTypography.body3_12_Bold,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  )
+                  : Text(
+                    t.taproot.participant_card.locktime_after(
+                      dateTime: useNewline || badgeBelow ? dateTime.replaceFirst(' ', '\n') : dateTime,
+                    ),
+                    style: CoconutTypography.body3_12,
+                  );
+
+          final row = Row(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: CoconutColors.gray200, width: _iconBorder),
+                  borderRadius: BorderRadius.circular(8),
+                  color: CoconutColors.white,
+                ),
+                padding: const EdgeInsets.all(_iconInset),
+                child: SvgPicture.asset(style.iconAssetPath, width: _iconSize, height: _iconSize),
+              ),
+              CoconutLayout.spacing_200w,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (locktime != null) ...[
-                      Flexible(child: Text(_formattedLocktime, style: CoconutTypography.body3_12)),
-                    ] else ...[
-                      Flexible(
-                        child: Text(
-                          walletName ?? '',
-                          style: CoconutTypography.body3_12_Bold,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ],
-                    if (_lockStatusIcon != null) ...[CoconutLayout.spacing_200w, _lockStatusIcon!],
+                    Row(
+                      children: [
+                        Flexible(child: title),
+                        if (lockIcon != null) ...[CoconutLayout.spacing_200w, lockIcon],
+                      ],
+                    ),
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        MfpText(mfp: mfp, style: metadataStyle, gap: _fingerprintGap),
+                        Text(path, style: metadataStyle),
+                      ],
+                    ),
                   ],
                 ),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    MfpText(mfp: mfp, style: CoconutTypography.caption_10.setColor(CoconutColors.gray600)),
-                    Text(' · $derivationPath', style: CoconutTypography.caption_10.setColor(CoconutColors.gray600)),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          if (showRoleWidget) _roleLabel(style),
-        ],
+              ),
+              if (!badgeBelow && badge != null) badge,
+            ],
+          );
+          if (!badgeBelow) return row;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [row, CoconutLayout.spacing_200h, badge!],
+          );
+        },
       ),
     );
+  }
+
+  // A badge can stay beside the row as long as each detail fits at its natural size.
+  double _minimumDetailsWidth(
+    BuildContext context,
+    String path,
+    TextStyle metadataStyle,
+    String? dateTime,
+    bool hasLockIcon,
+  ) {
+    final metadataWidth = math.max(
+      _textWidth(context, path, metadataStyle),
+      _textWidth(context, mfp, metadataStyle) + _fingerprintGap,
+    );
+    if (dateTime == null) return metadataWidth;
+
+    final dateWidth = dateTime
+        .split(' ')
+        .map((part) => _textWidth(context, part, CoconutTypography.body3_12))
+        .reduce(math.max);
+    return math.max(metadataWidth, dateWidth + (hasLockIcon ? _iconSize + Sizes.size8 : 0));
+  }
+
+  double _textWidth(BuildContext context, String text, TextStyle style) {
+    var effectiveStyle = DefaultTextStyle.of(context).style.merge(style);
+    if (MediaQuery.boldTextOf(context)) effectiveStyle = effectiveStyle.copyWith(fontWeight: FontWeight.bold);
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: effectiveStyle),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+      maxLines: 1,
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
   }
 
   _TaprootParticipantCardStyle get _style {
@@ -215,19 +287,15 @@ class TaprootParticipantCard extends StatelessWidget {
     return DateTime.now().isAfter(locktimeDate);
   }
 
-  Widget _roleLabel(_TaprootParticipantCardStyle style) {
-    final text = _roleText;
-
-    return Container(
-      decoration: BoxDecoration(
-        color: style.roleBackgroundColor,
-        border: Border.all(color: style.border, width: 0.5),
-        borderRadius: BorderRadius.circular(4),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      child: Text(text, style: CoconutTypography.caption_10.setColor(style.roleTextColor)),
-    );
-  }
+  Widget _roleLabel(_TaprootParticipantCardStyle style, String label, TextStyle textStyle) => Container(
+    decoration: BoxDecoration(
+      color: style.roleBackgroundColor,
+      border: Border.all(color: style.border, width: _badgeBorder),
+      borderRadius: BorderRadius.circular(4),
+    ),
+    padding: _badgePadding,
+    child: Text(label, style: textStyle),
+  );
 
   String get _roleText {
     if (isMine) {
@@ -239,17 +307,12 @@ class TaprootParticipantCard extends StatelessWidget {
     return hasSingleParent ? t.taproot.participant_card.signer : t.taproot.participant_card.co_signer;
   }
 
-  String get _formattedLocktime {
+  String? get _formattedDateTime {
     final locktime = this.locktime;
-    if (locktime == null) {
-      return '';
-    }
+    if (locktime == null) return null;
 
     final dateTime = DateTime.fromMillisecondsSinceEpoch(_toMilliseconds(locktime));
-    final pattern = useNewline ? 'yyyy.MM.dd\nHH:mm' : 'yyyy.MM.dd HH:mm';
-    final formattedDateTime = DateFormat(pattern).format(dateTime);
-
-    return t.taproot.participant_card.locktime_after(dateTime: formattedDateTime);
+    return DateFormat('yyyy.MM.dd HH:mm').format(dateTime);
   }
 
   int _toMilliseconds(int locktime) {

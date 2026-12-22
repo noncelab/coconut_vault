@@ -1,34 +1,16 @@
 # Store locale mapping
 
-## iOS App Store
+Use these seven localizations for every flavor (`mainnet`, `regtest`, and `liteMainnet`). They match the languages the app itself supports.
 
-Use these localizations for iOS:
-
-| Language | Source key | App Store locale |
-|---|---|---|
-| Korean | `ko` | `ko` |
-| English (US) | `en` | `en-US` |
-| Japanese | `ja` | `ja` |
-
-## Android Play Store
-
-Use these localizations for Android:
-
-| Language | Source key | Play Store locale |
-|---|---|---|
-| Korean | `ko` | `ko-KR` |
-| English (US) | `en` | `en-US` |
-| Japanese | `ja` | `ja-JP` |
-
-## Per-flavor locales
-
-Coconut Vault Lite has no Japanese store listing on the App Store or Play Store, so `liteMainnet` ships only Korean and English. `mainnet` and `regtest` ship all three locales.
-
-| Flavor | iOS locales | Android locales |
-|---|---|---|
-| `mainnet` | `ko`, `en-US`, `ja` | `ko-KR`, `en-US`, `ja-JP` |
-| `regtest` | `ko`, `en-US`, `ja` | `ko-KR`, `en-US`, `ja-JP` |
-| `liteMainnet` | `ko`, `en-US` | `ko-KR`, `en-US` |
+| Language | Source key | App Store locale | Play Store locale |
+|---|---|---|---|
+| Korean | `ko` | `ko` | `ko-KR` |
+| English (US) | `en` | `en-US` | `en-US` |
+| Japanese | `ja` | `ja` | `ja-JP` |
+| Thai | `th` | `th` | `th` |
+| Spanish (Spain) | `es` | `es-ES` | `es-ES` |
+| German | `de` | `de-DE` | `de-DE` |
+| Indonesian | `id` | `id` | `id` |
 
 ## Output patterns
 

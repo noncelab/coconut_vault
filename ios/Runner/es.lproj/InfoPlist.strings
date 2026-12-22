@@ -1,0 +1,7 @@
+/* The final Run Script writes the flavor-specific strings. */
+CFBundleDisplayName = "Coconut Vault";
+NSBluetoothAlwaysUsageDescription = "Por seguridad, la aplicación comprueba si Bluetooth está activado. Si lo está, restringe el acceso a sus funciones para evitar que se filtre información sensible a través de conexiones con dispositivos no autorizados.";
+NSBluetoothPeripheralUsageDescription = "Por seguridad, la aplicación comprueba si Bluetooth está activado. Si lo está, restringe el acceso a sus funciones para evitar que se filtre información sensible a través de conexiones con dispositivos no autorizados.";
+NSCameraUsageDescription = "Se necesita la cámara para escanear códigos QR.";
+NSFaceIDUsageDescription = "La aplicación usa Face ID para desbloquearse y acceder a las funciones protegidas.";
+NSLocalNetworkUsageDescription = "La depuración requiere acceso a la red local para conectarse al servicio de la máquina virtual de Dart.";

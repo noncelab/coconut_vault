@@ -2,7 +2,7 @@ import 'package:coconut_vault/screens/home/select_sync_option_bottom_sheet.dart'
 import 'package:coconut_vault/screens/wallet_info/export_options_screen.dart';
 import 'package:coconut_vault/constants/app_routes.dart';
 import 'package:coconut_vault/enums/wallet_enums.dart';
-import 'package:coconut_vault/packages/bc-ur-dart/lib/cbor_lite.dart' as local_cbor;
+import 'package:ur/cbor_lite.dart' as local_cbor;
 import 'dart:convert';
 import 'dart:typed_data';
 

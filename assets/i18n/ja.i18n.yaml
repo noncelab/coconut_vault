@@ -258,7 +258,7 @@ tutorial_screen:
   title1: "チュートリアルに従って\nより簡単に使用"
   title2: "ヘルプが必要ですか？"
   subtitle: "チュートリアルと一緒に使用"
-  content: "ブラウザのアドレスバーに\ntutorial.coconut.onl を入力"
+  content: "ブラウザのアドレスバーに\n$address を入力"
 vault_mode_selection_screen:
   select_mode: "モード選択"
   change_mode: "モード変更"
@@ -309,6 +309,15 @@ psbt_confirmation_screen:
   output_detail_title: "出力詳細を見る"
   flow_input_title: "入力 $index"
   flow_output_title: "出力 $index"
+  payjoin:
+    received: "受け取る数量"
+    sent: "送る数量"
+    notice_title: "Payjoinトランザクション"
+    notice_receive: "送金者の入力はすでに署名済みで、ボルトは上の数量を受け取るこのウォレットの入力にのみ署名します。送金者の入力金額はボルトで確認できないため、手数料の金額は表示しません。"
+    notice_send: "受取人の入力はすでに署名済みで、ボルトは手数料を含めて上の数量を送るこのウォレットの入力にのみ署名します。受取人の入力金額はボルトで確認できないため、手数料の金額は表示しません。"
+    party_receiver: "受取人"
+    party_sender: "送金者"
+    foreign_inputs_title: "$partyの入力"
 psbt_scanner_screen:
   guide: "ウォレットから作成した送金情報または外部ボルトからのマルチシグ情報をスキャンしてください。"
   guide_import_psbt_0: "外部ボルトから "
@@ -966,7 +975,7 @@ multisig_sign_screen:
     signature_update_failed:
       title: "署名更新失敗"
   creating_qr_code: "QRコードを生成します"
-  select_signer_hardware_wallet: "署名者ハードウェアウォレットを選択"
+  select_signer_hardware_wallet: "署名端末を選択"
   exception:
     not_segwit: "サポートされていないトランザクション形式です。（noSegwit）"
     invalid_sign_error: "署名情報が正しくありません。もう一度お試しください。"
@@ -1398,6 +1407,7 @@ errors:
   data_loading_error: "データ読み込み中にエラーが発生しました"
   data_not_found_error: "データが見つかりません"
   cannot_sign_error: "このトランザクションに署名できません"
+  payjoin_single_sig_only: "Payjoin署名は、今のところシングルシグウォレットでのみ使えます。"
   invalid_sign_error: "無効な署名情報。再度お試しください。"
   scan_error: "[スキャン失敗] $error"
   sign_error: "[署名失敗]: $error"
@@ -1448,6 +1458,7 @@ language:
   italian: "Italiano"
   portuguese: "Português"
   russian: "Русский"
+  indonesian: "Bahasa Indonesia"
 
 general:
   title: "一般"

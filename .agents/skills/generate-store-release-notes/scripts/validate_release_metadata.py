@@ -9,16 +9,17 @@ import sys
 from pathlib import Path
 
 
-# Coconut Vault Lite has no Japanese store listing, so it ships only Korean and English.
+_APP_STORE_LOCALES = ("ko", "en-US", "ja", "th", "es-ES", "de-DE", "id")
 APP_STORE_LOCALES_BY_FLAVOR = {
-    "mainnet": ("ko", "en-US", "ja"),
-    "regtest": ("ko", "en-US", "ja"),
-    "liteMainnet": ("ko", "en-US"),
+    "mainnet": _APP_STORE_LOCALES,
+    "regtest": _APP_STORE_LOCALES,
+    "liteMainnet": _APP_STORE_LOCALES,
 }
+_PLAY_STORE_LOCALES = ("ko-KR", "en-US", "ja-JP", "th", "es-ES", "de-DE", "id")
 PLAY_STORE_LOCALES_BY_FLAVOR = {
-    "mainnet": ("ko-KR", "en-US", "ja-JP"),
-    "regtest": ("ko-KR", "en-US", "ja-JP"),
-    "liteMainnet": ("ko-KR", "en-US"),
+    "mainnet": _PLAY_STORE_LOCALES,
+    "regtest": _PLAY_STORE_LOCALES,
+    "liteMainnet": _PLAY_STORE_LOCALES,
 }
 MAX_CHARACTERS = 500
 ANDROID_VERSION_KEYS = {

@@ -3,97 +3,103 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+const _languageCodes = ['ko', 'en', 'ja', 'es', 'de', 'th', 'id'];
+const _localNetworkLocales = {'es', 'de', 'th', 'id'};
+const _permissionKeys = [
+  'NSBluetoothAlwaysUsageDescription',
+  'NSBluetoothPeripheralUsageDescription',
+  'NSCameraUsageDescription',
+  'NSFaceIDUsageDescription',
+];
+
+List<String> _permissionKeysFor(String code) => [
+  ..._permissionKeys,
+  if (_localNetworkLocales.contains(code)) 'NSLocalNetworkUsageDescription',
+];
+
+Future<Map<String, dynamic>> _readPlist(String path) async {
+  final result = await Process.run('plutil', ['-convert', 'json', '-o', '-', path]);
+  expect(result.exitCode, 0, reason: '$path: ${result.stderr}');
+  return jsonDecode(result.stdout as String) as Map<String, dynamic>;
+}
+
 void main() {
-  test(
-    'iOS bundles Thai permission strings and preserves each flavor name',
-    () async {
-      final projectResult = await Process.run('plutil', [
-        '-convert',
-        'json',
-        '-o',
-        '-',
-        'ios/Runner.xcodeproj/project.pbxproj',
-      ]);
-      expect(projectResult.exitCode, 0, reason: '${projectResult.stderr}');
-      final project = jsonDecode(projectResult.stdout as String) as Map<String, dynamic>;
-      final objects = project['objects'] as Map<String, dynamic>;
-      expect(objects[project['rootObject']]['knownRegions'], contains('th'));
-      final thaiGroup = objects.entries.singleWhere((entry) => entry.value['path'] == 'th.lproj');
-      final runner = objects.values.singleWhere(
-        (object) => object['isa'] == 'PBXNativeTarget' && object['name'] == 'Runner',
-      );
-      expect(runner['fileSystemSynchronizedGroups'], contains(thaiGroup.key));
-      expect(
-        objects.values.any(
-          (object) => object['isa'] == 'PBXGroup' && (object['children'] as List).contains(thaiGroup.key),
-        ),
-        isTrue,
-      );
+  group('iOS localizations', () {
+    late Map<String, dynamic> project;
+    late Map<String, dynamic> objects;
+    late Map<String, dynamic> runner;
+    setUpAll(() async {
+      project = await _readPlist('ios/Runner.xcodeproj/project.pbxproj');
+      objects = project['objects'] as Map<String, dynamic>;
+      runner =
+          objects.values.singleWhere((object) => object['isa'] == 'PBXNativeTarget' && object['name'] == 'Runner')
+              as Map<String, dynamic>;
+    });
 
-      final script = objects.values
-          .map((object) => object['shellScript'])
-          .whereType<String>()
-          .singleWhere((script) => script.contains('EN_NSCameraUsageDescription'));
-      final sourceResult = await Process.run('plutil', [
-        '-convert',
-        'json',
-        '-o',
-        '-',
-        'ios/Runner/th.lproj/InfoPlist.strings',
-      ]);
-      expect(sourceResult.exitCode, 0, reason: '${sourceResult.stderr}');
-      final sourceStrings = jsonDecode(sourceResult.stdout as String) as Map<String, dynamic>;
-      expect(
-        sourceStrings['NSFaceIDUsageDescription'],
-        'ใช้ Face ID เพื่อปลดล็อกและเข้าถึงฟีเจอร์ด้านความปลอดภัย',
-        reason: 'Preserve the Korean purpose statement: uses Face ID to unlock and access security features.',
+    test('Runner has synchronized resources and known regions for all seven languages', () async {
+      expect(project['objects'][project['rootObject']]['knownRegions'], unorderedEquals(['Base', ..._languageCodes]));
+      final runnerGroup = objects.values.singleWhere(
+        (object) => object['isa'] == 'PBXGroup' && object['path'] == 'Runner',
       );
-      final temp = Directory.systemTemp.createTempSync('vault-thai-ios-');
-      addTearDown(() => temp.deleteSync(recursive: true));
-
-      for (final configuration in [
-        'Debug-Mainnet',
-        'Release-Mainnet',
-        'Release-liteMainnet',
-        'Release-Regtest',
-        'Release-liteRegtest',
-      ]) {
-        final run = await Process.run(
-          'bash',
-          ['-c', script],
-          environment: {'CONFIGURATION': configuration, 'BUILT_PRODUCTS_DIR': temp.path, 'PRODUCT_NAME': 'Runner'},
-        );
-        expect(run.exitCode, 0, reason: '$configuration: ${run.stderr}');
-        final thaiResult = await Process.run('plutil', [
-          '-convert',
-          'json',
-          '-o',
-          '-',
-          '${temp.path}/Runner.app/th.lproj/InfoPlist.strings',
-        ]);
-        expect(thaiResult.exitCode, 0, reason: '$configuration: ${thaiResult.stderr}');
-        final thai = jsonDecode(thaiResult.stdout as String) as Map<String, dynamic>;
-        final englishResult = await Process.run('plutil', [
-          '-convert',
-          'json',
-          '-o',
-          '-',
-          '${temp.path}/Runner.app/en.lproj/InfoPlist.strings',
-        ]);
-        final english = jsonDecode(englishResult.stdout as String) as Map<String, dynamic>;
-        expect(thai['CFBundleDisplayName'], english['CFBundleDisplayName'], reason: configuration);
-        for (final key in [
-          'NSCameraUsageDescription',
-          'NSFaceIDUsageDescription',
-          'NSBluetoothAlwaysUsageDescription',
-          'NSBluetoothPeripheralUsageDescription',
-          'NSLocalNetworkUsageDescription',
-        ]) {
-          expect(thai[key], matches(RegExp(r'[\u0E00-\u0E7F]')), reason: '$configuration: $key');
-          expect(thai[key], sourceStrings[key], reason: '$configuration: $key');
+      for (final code in _languageCodes) {
+        final group = objects.entries.singleWhere((entry) => entry.value['path'] == '$code.lproj');
+        expect(group.value['isa'], 'PBXFileSystemSynchronizedRootGroup', reason: code);
+        expect(runnerGroup['children'], contains(group.key), reason: code);
+        expect(runner['fileSystemSynchronizedGroups'], contains(group.key), reason: code);
+        final source = await _readPlist('ios/Runner/$code.lproj/InfoPlist.strings');
+        expect(source.keys, unorderedEquals(['CFBundleDisplayName', ..._permissionKeysFor(code)]), reason: code);
+        expect(source.values, everyElement(isNotEmpty), reason: code);
+        if (code == 'th') {
+          expect(
+            source['NSFaceIDUsageDescription'],
+            'ใช้ Face ID เพื่อปลดล็อกและเข้าถึงฟีเจอร์ด้านความปลอดภัย',
+            reason: 'Face ID is used to unlock and access secure features.',
+          );
         }
       }
-    },
-    skip: !Platform.isMacOS ? 'Requires macOS plutil to validate the Xcode build script.' : false,
-  );
+    });
+
+    const configurations = {
+      'Debug-Mainnet': ('Coconut Vault', '코코넛 볼트'),
+      'Release-Mainnet': ('Coconut Vault', '코코넛 볼트'),
+      'Release-liteMainnet': ('Coconut Vault Lite', '코코넛 볼트 라이트'),
+      'Release-Regtest': ('Coconut Vault-Testnet', '코코넛 볼트 학습용'),
+      'Release-liteRegtest': ('Coconut Vault-Testnet', '코코넛 볼트 학습용'),
+    };
+    for (final configuration in configurations.entries) {
+      test('the final Run Script writes seven InfoPlist.strings for ${configuration.key}', () async {
+        final temp = Directory.systemTemp.createTempSync('vault-ios-localizations-');
+        addTearDown(() => temp.deleteSync(recursive: true));
+        final phase = (runner['buildPhases'] as List)
+            .map((id) => objects[id])
+            .singleWhere(
+              (phase) =>
+                  phase['isa'] == 'PBXShellScriptBuildPhase' &&
+                  (phase['shellScript'] as String).contains('EN_NSCameraUsageDescription'),
+            );
+        final run = await Process.run(
+          phase['shellPath'] as String,
+          ['-c', phase['shellScript'] as String],
+          environment: {'CONFIGURATION': configuration.key, 'BUILT_PRODUCTS_DIR': temp.path, 'PRODUCT_NAME': 'Runner'},
+        );
+        expect(run.exitCode, 0, reason: run.stderr as String);
+        final (englishName, koreanName) = configuration.value;
+        for (final code in _languageCodes) {
+          final strings = await _readPlist('${temp.path}/Runner.app/$code.lproj/InfoPlist.strings');
+          final expectedName = code == 'ko' ? koreanName : englishName;
+          final permissions = _permissionKeysFor(code);
+          expect(strings['CFBundleDisplayName'], expectedName, reason: code);
+          expect(strings.keys, unorderedEquals(['CFBundleDisplayName', ...permissions]), reason: code);
+          expect(strings.values, everyElement(isNotEmpty), reason: code);
+          if (_localNetworkLocales.contains(code)) {
+            final source = await _readPlist('ios/Runner/$code.lproj/InfoPlist.strings');
+            for (final key in permissions) {
+              expect(strings[key], source[key], reason: '$code: $key');
+              if (code == 'th') expect(strings[key], matches(RegExp(r'[\u0E00-\u0E7F]')), reason: key);
+            }
+          }
+        }
+      });
+    }
+  }, skip: Platform.isMacOS ? false : 'Requires macOS plutil to validate the Xcode build script.');
 }
